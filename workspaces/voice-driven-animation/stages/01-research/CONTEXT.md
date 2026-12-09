@@ -1,45 +1,45 @@
-# Stage 01: Research
+# Etap 01: Research
 
-Take a topic and produce a verified content brief. The brief feeds Stage 02 (script writing). The brief is a plan; the cited sources are the authority.
+Weź temat i przygotuj zweryfikowany brief treści. Brief zasila etap 02 (pisanie scenariusza). Brief to plan; źródła z cytowaniami są autorytetem.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| User | (conversation) | Topic and any source pointers | The starting point |
-| Brand vault | `../../brand-vault/identity.md` | "Audience" and "Content Mission" | Know what the audience already knows; avoid restating |
-| Reference | `references/source-types.md` | Full file | What counts as a verified source |
-| Reference | `references/citation-format.md` | Full file | How to record sources in the brief |
+| Użytkownik | (rozmowa) | Temat i ewentualne wskazówki do źródeł | Punkt wyjścia |
+| Brand vault | `../../brand-vault/identity.md` | "Odbiorcy" i "Misja treści" | Wiedza, co odbiorca już wie; unikaj powtarzania |
+| Referencja | `references/source-types.md` | Cały plik | Co liczy się jako zweryfikowane źródło |
+| Referencja | `references/citation-format.md` | Cały plik | Jak zapisywać źródła w briefie |
 
 ## Process
 
-1. Restate the topic in one sentence so the user can confirm scope before you start gathering sources.
-2. Identify 3-7 primary sources (peer-reviewed papers, company case studies, official documentation, named individuals quoted in reputable outlets). Skip vague secondary sources (top-N listicles, AI-generated blogs).
-3. Pull the specific claims you intend to use. Each claim gets a source link and a verbatim quote if it is a number or a direct argument. Numbers especially need exact citations.
-4. Note any conflicting sources. If two reputable sources disagree on a number, flag it. The script cannot pretend the disagreement does not exist.
-5. Draft the brief: one paragraph summary, the claims you will use (with citations), the angle (what is the takeaway), and any open questions for the human.
-6. Save to `output/[topic-slug]-brief.md`.
+1. Sformułuj temat w jednym zdaniu, by użytkownik mógł potwierdzić zakres, zanim zaczniesz zbierać źródła.
+2. Zidentyfikuj 3-7 źródeł podstawowych (recenzowane artykuły, studia przypadków firm, oficjalna dokumentacja, nazwane osoby cytowane w renomowanych mediach). Pomiń niejasne źródła wtórne (listy top-N, blogi generowane przez AI).
+3. Wyciągnij konkretne twierdzenia, których zamierzasz użyć. Każde ma link do źródła i dosłowny cytat, jeśli jest liczbą lub bezpośrednim argumentem. Liczby w szczególności wymagają dokładnych cytowań.
+4. Zanotuj sprzeczne źródła. Jeśli dwa renomowane źródła różnią się w liczbie, oznacz to. Scenariusz nie może udawać, że rozbieżności nie ma.
+5. Napisz szkic briefu: jednoakapitowe podsumowanie, twierdzenia, których użyjesz (z cytowaniami), kąt (główny wniosek) i otwarte pytania do człowieka.
+6. Zapisz do `output/[topic-slug]-brief.md`.
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 1 | Restated topic in one sentence | Confirm or redirect |
-| 5 | Draft brief with claims and citations | Approve, request more sources, or change angle |
+| 1 | Temat sformułowany w jednym zdaniu | Potwierdź lub przekieruj |
+| 5 | Szkic briefu z twierdzeniami i cytowaniami | Zatwierdź, poproś o więcej źródeł lub zmień kąt |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Source quality | Every claim has a primary or reputable secondary source. No "according to some studies" without a citation. |
-| Number accuracy | Every quantitative claim is a direct quote or computed value from a named source. |
-| Audience fit | The brief assumes only what `identity.md` Audience section says they already know. |
-| Conflict surfacing | If sources disagree, the disagreement is in the brief, not buried. |
+| Jakość źródeł | Każde twierdzenie ma źródło podstawowe lub renomowane wtórne. Brak "według niektórych badań" bez cytowania. |
+| Dokładność liczb | Każde twierdzenie ilościowe jest dosłownym cytatem lub wyliczoną wartością z nazwanego źródła. |
+| Dopasowanie do odbiorcy | Brief zakłada tylko to, co sekcja Odbiorcy w `identity.md` mówi, że odbiorca już wie. |
+| Ujawnianie konfliktów | Jeśli źródła się różnią, rozbieżność jest w briefie, a nie ukryta. |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Content brief | `output/[topic-slug]-brief.md` | Markdown with Summary / Claims / Angle / Open Questions sections |
+| Brief treści | `output/[topic-slug]-brief.md` | Markdown z sekcjami Podsumowanie / Twierdzenia / Kąt / Otwarte pytania |
 
-Stage 02 reads from `output/`. If the human edits the brief between stages, the script writer picks up the edits.
+Etap 02 czyta z `output/`. Jeśli człowiek edytuje brief między etapami, pisarz scenariusza podejmie te zmiany.

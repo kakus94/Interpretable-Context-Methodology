@@ -1,43 +1,43 @@
-# Stage 02: Mapping
+# Etap 02: Mapping
 
-Turn the workflow map into formal stage contracts and verify the dependency graph.
+Zamień mapę workflow w formalne kontrakty etapów i zweryfikuj graf zależności.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Previous stage | `../01-discovery/output/workflow-map.md` | Full file | The workflow to formalize |
-| Core conventions | `/_core/CONVENTIONS.md` | "Pattern 1: Stage Contracts" and "Pattern 3: One-Way Cross-References" | The rules for writing contracts |
+| Poprzedni etap | `../01-discovery/output/workflow-map.md` | Cały plik | Workflow do sformalizowania |
+| Konwencje bazowe | `/_core/CONVENTIONS.md` | "Wzorzec 1: Kontrakty etapów" i "Wzorzec 3: Jednokierunkowe referencje" | Zasady pisania kontraktów |
 
 ## Process
 
-1. Read the workflow map from discovery output
-2. For each stage, write the formal Inputs/Process/Outputs contract following the stage contract pattern
-3. Map cross-references: which stages read from which other stages?
-4. Identify canonical sources: where does each piece of information live? (one home per fact)
-5. Check for circular references: draw the dependency graph and verify it flows one way only
-6. Verify every stage's output is consumed by at least one downstream stage (or is the final output)
-7. **[Checkpoint]** -- Present the dependency diagram and contracts to the user. Ask: Does the flow make sense? Any missing connections?
-8. Run the audit checks below. If any fail, revise before saving.
-9. Produce the contracts document with a dependency diagram
+1. Przeczytaj mapę workflow z wyniku discovery
+2. Dla każdego etapu napisz formalny kontrakt Inputs/Process/Outputs zgodnie ze wzorcem kontraktu etapu
+3. Zmapuj referencje między etapami: które etapy czytają z których innych etapów?
+4. Zidentyfikuj kanoniczne źródła: gdzie żyje każda informacja? (jedno miejsce na fakt)
+5. Sprawdź cykle referencji: narysuj graf zależności i zweryfikuj, czy płynie tylko w jedną stronę
+6. Zweryfikuj, czy wyjście każdego etapu jest zużywane przez co najmniej jeden etap następny (albo jest ostatecznym wynikiem)
+7. **[Checkpoint]** -- Przedstaw diagram zależności i kontrakty użytkownikowi. Zapytaj: Czy przepływ ma sens? Brakuje jakichś połączeń?
+8. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem.
+9. Przygotuj dokument kontraktów z diagramem zależności
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 6 | Dependency diagram and draft contracts for all stages | Whether the dependency flow and contract definitions are correct |
+| 6 | Diagram zależności i szkic kontraktów wszystkich etapów | Czy przepływ zależności i definicje kontraktów są poprawne |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| No circular references | Dependency graph flows in one direction only |
-| Output consumption | Every stage's output is read by at least one downstream stage or is the final deliverable |
-| Contract completeness | Every stage has Inputs, Process, and Outputs sections with no empty fields |
-| Canonical sources | No piece of information is defined as authoritative in more than one stage |
+| Brak cyklicznych referencji | Graf zależności płynie tylko w jednym kierunku |
+| Zużycie wyjść | Wyjście każdego etapu czyta co najmniej jeden etap następny albo jest ostatecznym produktem |
+| Kompletność kontraktów | Każdy etap ma sekcje Inputs, Process i Outputs bez pustych pól |
+| Kanoniczne źródła | Żadna informacja nie jest zdefiniowana jako autorytatywna w więcej niż jednym etapie |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Stage contracts | `output/stage-contracts.md` | Formal Inputs/Process/Outputs blocks for every stage, plus ASCII dependency diagram |
+| Kontrakty etapów | `output/stage-contracts.md` | Formalne bloki Inputs/Process/Outputs dla każdego etapu oraz diagram zależności w ASCII |

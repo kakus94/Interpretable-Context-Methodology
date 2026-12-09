@@ -1,28 +1,28 @@
-# Script-to-Animation Workspace
+# Workspace Script-to-Animation
 
-Take a content idea through script writing, animation specification, and build.
+Przeprowadź pomysł na treść przez pisanie scenariusza, specyfikację animacji i budowę.
 
-## Task Routing
+## Routing zadań
 
-| Task Type | Go To | Description |
+| Typ zadania | Przejdź do | Opis |
 |-----------|-------|-------------|
-| Write a new script | `stages/01-script/CONTEXT.md` | Takes a topic and produces a finished script |
-| Create animation spec | `stages/02-spec/CONTEXT.md` | Takes a script and produces beat-by-beat visual spec |
-| Build animation code | `stages/03-build/CONTEXT.md` | Takes a spec and produces Remotion components |
+| Napisz nowy scenariusz | `stages/01-script/CONTEXT.md` | Przyjmuje temat i tworzy gotowy scenariusz |
+| Stwórz specyfikację animacji | `stages/02-spec/CONTEXT.md` | Przyjmuje scenariusz i tworzy specyfikację wizualną bit po bicie |
+| Zbuduj kod animacji | `stages/03-build/CONTEXT.md` | Przyjmuje specyfikację i tworzy komponenty Remotion |
 
 {{?BUILD_STAGE}}
 
-### Build Stage
+### Etap budowy
 
-The build stage (03-build) converts specs into Remotion component code. If your workflow does not include code generation, this stage can be removed during onboarding.
+Etap budowy (03-build) zamienia specyfikacje w kod komponentów Remotion. Jeśli twój workflow nie obejmuje generowania kodu, ten etap można usunąć podczas onboardingu.
 
 {{/BUILD_STAGE}}
 
-## Shared Resources
+## Zasoby wspólne
 
-| Resource | Location | Contains |
+| Zasób | Lokalizacja | Zawiera |
 |----------|----------|----------|
-| Brand context | `brand-vault/CONTEXT.md` | Routes to voice rules and brand identity |
-| Platform specs | `shared/platform-specs.md` | Resolution, duration, format per platform |
-| Remotion skill | `skills/remotion-best-practices/SKILL.md` | Full Remotion API reference, 35 rule files with code examples |
-| Frontend design skill | `skills/frontend-design/SKILL.md` | Design philosophy, aesthetics, avoiding generic AI look |
+| Kontekst marki | `brand-vault/CONTEXT.md` | Kieruje do zasad głosu i tożsamości marki |
+| Specyfikacje platform | `shared/platform-specs.md` | Rozdzielczość, czas trwania, format dla każdej platformy |
+| Skill Remotion | `skills/remotion-best-practices/SKILL.md` | Pełna referencja API Remotion, 35 plików reguł z przykładami kodu |
+| Skill frontend-design | `skills/frontend-design/SKILL.md` | Filozofia designu, estetyka, unikanie generycznego wyglądu AI |

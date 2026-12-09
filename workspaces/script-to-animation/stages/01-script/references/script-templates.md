@@ -1,97 +1,97 @@
-# Script Templates: {{BRAND_NAME}}
+# Szablony scenariuszy: {{BRAND_NAME}}
 
-Structural templates for different content types. Pick the template that fits your topic, then fill in the sections.
+Szablony strukturalne dla różnych typów treści. Wybierz szablon pasujący do tematu, a potem uzupełnij sekcje.
 
 ---
 
-## Output Format
+## Format wyjściowy
 
-Every script starts with a metadata header:
+Każdy scenariusz zaczyna się od nagłówka metadanych:
 
 ```markdown
 ---
-pillar: [which content pillar]
+pillar: [który filar treści]
 hook-type: [ritual-entry / bold-claim / impossible-question / semantic-paradox]
 template: [explainer / listicle / story / comparison]
-target-duration: [seconds or minutes]
-platform: [platform name]
+target-duration: [sekundy lub minuty]
+platform: [nazwa platformy]
 ---
 ```
 
-The body follows the template structure below.
+Treść podąża za strukturą szablonu poniżej.
 
 ---
 
-## Template 1: The Layered Reveal
+## Szablon 1: Warstwowe odsłanianie
 
-Take something familiar and reveal the hidden complexity beneath it. Build understanding beat by beat until the viewer sees a system they never knew existed.
+Weź coś znajomego i odsłoń ukrytą złożoność pod spodem. Buduj zrozumienie bit po bicie, aż widz zobaczy system, o którego istnieniu nie wiedział.
 
-**Structure:**
-1. **Hook** (2-3 seconds) -- The entry point. One action, one absurd number.
-2. **Layer 1** (5-8 seconds) -- The first thing that happens. Name it, show it.
-3. **Layer 2** (5-8 seconds) -- The next layer down. Name it, show it.
-4. **Layer 3** (5-8 seconds) -- Deeper. This is where it starts getting surprising.
-5. **Layer 4+** (5-8 seconds each) -- Keep going until you hit the bottom.
-6. **Close** (3-5 seconds) -- Meaning, not summary. What should the viewer think differently?
+**Struktura:**
+1. **Haczyk** (2-3 sekundy) -- Punkt wejścia. Jedna czynność, jedna absurdalna liczba.
+2. **Warstwa 1** (5-8 sekund) -- Pierwsza rzecz, która się dzieje. Nazwij ją, pokaż.
+3. **Warstwa 2** (5-8 sekund) -- Kolejna warstwa niżej. Nazwij ją, pokaż.
+4. **Warstwa 3** (5-8 sekund) -- Głębiej. Tu zaczyna się zaskakiwać.
+5. **Warstwa 4+** (po 5-8 sekund) -- Idź dalej, aż dotrzesz do dna.
+6. **Zakończenie** (3-5 sekund) -- Znaczenie, a nie podsumowanie. Co widz powinien myśleć inaczej?
 
-**Best for:** {{BRAND_NAME}}'s core format. Systems, infrastructure, hidden processes.
+**Najlepsze dla:** Głównego formatu {{BRAND_NAME}}. Systemów, infrastruktury, ukrytych procesów.
 
-**Key rule:** One concept per layer. Do not explain how a layer works internally. The accumulation of layers IS the argument.
-
----
-
-## Template 2: The Explainer
-
-Take a concept and make it click through a single, well-chosen analogy or example.
-
-**Structure:**
-1. **Hook** (2-3 seconds) -- Why should the viewer care about this concept?
-2. **Setup** (10-15 seconds) -- The familiar thing they already understand.
-3. **Bridge** (5-10 seconds) -- How the familiar thing maps to the unfamiliar concept.
-4. **Core Concept** (15-25 seconds) -- The thing itself, explained through the bridge.
-5. **Implication** (5-10 seconds) -- Why this matters beyond the explanation.
-6. **Close** (3-5 seconds) -- A new mental model, not a summary.
-
-**Best for:** Abstract concepts that need a concrete entry point.
+**Kluczowa zasada:** Jedno pojęcie na warstwę. Nie wyjaśniaj, jak warstwa działa od środka. Nagromadzenie warstw JEST argumentem.
 
 ---
 
-## Template 3: The Story Arc
+## Szablon 2: Objaśnienie
 
-Tell a real story where the outcome reveals something about how systems work.
+Weź pojęcie i spraw, by zaskoczyło przez jedną dobrze dobraną analogię lub przykład.
 
-**Structure:**
-1. **Hook** (2-3 seconds) -- A surprising outcome or decision.
-2. **Setup** (10-15 seconds) -- Who, what, why. The situation before.
-3. **Tension** (15-20 seconds) -- What went wrong, what was at stake.
-4. **Resolution** (10-15 seconds) -- What happened and why.
-5. **Close** (3-5 seconds) -- What this story reveals about the broader system.
+**Struktura:**
+1. **Haczyk** (2-3 sekundy) -- Dlaczego widz ma się tym przejmować?
+2. **Wprowadzenie** (10-15 sekund) -- Coś znajomego, co już rozumieją.
+3. **Most** (5-10 sekund) -- Jak znajoma rzecz odpowiada nieznanemu pojęciu.
+4. **Sedno** (15-25 sekund) -- Sama rzecz, wyjaśniona przez most.
+5. **Implikacja** (5-10 sekund) -- Dlaczego to ma znaczenie poza samym wyjaśnieniem.
+6. **Zakończenie** (3-5 sekund) -- Nowy model myślowy, a nie podsumowanie.
 
-**Best for:** Case studies, historical events, real-world failures.
-
----
-
-## Template 4: The Comparison
-
-Put two approaches side by side. Let the contrast make the argument.
-
-**Structure:**
-1. **Hook** (2-3 seconds) -- The choice or contrast, stated sharply.
-2. **Option A** (15-20 seconds) -- How the first approach works.
-3. **Option B** (15-20 seconds) -- How the second approach works.
-4. **The Difference** (10-15 seconds) -- What actually separates them.
-5. **Close** (3-5 seconds) -- A verdict or reframe, not a "both are valid."
-
-**Best for:** Technology choices, competing approaches, paradigm shifts.
+**Najlepsze dla:** Abstrakcyjnych pojęć, które potrzebują konkretnego punktu wejścia.
 
 ---
 
-## Choosing a Template
+## Szablon 3: Łuk opowieści
 
-Match the template to the topic's natural shape:
-- Everyday action hides complex system? **Layered Reveal.**
-- Abstract concept needs a concrete entry? **Explainer.**
-- Real event reveals how something works? **Story Arc.**
-- Two approaches, one is better or more interesting? **Comparison.**
+Opowiedz prawdziwą historię, w której wynik ujawnia coś o działaniu systemów.
 
-If none fit cleanly, default to Layered Reveal. It is {{BRAND_NAME}}'s core format.
+**Struktura:**
+1. **Haczyk** (2-3 sekundy) -- Zaskakujący wynik lub decyzja.
+2. **Wprowadzenie** (10-15 sekund) -- Kto, co, dlaczego. Sytuacja przed.
+3. **Napięcie** (15-20 sekund) -- Co poszło nie tak, co było stawką.
+4. **Rozwiązanie** (10-15 sekund) -- Co się stało i dlaczego.
+5. **Zakończenie** (3-5 sekund) -- Co ta historia ujawnia o szerszym systemie.
+
+**Najlepsze dla:** Studiów przypadków, wydarzeń historycznych, rzeczywistych awarii.
+
+---
+
+## Szablon 4: Porównanie
+
+Postaw dwa podejścia obok siebie. Niech kontrast niesie argument.
+
+**Struktura:**
+1. **Haczyk** (2-3 sekundy) -- Wybór lub kontrast, sformułowany ostro.
+2. **Opcja A** (15-20 sekund) -- Jak działa pierwsze podejście.
+3. **Opcja B** (15-20 sekund) -- Jak działa drugie podejście.
+4. **Różnica** (10-15 sekund) -- Co faktycznie je rozdziela.
+5. **Zakończenie** (3-5 sekund) -- Werdykt lub przeformułowanie, a nie "oba są ważne".
+
+**Najlepsze dla:** Wyborów technologicznych, konkurencyjnych podejść, zmian paradygmatów.
+
+---
+
+## Wybór szablonu
+
+Dopasuj szablon do naturalnego kształtu tematu:
+- Codzienna czynność kryje złożony system? **Warstwowe odsłanianie.**
+- Abstrakcyjne pojęcie potrzebuje konkretnego wejścia? **Objaśnienie.**
+- Prawdziwe wydarzenie pokazuje, jak coś działa? **Łuk opowieści.**
+- Dwa podejścia, jedno jest lepsze lub ciekawsze? **Porównanie.**
+
+Jeśli żaden nie pasuje czysto, domyślnie wybierz Warstwowe odsłanianie. To główny format {{BRAND_NAME}}.

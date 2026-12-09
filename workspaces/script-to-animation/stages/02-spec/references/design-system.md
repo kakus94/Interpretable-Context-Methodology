@@ -1,152 +1,152 @@
-# Design System: {{BRAND_NAME}}
+# System designu: {{BRAND_NAME}}
 
-Exact visual values for specs and builds. When a spec says "primary color" or "heading font," these are the values.
+Dokładne wartości wizualne dla specyfikacji i budów. Gdy specyfikacja mówi "kolor główny" lub "czcionka nagłówków", to są te wartości.
 
 ---
 
-## Colors
+## Kolory
 
-| Role | Value | Usage |
+| Rola | Wartość | Zastosowanie |
 |------|-------|-------|
-| Primary | `{{PRIMARY_COLOR}}` | Main brand color. Headings, key UI elements, emphasis. |
-| Secondary | `{{SECONDARY_COLOR}}` | Supporting color. Backgrounds, secondary elements. |
-| Accent | `{{ACCENT_COLOR}}` | Highlight color. Call-to-action, interactive elements, surprise moments. |
-| Background | `{{BACKGROUND_COLOR}}` | Default background. |
-| Text | `{{TEXT_COLOR}}` | Default text color. Must have sufficient contrast against Background. |
+| Główny | `{{PRIMARY_COLOR}}` | Główny kolor marki. Nagłówki, kluczowe elementy UI, akcenty. |
+| Pomocniczy | `{{SECONDARY_COLOR}}` | Kolor wspierający. Tła, elementy drugorzędne. |
+| Akcent | `{{ACCENT_COLOR}}` | Kolor wyróżnienia. Wezwania do działania, elementy interaktywne, momenty zaskoczenia. |
+| Tło | `{{BACKGROUND_COLOR}}` | Domyślne tło. |
+| Tekst | `{{TEXT_COLOR}}` | Domyślny kolor tekstu. Musi mieć wystarczający kontrast względem tła. |
 
-**Color rules:**
-- Primary is for emphasis, not for everything. If more than 30% of the frame is Primary, it loses its impact.
-- Accent is for moments of surprise or importance. Use sparingly.
-- Text on Background must be legible at phone resolution (minimum 4.5:1 contrast ratio).
+**Zasady kolorów:**
+- Główny służy do podkreślenia, a nie do wszystkiego. Jeśli więcej niż 30% kadru to kolor główny, traci siłę.
+- Akcent służy do momentów zaskoczenia lub ważności. Używaj oszczędnie.
+- Tekst na tle musi być czytelny w rozdzielczości telefonu (minimalny kontrast 4,5:1).
 
 ---
 
-## Typography
+## Typografia
 
-| Role | Font | Weight | Size Range |
+| Rola | Czcionka | Grubość | Zakres rozmiarów |
 |------|------|--------|------------|
-| Heading | `{{HEADING_FONT}}` | Bold (700) | 36-64px |
-| Body | `{{BODY_FONT}}` | Regular (400) | 24-32px |
-| Caption | `{{BODY_FONT}}` | Medium (500) | 18-24px |
-| Label | `{{BODY_FONT}}` | Bold (700) | 14-20px |
+| Nagłówek | `{{HEADING_FONT}}` | Pogrubiona (700) | 36-64 px |
+| Tekst główny | `{{BODY_FONT}}` | Zwykła (400) | 24-32 px |
+| Napis | `{{BODY_FONT}}` | Średnia (500) | 18-24 px |
+| Etykieta | `{{BODY_FONT}}` | Pogrubiona (700) | 14-20 px |
 
-**Typography rules:**
-- All text must be readable on a 6-inch phone screen. If you have to squint, the text is too small.
-- Headings use the heading font. Everything else uses the body font. Do not mix additional fonts.
-- Line height for body text: 1.4x the font size.
-- Maximum line length: 40 characters for video text. Shorter is better.
+**Zasady typografii:**
+- Cały tekst musi być czytelny na 6-calowym ekranie telefonu. Jeśli trzeba mrużyć oczy, tekst jest za mały.
+- Nagłówki używają czcionki nagłówków. Cała reszta używa czcionki tekstu. Nie mieszaj dodatkowych czcionek.
+- Wysokość linii dla tekstu głównego: 1,4x rozmiar czcionki.
+- Maksymalna długość wiersza: 40 znaków w tekście wideo. Krócej jest lepiej.
 
 ---
 
-## Motion
+## Ruch
 
-| Property | Default | Notes |
+| Właściwość | Domyślnie | Uwagi |
 |----------|---------|-------|
-| Easing | `ease-out` | Most transitions. Fast start, gentle landing. |
-| Entrance duration | 15-20 frames | Elements entering the frame. |
-| Exit duration | 10-15 frames | Elements leaving. Exits are faster than entrances. |
-| Crossfade | 15 frames | Default transition between beats. |
-| Hold after entrance | 5-10 frames | Pause after an element appears before anything else moves. |
+| Easing | `ease-out` | Większość przejść. Szybki start, łagodne lądowanie. |
+| Czas wejścia | 15-20 klatek | Elementy wchodzące w kadr. |
+| Czas wyjścia | 10-15 klatek | Elementy opuszczające kadr. Wyjścia są szybsze niż wejścia. |
+| Przenikanie | 15 klatek | Domyślne przejście między bitami. |
+| Wstrzymanie po wejściu | 5-10 klatek | Pauza po pojawieniu się elementu, zanim cokolwiek innego się poruszy. |
 
-**Motion rules:**
-- Every animation serves the narrative. No motion for decoration.
-- Only one thing moves at a time. If two elements enter simultaneously, the viewer does not know where to look.
-- Entrances are slower than exits. Elements earn attention arriving; they should not demand attention leaving.
-- Layer reveals stack downward. Each new layer appears below the previous one.
+**Zasady ruchu:**
+- Każda animacja służy narracji. Brak ruchu dla dekoracji.
+- Porusza się tylko jedna rzecz naraz. Jeśli dwa elementy wchodzą jednocześnie, widz nie wie, gdzie patrzeć.
+- Wejścia są wolniejsze niż wyjścia. Elementy zasługują na uwagę, wchodząc; nie powinny jej wymagać, znikając.
+- Warstwy odsłaniane układają się w dół. Każda nowa warstwa pojawia się pod poprzednią.
 
 ---
 
-## Spacing and Layout
+## Odstępy i układ
 
-| Property | Value | Notes |
+| Właściwość | Wartość | Uwagi |
 |----------|-------|-------|
-| Frame safe zone | 5% on all sides | Keep critical content inside this boundary. |
-| Element spacing | 20-40px | Between distinct visual elements. |
-| Text padding | 16px minimum | Around text blocks and captions. |
-| Grid | 12-column | For alignment. Not every element snaps to grid. |
+| Strefa bezpieczna kadru | 5% z każdej strony | Trzymaj kluczowe treści w tej granicy. |
+| Odstęp elementów | 20-40 px | Między odrębnymi elementami wizualnymi. |
+| Dopełnienie tekstu | minimum 16 px | Wokół bloków tekstu i napisów. |
+| Siatka | 12 kolumn | Do wyrównania. Nie każdy element musi trzymać się siatki. |
 
-**Layout rules:**
-- Phone-first. 80% of viewers are on mobile. Design for vertical or square formats when possible.
-- Center of frame is highest attention. Place the most important element there.
-- Lower third is for captions and secondary info. Do not put primary visuals there.
-
----
-
-## Recipes
-
-Concrete patterns for common build tasks. Copy and adapt these.
-
-### Scene Depth Stack
-
-Build scenes from back to front. Every scene should have atmospheric layers behind the content:
-
-```
-Background    -- Base color, gradient, grid pattern, particle field, vignette
-Mid-ground    -- Focal content: diagram, SVG illustration, data viz, animation
-Foreground    -- Annotation: text labels, numbers, callouts, film grain
-```
-
-Mid-ground is the focal layer. Background and foreground should be rich, not sparse. A flat-colored background with nothing in it looks cheap. A mid-ground with no visual content is a text slide.
-
-### Surface Treatment
-
-Visual blocks (cards, panels, diagram elements) should have layered surfaces, not flat-colored rectangles. A basic surface treatment includes:
-
-1. Base gradient (subtle, using the element's color at low opacity)
-2. Edge highlight (thin line along top edge for glass/depth effect)
-3. Border radius (consistent across all elements)
-
-A flat-colored rect with text inside it is the most common quality failure. Even minimal surface treatment (gradient + edge) fixes it.
-
-### Beat Orchestration
-
-Stagger element entrances within a beat. Everything appearing at once feels cheap. Everything entering one at a time with small delays feels choreographed:
-
-```
-Element A enters at beat start
-Element B enters 10-15 frames later
-Element C enters 10-15 frames after B
-Label appears 5 frames after its parent element
-```
-
-### Transition Patterns
-
-Use scene transitions between beats, not hard cuts. Common patterns:
-- **Crossfade** -- standard, works for most transitions
-- **Slide** -- one scene pushes the other out, good for linear progression
-- **Wipe** -- revealing the next scene, good for reveals
-- **Scale** -- zoom into or out of an element to bridge scenes
+**Zasady układu:**
+- Najpierw telefon. 80% widzów ogląda na telefonie. Projektuj pod format pionowy lub kwadratowy, gdy to możliwe.
+- Środek kadru ma największą uwagę. Umieść tam najważniejszy element.
+- Dolna trzecia część to napisy i informacje drugorzędne. Nie umieszczaj tam głównych wizualizacji.
 
 ---
 
-## Anti-Patterns
+## Przepisy
 
-| Error | Why It Fails |
+Konkretne wzorce dla typowych zadań budowy. Kopiuj i dostosuj.
+
+### Stos głębi sceny
+
+Buduj sceny od tyłu do przodu. Każda scena powinna mieć warstwy atmosferyczne za treścią:
+
+```
+Tło          -- Kolor bazowy, gradient, siatka, pole cząstek, winieta
+Środek       -- Treść centralna: diagram, ilustracja SVG, wizualizacja danych, animacja
+Pierwszy plan -- Adnotacje: etykiety tekstowe, liczby, wyróżnienia, ziarno filmu
+```
+
+Środek to warstwa centralna. Tło i pierwszy plan powinny być bogate, a nie puste. Płaskie tło w jednolitym kolorze bez niczego wygląda tanio. Środek bez treści wizualnej to slajd tekstowy.
+
+### Obróbka powierzchni
+
+Bloki wizualne (karty, panele, elementy diagramów) powinny mieć warstwowe powierzchnie, a nie płaskie prostokąty w jednym kolorze. Podstawowa obróbka powierzchni zawiera:
+
+1. Gradient bazowy (subtelny, w kolorze elementu o niskiej przezroczystości)
+2. Podświetlenie krawędzi (cienka linia wzdłuż górnej krawędzi dla efektu szkła/głębi)
+3. Zaokrąglenie rogów (spójne dla wszystkich elementów)
+
+Płaski prostokąt w jednym kolorze z tekstem w środku to najczęstszy błąd jakości. Nawet minimalna obróbka powierzchni (gradient + krawędź) to naprawia.
+
+### Orkiestracja bitów
+
+Stopniuj wejścia elementów w obrębie bitu. Wszystko pojawiające się naraz wygląda tanio. Wszystko wchodzące po kolei, z małymi opóźnieniami, wygląda na wyreżyserowane:
+
+```
+Element A wchodzi na początku bitu
+Element B wchodzi 10-15 klatek później
+Element C wchodzi 10-15 klatek po B
+Etykieta pojawia się 5 klatek po swoim elemencie nadrzędnym
+```
+
+### Wzorce przejść
+
+Używaj przejść między scenami między bitami, a nie twardych cięć. Typowe wzorce:
+- **Przenikanie** -- standardowe, działa w większości przejść
+- **Wsunięcie** -- jedna scena wypycha drugą, dobre do liniowej progresji
+- **Przetarcie** -- odsłonięcie następnej sceny, dobre do odsłonięć
+- **Skala** -- przybliżenie lub oddalenie elementu, by połączyć sceny
+
+---
+
+## Antywzorce
+
+| Błąd | Dlaczego zawodzi |
 |-------|-------------|
-| **Text slide** | No mid-ground visual. Scene is just text on a background. No content, no argument. |
-| **Fade-from-black open** | Frame 1 is dead. Viewer scrolls past before anything appears. |
-| **Audio-dependent hook** | Most viewers scroll muted. Visual + text must work alone. |
-| **Flat scene** | Background is a solid color, no atmospheric layers, no surface treatment. Looks amateur. |
-| **Single animation track** | One thing moving while everything else is static. Multiple simultaneous tracks create life. |
-| **Everything at once** | All elements appear in the same frame. Stagger entrances for choreographed feel. |
-| **Code as focal element** | Gates non-programmers. Code is texture or authenticity marker, not content. |
-| **Static frame + voiceover** | Dead screen. Always have motion, even subtle camera drift or element pulse. |
+| **Slajd tekstowy** | Brak wizualizacji w środku. Scena to tylko tekst na tle. Brak treści, brak argumentu. |
+| **Otwarcie z przejścia od czerni** | Klatka 1 jest martwa. Widz przewija, zanim cokolwiek się pojawi. |
+| **Haczyk zależny od dźwięku** | Większość widzów przewija bez dźwięku. Obraz + tekst muszą działać same. |
+| **Płaska scena** | Tło to jednolity kolor, brak warstw atmosferycznych, brak obróbki powierzchni. Wygląda amatorsko. |
+| **Jedna ścieżka animacji** | Jedna rzecz się porusza, a wszystko inne jest statyczne. Wiele równoległych ścieżek tworzy życie. |
+| **Wszystko naraz** | Wszystkie elementy pojawiają się w tej samej klatce. Stopniuj wejścia dla wrażenia choreografii. |
+| **Kod jako element centralny** | Wyklucza osoby niebędące programistami. Kod to tekstura lub znacznik autentyczności, a nie treść. |
+| **Statyczna klatka + lektor** | Martwy ekran. Zawsze miej ruch, nawet subtelny dryf kamery lub pulsowanie elementu. |
 
 ---
 
-## Production Checklist
+## Lista kontrolna produkcji
 
-Run this before considering a build done. Referenced by the build stage audit.
+Wykonaj to, zanim uznasz budowę za gotową. Odwołuje się do tego audyt etapu budowy.
 
-- [ ] Hook works on mute (visual creates curiosity without audio)
-- [ ] Frame 1 has active motion (no fade-from-black)
-- [ ] Every scene has a mid-ground visual (no text slides)
-- [ ] Every scene has atmospheric depth (not a flat-colored background)
-- [ ] Visual blocks have surface treatment (not flat-colored rectangles)
-- [ ] Multiple animation tracks running per scene (not just one thing moving)
-- [ ] Beat entrances are staggered (not everything appearing at once)
-- [ ] Type meets scale minimums for target format
-- [ ] Critical content within safe zones
-- [ ] One focal concept per beat
-- [ ] Scene transitions between beats (no hard cuts)
-- [ ] All motion via spring/interpolate (no CSS animations)
+- [ ] Haczyk działa bez dźwięku (wizualizacja budzi ciekawość bez audio)
+- [ ] Klatka 1 ma aktywny ruch (bez przejścia od czerni)
+- [ ] Każda scena ma wizualizację w środku (bez slajdów tekstowych)
+- [ ] Każda scena ma głębię atmosferyczną (nie płaskie tło w jednym kolorze)
+- [ ] Bloki wizualne mają obróbkę powierzchni (nie płaskie prostokąty w jednym kolorze)
+- [ ] Na scenę działa wiele ścieżek animacji (nie tylko jedna rzecz się porusza)
+- [ ] Wejścia bitów są stopniowane (nie wszystko pojawia się naraz)
+- [ ] Typografia spełnia minimalne rozmiary dla docelowego formatu
+- [ ] Kluczowe treści mieszczą się w strefach bezpiecznych
+- [ ] Jedno centralne pojęcie na bit
+- [ ] Przejścia między scenami między bitami (bez twardych cięć)
+- [ ] Cały ruch przez spring/interpolate (bez animacji CSS)

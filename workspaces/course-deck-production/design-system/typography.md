@@ -1,35 +1,35 @@
-# Typography
+# Typografia
 
-All fonts must be web-safe. Non-web-safe fonts will not render correctly in PowerPoint.
+Wszystkie czcionki muszą być web-safe. Czcionki spoza tej listy nie wyświetlą się poprawnie w PowerPoint.
 
-## Font Choices
+## Wybór czcionek
 
-| Role | Font | Fallback |
+| Rola | Czcionka | Zapasowa |
 |------|------|----------|
-| Headings | {{HEADING_FONT}} | Arial |
-| Body | {{BODY_FONT}} | Arial |
-| Code/data | Courier New | -- |
+| Nagłówki | {{HEADING_FONT}} | Arial |
+| Tekst główny | {{BODY_FONT}} | Arial |
+| Kod/dane | Courier New | -- |
 
-## Allowed Web-Safe Fonts
+## Dozwolone czcionki web-safe
 
 Arial, Helvetica, Times New Roman, Georgia, Courier New, Verdana, Tahoma, Trebuchet MS, Impact.
 
-Do not use any font not on this list.
+Nie używaj żadnej czcionki spoza tej listy.
 
-## Size Hierarchy
+## Hierarchia rozmiarów
 
-| Element | Size | Weight |
+| Element | Rozmiar | Grubość |
 |---------|------|--------|
-| Slide title | 32-36pt | Bold |
-| Section header | 24-28pt | Bold |
-| Body text | 16-18pt | Regular |
-| Bullet text | 14-16pt | Regular |
-| Caption/footnote | 11-12pt | Regular |
-| Oversized metric | 48-72pt | Bold |
+| Tytuł slajdu | 32-36 pt | Pogrubiona |
+| Nagłówek sekcji | 24-28 pt | Pogrubiona |
+| Tekst główny | 16-18 pt | Zwykła |
+| Punkty listy | 14-16 pt | Zwykła |
+| Podpis/przypis | 11-12 pt | Zwykła |
+| Wyróżniona metryka | 48-72 pt | Pogrubiona |
 
-## Spacing
+## Odstępy
 
-- Line spacing: 1.2-1.5x for body text
-- Space before headings: 10-14pt
-- Space after headings: 6-8pt
-- Minimum margin from slide edges: 20pt
+- Interlinia tekstu głównego: 1,2-1,5x
+- Odstęp przed nagłówkami: 10-14 pt
+- Odstęp po nagłówkach: 6-8 pt
+- Minimalny margines od krawędzi slajdu: 20 pt

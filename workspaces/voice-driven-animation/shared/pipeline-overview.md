@@ -1,6 +1,6 @@
-# Pipeline Overview
+# Przegląd potoku
 
-The five stages, what each consumes and produces, and where the truth lives at each step.
+Pięć etapów, co każdy zużywa i produkuje oraz gdzie znajduje się prawda na każdym kroku.
 
 ```
 [01-research] -> [02-script] -> [03-voice] -> [04-animate] -> [05-render]
@@ -9,22 +9,22 @@ The five stages, what each consumes and produces, and where the truth lives at e
                                   beat-timings
 ```
 
-## Source of Truth at Each Stage
+## Źródło prawdy na każdym etapie
 
-| Stage | Source of Truth | Why |
+| Etap | Źródło prawdy | Dlaczego |
 |-------|-----------------|-----|
-| 01-research | Verified external sources cited in the brief | The brief is a plan, not a citation |
-| 02-script | The script in `stages/02-script/output/` | Voice generation reads only this |
-| 03-voice | The rendered `audio.mp3` | If the audio differs from the script, the audio wins. The transcript reflects what was actually said. |
-| 04-animate | The transcript-derived `beat-timings.md` | Timing is locked to the audio, not the script |
-| 05-render | The Remotion `Video1` composition output | The mp4 is the deliverable |
+| 01-research | Zweryfikowane zewnętrzne źródła cytowane w briefie | Brief to plan, a nie cytat |
+| 02-script | Scenariusz w `stages/02-script/output/` | Generowanie lektora czyta tylko ten plik |
+| 03-voice | Wyrenderowany `audio.mp3` | Jeśli audio różni się od scenariusza, wygrywa audio. Transkrypt odzwierciedla to, co faktycznie zostało powiedziane. |
+| 04-animate | Wyprowadzony z transkryptu `beat-timings.md` | Czas jest zablokowany do audio, a nie do scenariusza |
+| 05-render | Wynik kompozycji Remotion `Video1` | Deliverable to mp4 |
 
-## Why Audio Wins Over Script
+## Dlaczego audio wygrywa nad scenariuszem
 
-ElevenLabs occasionally elides a word, changes a contraction, or paces a sentence faster than expected. The transcript captures what the recording actually says. Animation beats lock to the transcript so cues land on the spoken word.
+ElevenLabs czasem pomija słowo, zmienia skrót albo mówi zdanie szybciej, niż oczekiwano. Transkrypt zapisuje to, co nagranie faktycznie mówi. Bity animacji są zablokowane do transkryptu, więc sygnały trafiają w wypowiadane słowo.
 
-If the audio is regenerated, the entire downstream timeline is recomputed from the new transcript. Stage 03 produces a fresh `beat-timings.md`. Stage 04 reads that file. Scene `T` constants come from it.
+Jeśli audio zostanie wygenerowane ponownie, cała oś czasu w dalszych etapach jest przeliczana z nowego transkryptu. Etap 03 produkuje świeży `beat-timings.md`. Etap 04 czyta ten plik. Stałe `T` sceny pochodzą z niego.
 
-## Per-Run Inputs
+## Wejścia per uruchomienie
 
-A user starts a run by providing a topic (or, for a series, a topic per video). Everything else is configured once via `setup/questionnaire.md`.
+Użytkownik rozpoczyna uruchomienie, podając temat (a w przypadku serii -- temat dla każdego wideo). Wszystko inne jest konfigurowane raz przez `setup/questionnaire.md`.

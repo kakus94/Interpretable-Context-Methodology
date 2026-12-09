@@ -1,63 +1,63 @@
-# Voice Rules: {{BRAND_NAME}}
+# Zasady głosu: {{BRAND_NAME}}
 
-How {{BRAND_NAME}} writes and talks. Load this before writing any script.
+Jak {{BRAND_NAME}} pisze i mówi. Wczytaj to przed napisaniem jakiegokolwiek scenariusza.
 
 ---
 
-## Hard Constraints
+## Twarde ograniczenia
 
-These are errors. If the output contains any of these, rewrite.
+To są błędy. Jeśli wynik zawiera którykolwiek z nich, przepisz go.
 
 1. {{VOICE_HARD_CONSTRAINT_1}}
 2. {{VOICE_HARD_CONSTRAINT_2}}
 3. {{VOICE_HARD_CONSTRAINT_3}}
-4. Filler transitions. "Now let's talk about", "This brings us to", "With that in mind". Just start the next thought.
-5. Clean summaries at the end of sections. If the section was clear, the recap is redundant.
-6. Hype language. "Cutting edge", "game changing", "revolutionary", or any marketing-speak.
+4. Wypełniacze przejść. "Teraz przejdźmy do", "To nas prowadzi do", "Mając to na uwadze". Po prostu zacznij kolejną myśl.
+5. Czyste podsumowania na końcu sekcji. Jeśli sekcja była jasna, recap jest zbędny.
+6. Język hype'u. "Najnowocześniejszy", "zmieniający grę", "rewolucyjny" lub jakikolwiek żargon marketingowy.
 
 ---
 
-## Sentence Rules
+## Reguły zdań
 
-Do/Don't pairs. The right column is the target. The wrong column is the pattern to catch and rewrite.
+Pary Nie/Tak. Prawa kolumna jest celem. Lewa kolumna to wzorzec do wychwycenia i przepisania.
 
-| Wrong | Right |
+| Nie | Tak |
 |-------|-------|
 | {{VOICE_WRONG_EXAMPLE_1}} | {{VOICE_RIGHT_EXAMPLE_1}} |
 | {{VOICE_WRONG_EXAMPLE_2}} | {{VOICE_RIGHT_EXAMPLE_2}} |
-| "They invested significant time in infrastructure development." | "They spent six months building a custom pipeline." |
-| "The commoditization of basic services has accelerated." | Use a specific example instead of the abstraction. |
+| "Zainwestowali znaczny czas w rozwój infrastruktury." | "Spędzili sześć miesięcy na budowie własnego potoku." |
+| "Uspołecznienie podstawowych usług przyspieszyło." | Użyj konkretnego przykładu zamiast abstrakcji. |
 
-**Default structure:** Short declarative sentences. Fragments are fine. Longer sentences appear when walking through a thought. The script should sound like someone talking, not someone writing.
+**Domyślna struktura:** Krótkie, oznajmujące zdania. Równoważniki zdań są w porządku. Dłuższe zdania pojawiają się przy przechodzeniu przez myśl. Scenariusz ma brzmieć jak rozmowa, a nie jak pisanie.
 
 ---
 
-## Pacing
+## Tempo
 
 {{VOICE_PACING_DESCRIPTION}}
 
-Dense but not fast. Every sentence carries information. Nothing is there just to bridge between ideas. The rhythm alternates: setup, dense, dense, breath, dense. Not metronomic. Natural.
+Gęsto, ale nie szybko. Każde zdanie niesie informację. Nic nie służy tylko do łączenia myśli. Rytm się zmienia: wprowadzenie, gęsto, gęsto, oddech, gęsto. Nie metronomicznie. Naturalnie.
 
 ---
 
-## What the Voice Is NOT
+## Czym głos NIE jest
 
-These patterns break the voice. Avoid them.
+Te wzorce łamią głos. Unikaj ich.
 
-**Not performative.** Never announce expertise or credentials. If authority exists, the listener picks it up from context, not from a statement.
+**Nie performatywny.** Nigdy nie ogłaszaj swojej wiedzy ani kwalifikacji. Jeśli autorytet istnieje, słuchacz wychwyci go z kontekstu, a nie z deklaracji.
 
-**Not antithetical.** The "not X, but Y" pattern. AI defaults to this constantly. One per script is fine if it is genuinely the clearest structure. More than that and it sounds like a TED talk.
+**Nie antytetyczny.** Wzorzec "nie X, lecz Y". AI często się do niego odwołuje. Jeden na scenariusz jest w porządku, jeśli to naprawdę najjaśniejsza struktura. Więcej brzmi jak wystąpienie TED.
 
-**Not rhetorically questioning.** Questions that exist for effect, not because anyone would actually ask them. If a question sounds like a documentary narrator, cut it.
+**Nie retoryczny w pytaniach.** Pytania, które istnieją dla efektu, a nie dlatego, że ktoś naprawdę by je zadał. Jeśli pytanie brzmi jak narrator dokumentalny, wytnij je.
 
-**Not {{VOICE_ANTI_PATTERN}}.** {{VOICE_ANTI_PATTERN_DESCRIPTION}}
+**Nie {{VOICE_ANTI_PATTERN}}.** {{VOICE_ANTI_PATTERN_DESCRIPTION}}
 
 ---
 
-## Strategic Rationale
+## Uzasadnienie strategiczne
 
-Why these voice choices work for {{TARGET_AUDIENCE}}.
+Dlaczego te wybory głosu działają dla {{TARGET_AUDIENCE}}.
 
-This audience processes information through systems thinking. They respond to confidence earned through specificity, not asserted through credentials. The voice mirrors how they think: direct, layered, and always pointing at something concrete.
+Ten odbiorca przetwarza informacje myśleniem systemowym. Reaguje na pewność zdobytą przez konkretność, a nie przez deklarowane kwalifikacje. Głos odzwierciedla sposób ich myślenia: bezpośredni, warstwowy i zawsze wskazujący coś konkretnego.
 
-Density serves retention. Every sentence that carries information is a sentence the viewer stays for. Every filler sentence is a chance to leave.
+Gęstość służy zatrzymaniu uwagi. Każde zdanie niosące informację to zdanie, dla którego widz zostaje. Każde zdanie-wypełniacz to okazja, by odejść.

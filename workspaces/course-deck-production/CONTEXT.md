@@ -1,23 +1,23 @@
 # Course Deck Production
 
-A production system for building polished PowerPoint decks from unstructured source material. Set up once, run per course.
+System produkcyjny do tworzenia dopracowanych prezentacji PowerPoint z nieustrukturyzowanego materiału źródłowego. Konfiguruj raz, uruchamiaj dla każdego kursu.
 
-## Task Routing
+## Routing zadań
 
-| Task Type | Go To | Description |
+| Typ zadania | Przejdź do | Opis |
 |-----------|-------|-------------|
-| Extract source content | `stages/01-extraction/CONTEXT.md` | Pull structured teaching points from PDFs, papers, notes |
-| Design curriculum | `stages/02-curriculum/CONTEXT.md` | Organize content into modules, sessions, and learning objectives |
-| Outline slides | `stages/03-outline/CONTEXT.md` | Create slide-by-slide outlines for each session |
-| Generate decks | `stages/04-generation/CONTEXT.md` | Build .pptx files from outlines via html2pptx |
-| QA and deliver | `stages/05-qa-delivery/CONTEXT.md` | Visual QA, fix issues, deliver final decks |
+| Wyciągnij treść źródłową | `stages/01-extraction/CONTEXT.md` | Pobierz ustrukturyzowane punkty dydaktyczne z PDF-ów, artykułów, notatek |
+| Zaprojektuj program kursu | `stages/02-curriculum/CONTEXT.md` | Uporządkuj treść w moduły, sesje i cele nauczania |
+| Stwórz konspekty slajdów | `stages/03-outline/CONTEXT.md` | Przygotuj konspekt slajd po slajdzie dla każdej sesji |
+| Wygeneruj prezentacje | `stages/04-generation/CONTEXT.md` | Zbuduj pliki .pptx z konspektów przez html2pptx |
+| Kontrola i dostarczenie | `stages/05-qa-delivery/CONTEXT.md` | Kontrola wizualna, poprawki, finalne prezentacje |
 
-## Shared Resources
+## Zasoby wspólne
 
-| Resource | Location | Contains |
+| Zasób | Lokalizacja | Zawiera |
 |----------|----------|----------|
-| Producer identity | `shared/producer-identity.md` | Name/org, typical sources, default start stage |
-| Course meta template | `shared/course-meta.md` | Template for per-course metadata (filled each run) |
-| Design system | `design-system/CONTEXT.md` | Color palette and typography for all decks |
-| Pptx skill | `skills/pptx/SKILL.md` | Full pptx creation workflow, html2pptx guide, scripts, OOXML editing |
-| Frontend design skill | `skills/frontend-design/SKILL.md` | Design philosophy, aesthetics, avoiding generic AI look |
+| Tożsamość producenta | `shared/producer-identity.md` | Imię/organizacja, typowe źródła, domyślny etap startowy |
+| Szablon metadanych kursu | `shared/course-meta.md` | Szablon metadanych każdego kursu (wypełniany przy każdym uruchomieniu) |
+| System designu | `design-system/CONTEXT.md` | Paleta kolorów i typografia dla wszystkich prezentacji |
+| Skill pptx | `skills/pptx/SKILL.md` | Pełny workflow tworzenia pptx, przewodnik html2pptx, skrypty, edycja OOXML |
+| Skill frontend-design | `skills/frontend-design/SKILL.md` | Filozofia designu, estetyka, unikanie generycznego wyglądu AI |

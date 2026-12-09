@@ -1,21 +1,21 @@
-# Course Metadata
+# Metadane kursu
 
-This file is a template. The agent fills it in at the start of each new course run by asking the user conversationally. Do NOT put placeholders here -- this is per-course data, not system config.
+Ten plik jest szablonem. Agent wypełnia go na początku każdego nowego uruchomienia kursu, pytając użytkownika w formie rozmowy. NIE umieszczaj tutaj placeholderów -- to dane per kurs, a nie konfiguracja systemu.
 
-## How to Use
+## Jak używać
 
-At the start of Stage 01 (or whichever stage the user enters), collect this info from the user and write a copy to the current stage's output folder as `[course-slug]-meta.md`:
+Na początku etapu 01 (lub etapu, na który wchodzi użytkownik) zbierz te informacje od użytkownika i zapisz kopię do folderu wyjściowego bieżącego etapu jako `[course-slug]-meta.md`:
 
 ```markdown
-# [Course Name]
+# [Nazwa kursu]
 
-- **Description:** [one sentence]
-- **Target audience:** [who and what level]
-- **Session count:** [number, default 8]
-- **Session duration:** [minutes, default 45]
-- **Slides per session:** 15-25
-- **Aspect ratio:** 16:9 (720pt x 405pt)
-- **Source material:** [what the user provided for this run]
+- **Opis:** [jedno zdanie]
+- **Grupa docelowa:** [kto i na jakim poziomie]
+- **Liczba sesji:** [liczba, domyślnie 8]
+- **Czas trwania sesji:** [minuty, domyślnie 45]
+- **Slajdy na sesję:** 15-25
+- **Proporcje:** 16:9 (720pt x 405pt)
+- **Materiał źródłowy:** [co użytkownik dostarczył w tym uruchomieniu]
 ```
 
-This metadata file travels forward through the pipeline. Each stage reads it from the previous stage's output.
+Ten plik z metadanymi podróżuje dalej przez potok. Każdy etap czyta go z wyjścia poprzedniego etapu.

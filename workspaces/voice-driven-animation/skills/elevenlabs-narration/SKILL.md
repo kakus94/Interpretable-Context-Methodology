@@ -5,48 +5,48 @@ metadata:
   tags: elevenlabs, voice, audio, narration, tts
 ---
 
-## When to Use
+## Kiedy używać
 
-Use this skill in Stage 03 (voice). It takes a finished script (Stage 02 output) and produces an mp3.
+Używaj tego skilla w etapie 03 (voice). Bierze gotowy scenariusz (wynik etapu 02) i produkuje mp3.
 
-## What You Need Before Calling
+## Czego potrzebujesz przed wywołaniem
 
-1. A `.env` file with `ELEVEN_API_KEY` and `ELEVEN_VOICE_ID` populated locally. See `../../shared/env-template.md`.
-2. Python with `elevenlabs` and `python-dotenv` installed.
-3. A script file in the workspace that contains a `## ► PASTE THIS into ElevenLabs` heading followed by two `---` rules. The narration sits between those rules.
+1. Plik `.env` z wypełnionymi `ELEVEN_API_KEY` i `ELEVEN_VOICE_ID` lokalnie. Zobacz `../../shared/env-template.md`.
+2. Python z zainstalowanymi `elevenlabs` i `python-dotenv`.
+3. Plik scenariusza w workspace'ie zawierający nagłówek `## ► PASTE THIS into ElevenLabs`, po którym są dwie linie `---`. Narracja znajduje się między nimi.
 
-The skill never writes the API key or voice id into a committed file. Credentials stay in `.env`.
+Skill nigdy nie zapisuje klucza API ani ID głosu do pliku przeznaczonego do commita. Dane uwierzytelniające zostają w `.env`.
 
-## How It Works
+## Jak to działa
 
-1. Read the script file.
-2. Find the `PASTE THIS into ElevenLabs` heading. The case-insensitive match handles `► `, `▶ `, or `> ` prefixes.
-3. Extract everything between the next two `---` rules. Strip any lines starting with `>` (markdown blockquote callouts to the human).
-4. Load `.env` via `python-dotenv`.
-5. Call `client.text_to_speech.convert(text=..., voice_id=..., model_id=..., output_format=..., voice_settings=VoiceSettings(...))`.
-6. Save the returned audio to `audio/{videoN}.mp3` (master).
-7. Copy that file to `remotion/public/audio/{videoN}.mp3` (runtime, so `staticFile()` finds it).
+1. Przeczytaj plik scenariusza.
+2. Znajdź nagłówek `PASTE THIS into ElevenLabs`. Dopasowanie nie rozróżnia wielkości liter i obsługuje prefiksy `► `, `▶ ` lub `> `.
+3. Wyodrębnij wszystko między kolejnymi dwiema liniami `---`. Usuń linie zaczynające się od `>` (notatki w blockquote dla człowieka).
+4. Wczytaj `.env` przez `python-dotenv`.
+5. Wywołaj `client.text_to_speech.convert(text=..., voice_id=..., model_id=..., output_format=..., voice_settings=VoiceSettings(...))`.
+6. Zapisz zwrócone audio do `audio/{videoN}.mp3` (master).
+7. Skopiuj ten plik do `remotion/public/audio/{videoN}.mp3` (wersja runtime, by `staticFile()` go znalazł).
 
-The reference implementation is in [`scripts/generate-audio.py`](scripts/generate-audio.py). Copy it into the project root and adjust the `SCRIPTS` mapping for your file layout.
+Implementacja referencyjna znajduje się w [`scripts/generate-audio.py`](scripts/generate-audio.py). Skopiuj ją do katalogu głównego projektu i dostosuj mapowanie `SCRIPTS` do swojego układu plików.
 
-## Voice Settings
+## Ustawienia głosu
 
-This workspace is configured for:
+Ten workspace jest skonfigurowany na:
 
-- Voice label: `{{ELEVEN_VOICE_LABEL}}` (the real id lives in `.env`)
+- Etykieta głosu: `{{ELEVEN_VOICE_LABEL}}` (faktyczne ID jest w `.env`)
 - Model: `{{ELEVEN_MODEL_ID}}`
-- Stability: `{{ELEVEN_STABILITY}}`
+- Stabilność: `{{ELEVEN_STABILITY}}`
 - Similarity boost: `{{ELEVEN_SIMILARITY_BOOST}}`
-- Speed: `{{ELEVEN_SPEED}}`
-- Output: `{{ELEVEN_OUTPUT_FORMAT}}`
+- Prędkość: `{{ELEVEN_SPEED}}`
+- Wyjście: `{{ELEVEN_OUTPUT_FORMAT}}`
 
-Override any of these by setting the matching `ELEVEN_*` variable in `.env` before the call.
+Każdą z tych wartości możesz nadpisać, ustawiając odpowiednią zmienną `ELEVEN_*` w `.env` przed wywołaniem.
 
-## Rules
+## Reguły
 
-- [`rules/paste-block.md`](rules/paste-block.md) -- exact format the script must use so extraction works
-- [`rules/tone-tags.md`](rules/tone-tags.md) -- `[brackets]` tags ElevenLabs honors and the ones it does not
+- [`rules/paste-block.md`](rules/paste-block.md) -- dokładny format, jakiego musi używać scenariusz, by ekstrakcja działała
+- [`rules/tone-tags.md`](rules/tone-tags.md) -- znaczniki `[nawiasowe]`, które ElevenLabs honoruje i których nie honoruje
 
-## After the Call
+## Po wywołaniu
 
-Stage 03 hands off to the Whisper skill. The voice file is the timeline truth from here on.
+Etap 03 przekazuje dalej do skilla Whisper. Od tego momentu plik głosu jest prawdą o osi czasu.

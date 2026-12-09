@@ -1,35 +1,35 @@
-# Value Framework
+# Ramy wartości
 
-Every piece of content must deliver on at least 2 of these value types. The value is locked before drafting begins (at the second checkpoint in the script stage process).
+Każdy utwór treści musi dostarczać co najmniej 2 z tych typów wartości. Wartość jest zablokowana przed rozpoczęciem pisania (na drugim checkpointcie w procesie etapu scenariusza).
 
-## Value Types
+## Typy wartości
 
-### NOVEL
+### NOWATORSKIE
 
-The viewer encounters something they have not seen before. A fact, reframe, or perspective that breaks their current understanding.
+Widz spotyka coś, czego wcześniej nie widział. Fakt, przeformułowanie lub perspektywa, która łamie jego dotychczasowe rozumienie.
 
 {{VALUE_NOVEL_DESCRIPTION}}
 
-### USABLE
+### PRZYDATNE
 
-The viewer can do something with this in the next 30 minutes. A tool, repo, process, mental model, or technique they can apply immediately.
+Widz może zrobić z tym coś w ciągu najbliższych 30 minut. Narzędzie, repozytorium, proces, model myślowy lub technika, które może od razu zastosować.
 
 {{VALUE_USABLE_DESCRIPTION}}
 
-### QUESTION-GENERATING
+### GENERUJĄCE PYTANIA
 
-The viewer leaves with a question they cannot stop thinking about. The content opens a door rather than closing one.
+Widz odchodzi z pytaniem, którego nie może przestać rozważać. Treść otwiera drzwi, zamiast je zamykać.
 
 {{VALUE_QUESTION_DESCRIPTION}}
 
-### INTERESTING
+### INTERESUJĄCE
 
-The idea is just worth thinking about. It does not need to be actionable or novel. It reframes something familiar in a way that makes the viewer pause.
+Idea po prostu warta przemyślenia. Nie musi być praktyczna ani nowatorska. Przeformułowuje coś znajomego w sposób, który sprawia, że widz się zatrzymuje.
 
 {{VALUE_INTERESTING_DESCRIPTION}}
 
-## How to Use
+## Jak używać
 
-During the ideation checkpoint (Process Step 2), tag each concept angle with which value types it naturally hits. At the value brief checkpoint (Process Step 4), lock which value types this specific piece will deliver and fill in the specifics for each.
+Na checkpoincie pomysłów (krok 2 procesu) oznacz każdy kąt koncepcji tym, jakie typy wartości naturalnie realizuje. Na checkpoincie briefu wartości (krok 4 procesu) zablokuj, które typy wartości ten konkretny utwór dostarczy, i uzupełnij szczegóły dla każdego z nich.
 
-A piece that tries to hit all four will hit none well. Two strong value slots are better than four weak ones. Three is ideal when the concept supports it.
+Utwór, który próbuje trafić we wszystkie cztery, nie trafi dobrze w żaden. Dwa mocne sloty wartości są lepsze niż cztery słabe. Trzy są idealne, jeśli koncepcja na to pozwala.

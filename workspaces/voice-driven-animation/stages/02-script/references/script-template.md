@@ -1,76 +1,76 @@
-# Script Template
+# Szablon scenariusza
 
-The structure every script.md file follows. Stage 03's audio generator extracts only the PASTE block; everything else is for the human.
+Struktura, której przestrzega każdy plik script.md. Generator audio etapu 03 wyodrębnia tylko blok PASTE; reszta jest dla człowieka.
 
-## Skeleton
+## Szkielet
 
 ```markdown
-# Script -- {{Working Title}}
+# Scenariusz -- {{Roboczy tytuł}}
 
-**Status:** draft / revised / final
-**Length:** ~{{words}} words / ~{{minutes}} at ElevenLabs cadence
-**Voice:** {{ELEVEN_VOICE_LABEL}}
-**Visual system:** {{Pillar/Identity reference}}
+**Status:** szkic / poprawiony / finalny
+**Długość:** ~{{words}} słów / ~{{minutes}} przy tempie ElevenLabs
+**Głos:** {{ELEVEN_VOICE_LABEL}}
+**System wizualny:** {{odniesienie do filaru/tożsamości}}
 
 ---
 
 ## ► PASTE THIS into ElevenLabs
 
-> Copy everything between the two horizontal rules below. Tone tags in `[brackets]` are intentional, keep them.
+> Skopiuj wszystko między dwiema poziomymi liniami poniżej. Znaczniki tonu w `[nawiasach]` są celowe, zostaw je.
 
 ---
 
-[matter-of-fact] {{First sentence of narration.}} {{Second sentence.}}
+[matter-of-fact] {{Pierwsze zdanie narracji.}} {{Drugie zdanie.}}
 
-[shift] {{Beat 2 opening sentence.}} {{...}}
+[shift] {{Otwarcie bitu 2.}} {{...}}
 
-[pointed] {{Beat 3 turn.}}
+[pointed] {{Zwrot bitu 3.}}
 
-[warm] {{Close.}}
+[warm] {{Zakończenie.}}
 
 ---
 
-## Beat-annotated reference (working copy)
+## Wersja z oznaczonymi bitami (robocza)
 
-<!-- BEAT 1 -- Cold open (~20s) -->
+<!-- BEAT 1 -- Otwarcie (~20s) -->
 
-[matter-of-fact] {{Same Beat 1 prose, repeated here for human editing context.}}
+[matter-of-fact] {{Ta sama proza bitu 1, powtórzona tutaj dla kontekstu edycji.}}
 
-<!-- BEAT 2 -- {{description}} (~Ns) -->
+<!-- BEAT 2 -- {{opis}} (~Ns) -->
 
-[shift] {{Beat 2 prose.}}
+[shift] {{Proza bitu 2.}}
 
 ...
 
-<!-- BEAT N -- End card (silent) (~5s) -->
+<!-- BEAT N -- Zakończenie (ciche) (~5s) -->
 
 ---
 
-## What changed from the prior cut (if applicable)
+## Co zmieniło się względem poprzedniej wersji (jeśli dotyczy)
 
-| Prior beat | Fate | Note |
+| Poprzedni bit | Los | Uwaga |
 |------------|------|------|
-| {{n}} | Kept / Revised / Removed / Replaced | {{reason}} |
+| {{n}} | Zachowany / Poprawiony / Usunięty / Zastąpiony | {{powód}} |
 
-## Voice / craft notes
+## Uwagi dotyczące głosu i rzemiosła
 
-- {{Any explicit constraints honored}}
-- {{Antithesis count check}}
-- {{Word count vs target}}
+- {{Wszelkie wyraźne ograniczenia, których przestrzegano}}
+- {{Sprawdzenie liczby antytez}}
+- {{Liczba słów vs cel}}
 ```
 
-## Why Two Copies of the Prose
+## Dlaczego dwie kopie prozy
 
-The PASTE block is what ElevenLabs sees: clean, no markers, ready for the API. The beat reference is what humans and Stage 03 see: same prose, with `<!-- BEAT N -->` markers so the phrase-match step has stable anchors.
+Blok PASTE to to, co widzi ElevenLabs: czysty, bez znaczników, gotowy do API. Wersja z bitami to to, co widzą ludzie i etap 03: ta sama proza, ze znacznikami `<!-- BEAT N -->`, by krok dopasowania fraz miał stabilne punkty zaczepienia.
 
-When you edit, edit the beat reference first, then copy the changes into the PASTE block. Or write into the PASTE block and re-derive the beat reference from it. Either order works; what matters is that the two stay in sync.
+Edytując, najpierw edytuj wersję z bitami, a potem przenieś zmiany do bloku PASTE. Albo pisz w bloku PASTE i wyprowadź z niego ponownie wersję z bitami. Obie kolejności są poprawne; ważne, by obie wersje pozostawały zsynchronizowane.
 
-## Tone Tags
+## Znaczniki tonu
 
-Use the configured vocabulary: {{TONE_TAG_VOCABULARY}}.
+Używaj skonfigurowanego słownika: {{TONE_TAG_VOCABULARY}}.
 
-One tag per beat is enough. Stacking tags or tagging every sentence flattens the contrast. See `../../skills/elevenlabs-narration/rules/tone-tags.md`.
+Jeden znacznik na bit wystarczy. Nakładanie znaczników lub oznaczanie każdego zdania spłaszcza kontrast. Zobacz `../../skills/elevenlabs-narration/rules/tone-tags.md`.
 
-## End-Card Beat
+## Bit zakończenia
 
-Always the last beat. Silent. The PASTE block has no text for this beat. The beat reference has the marker plus `(silent end card -- lockup + url)` so the human knows it is intentional.
+Zawsze ostatni. Cichy. Blok PASTE nie ma tekstu dla tego bitu. Wersja z bitami ma znacznik plus `(ciche zakończenie -- logo + adres)`, by człowiek wiedział, że to celowe.

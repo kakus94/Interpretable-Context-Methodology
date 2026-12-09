@@ -1,21 +1,21 @@
-# Platform Specs
+# Specyfikacje platform
 
-Resolution, frame rate, and duration guidance per platform. Used by Stage 02 (script length) and Stage 04 (composition dimensions).
+Wytyczne dotyczące rozdzielczości, liczby klatek i czasu trwania dla każdej platformy. Używane przez etap 02 (długość scenariusza) i etap 04 (wymiary kompozycji).
 
-## Targets
+## Cele
 
-| Platform | Resolution | FPS | Duration | Aspect |
+| Platforma | Rozdzielczość | FPS | Czas trwania | Proporcje |
 |----------|-----------|-----|----------|--------|
-| YouTube (long-form explainer) | 1920x1080 | 30 | 2-6 min | 16:9 |
-| LinkedIn (organic post) | 1920x1080 | 30 | 60-180 s | 16:9 |
-| Website embed | 1920x1080 | 30 | 60-300 s | 16:9 |
-| Vimeo (client review) | 1920x1080 | 30 | any | 16:9 |
-| Short-form (TikTok, Reels, Shorts) | 1080x1920 | 30 | 30-60 s | 9:16 |
+| YouTube (długie wideo wyjaśniające) | 1920x1080 | 30 | 2-6 min | 16:9 |
+| LinkedIn (post organiczny) | 1920x1080 | 30 | 60-180 s | 16:9 |
+| Osadzenie na stronie | 1920x1080 | 30 | 60-300 s | 16:9 |
+| Vimeo (przegląd dla klienta) | 1920x1080 | 30 | dowolny | 16:9 |
+| Krótkie formy (TikTok, Reels, Shorts) | 1080x1920 | 30 | 30-60 s | 9:16 |
 
-## How to Use
+## Jak używać
 
-Stage 02 keeps the script within the duration target. ElevenLabs cadence runs roughly 150-170 words per minute including pauses; budget the word count from that.
+Etap 02 utrzymuje scenariusz w docelowym czasie trwania. Tempo ElevenLabs wynosi mniej więcej 150-170 słów na minutę wraz z pauzami; na tej podstawie zaplanuj liczbę słów.
 
-Stage 04 sets `width`, `height`, and `fps` on the Remotion composition to the values above.
+Etap 04 ustawia `width`, `height` i `fps` kompozycji Remotion na wartości powyżej.
 
-This workspace is configured for {{PRIMARY_PLATFORM}} with a target duration of {{TARGET_DURATION}}.
+Ten workspace jest skonfigurowany dla {{PRIMARY_PLATFORM}} z docelowym czasem trwania {{TARGET_DURATION}}.

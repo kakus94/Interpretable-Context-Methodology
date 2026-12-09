@@ -1,43 +1,43 @@
-# Tone Tags
+# Znaczniki tonu
 
-Inline tags ElevenLabs honors when the model is `eleven_v3` or newer. Tags shape the delivery of the immediately following sentences until the next tag.
+Znaczniki w linii, które ElevenLabs honoruje, gdy model to `eleven_v3` lub nowszy. Znacznik kształtuje sposób wypowiedzi kolejnych zdań aż do następnego znacznika.
 
 ## Format
 
-Place a tag in square brackets at the start of the sentence or paragraph where the tone shifts. The tag is **not** spoken.
+Umieść znacznik w nawiasach kwadratowych na początku zdania lub akapitu, w którym ton się zmienia. Znacznik **nie** jest wypowiadany.
 
 ```
-[matter-of-fact] Most companies that buy AI never see the value.
-[shift] But the ones that succeed have a structure underneath.
+[matter-of-fact] Większość firm, które kupują AI, nigdy nie widzi wartości.
+[shift] Ale te, którym się udaje, mają pod spodem strukturę.
 ```
 
-## Vocabulary for This Workspace
+## Słownik dla tego workspace'u
 
-Configured tags: {{TONE_TAG_VOCABULARY}}
+Skonfigurowane znaczniki: {{TONE_TAG_VOCABULARY}}
 
-Common general-purpose tags you can rely on:
+Typowe znaczniki ogólnego przeznaczenia, na które możesz liczyć:
 
-| Tag | Use For |
+| Znacznik | Do czego |
 |-----|---------|
-| `matter-of-fact` | Default narration. Neutral delivery, even pace. |
-| `wry` | Showing a failure pattern from a distance. Slight tilt of the head. |
-| `shift` | Tonal turn. Often used to pivot from problem to solution. |
-| `pointed` | Single line landing for weight. Slower, clear. |
-| `thoughtful` | Reflective. Slightly slower with more breath. |
-| `warm` | Closing or invitation. Less clipped, friendlier. |
-| `conversational` | Lighter mode. Good for case studies, anecdotes. |
-| `pause` | A short rest, useful between long sentences. |
+| `matter-of-fact` | Domyślna narracja. Neutralna wypowiedź, równe tempo. |
+| `wry` | Pokazywanie wzorca porażki z dystansem. Lekko ironiczne. |
+| `shift` | Zwrot tonalny. Często używany, by przejść od problemu do rozwiązania. |
+| `pointed` | Pojedyncza linia z naciskiem. Wolniej, wyraźnie. |
+| `thoughtful` | Refleksyjnie. Trochę wolniej, z większym oddechem. |
+| `warm` | Zakończenie lub zaproszenie. Mniej urwane, przyjaźniejsze. |
+| `conversational` | Lżejszy tryb. Dobre do studiów przypadków i anegdot. |
+| `pause` | Krótki odpoczynek, przydatny między długimi zdaniami. |
 
-## What ElevenLabs Does NOT Honor
+## Czego ElevenLabs NIE honoruje
 
-- Stage directions ("(grins)", "(sighs heavily)") -- ignored.
-- Long descriptive tags like `[in a voice that feels both confident and inviting]` -- ignored or treated as noise.
-- Stacked tags `[matter-of-fact] [pause]` on one line -- only the first tag wires through.
+- Didaskalia ("(uśmiecha się)", "(ciężko wzdycha)") -- ignorowane.
+- Długie opisowe znaczniki, np. `[in a voice that feels both confident and inviting]` -- ignorowane lub traktowane jako szum.
+- Nakładane znaczniki `[matter-of-fact] [pause]` w jednej linii -- przebija się tylko pierwszy.
 
-## Pause Beats
+## Bitowe pauzy
 
-For a longer rest than a paragraph break gives you, write `[pause]` on its own line between sentences. Use sparingly. The transcript will reflect it as silence between words.
+Dla dłuższego odpoczynku niż daje podział akapitu, napisz `[pause]` w osobnej linii między zdaniami. Używaj oszczędnie. Transkrypt odzwierciedli to jako ciszę między słowami.
 
-## Tag Density
+## Gęstość znaczników
 
-Roughly one tag per beat (40 to 80 words). Tag every paragraph and you flatten the contrast. Tag once per minute and the delivery drifts back to the default.
+Mniej więcej jeden znacznik na bit (40-80 słów). Oznaczenie każdego akapitu spłaszcza kontrast. Jeden znacznik na minutę sprawia, że wypowiedź wraca do domyślnej.

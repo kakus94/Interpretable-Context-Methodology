@@ -1,126 +1,126 @@
-# Onboarding Questionnaire: Voice-Driven Animation
+# Kwestionariusz onboardingu: Voice-Driven Animation
 
-Read this file when the user types "setup". Ask ALL questions below in a single conversational pass. The user should be able to answer everything in one message. These configure the production system, not a specific video. Per-video topics are provided at the start of each pipeline run.
+Przeczytaj ten plik, gdy użytkownik wpisze "setup". Zadaj WSZYSTKIE poniższe pytania w jednym przebiegu rozmowy. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości. Konfigurują system produkcyjny, a nie konkretne wideo. Tematy poszczególnych wideo podaje się na początku każdego uruchomienia potoku.
 
-After answers come back, replace `{{PLACEHOLDERS}}` across the workspace, then present derived voice rules for human review (the two-pass process at the bottom of this file).
+Po otrzymaniu odpowiedzi zastąp `{{PLACEHOLDERS}}` w całym workspace'ie, a następnie przedstaw wyprowadzone zasady głosu do przeglądu przez człowieka (proces dwuprzebiegowy na dole tego pliku).
 
-Never write a real API key, voice id, or password into any committed file. Those go in `.env`, which `.gitignore` should already exclude. `shared/env-template.md` shows the variables and how to populate them locally.
+Nigdy nie zapisuj prawdziwego klucza API, ID głosu ani hasła w żadnym pliku zapisywanym do repozytorium. Trafiają do `.env`, który `.gitignore` powinien już wykluczać. `shared/env-template.md` pokazuje zmienne i sposób lokalnego wypełnienia.
 
 ---
 
-### Q1: What is your brand or project name?
+### Q1: Jak nazywa się twoja marka lub projekt?
 - Placeholder: `{{BRAND_NAME}}`
-- Files: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/02-script/references/script-template.md`
-- Type: free text
+- Pliki: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/02-script/references/script-template.md`
+- Typ: wolny tekst
 
-### Q2: Give me 2-3 sentences that sound exactly like your brand.
-- Placeholders: `{{VOICE_RIGHT_EXAMPLE_1}}`, `{{VOICE_RIGHT_EXAMPLE_2}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Note: These become the positive examples in the Sentence Rules table.
+### Q2: Podaj 2-3 zdania, które brzmią dokładnie jak twoja marka.
+- Placeholdery: `{{VOICE_RIGHT_EXAMPLE_1}}`, `{{VOICE_RIGHT_EXAMPLE_2}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Uwaga: Staną się pozytywnymi przykładami w tabeli Reguł zdań.
 
-### Q3: Give me 2-3 sentences your brand would never say.
-- Placeholders: `{{VOICE_WRONG_EXAMPLE_1}}`, `{{VOICE_WRONG_EXAMPLE_2}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Note: These become the negative examples in the Sentence Rules table.
+### Q3: Podaj 2-3 zdania, których twoja marka nigdy by nie powiedziała.
+- Placeholdery: `{{VOICE_WRONG_EXAMPLE_1}}`, `{{VOICE_WRONG_EXAMPLE_2}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Uwaga: Staną się negatywnymi przykładami w tabeli Reguł zdań.
 
-### Q4: List things that are always errors in your content. Patterns, phrases, or habits to avoid.
-- Placeholders: `{{VOICE_HARD_CONSTRAINT_1}}`, `{{VOICE_HARD_CONSTRAINT_2}}`, `{{VOICE_HARD_CONSTRAINT_3}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Note: Become the numbered error list in Hard Constraints. If the user gives fewer than 3, derive from Q2/Q3 examples.
+### Q4: Wymień rzeczy, które w twoich treściach są zawsze błędem. Wzorce, frazy lub nawyki do unikania.
+- Placeholdery: `{{VOICE_HARD_CONSTRAINT_1}}`, `{{VOICE_HARD_CONSTRAINT_2}}`, `{{VOICE_HARD_CONSTRAINT_3}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Uwaga: Staną się ponumerowaną listą błędów w Twardych ograniczeniach. Jeśli użytkownik poda mniej niż 3, wyprowadź je z przykładów Q2/Q3.
 
-### Q5: How should your content sound? (2-3 adjectives)
+### Q5: Jak ma brzmieć twoja treść? (2-3 przymiotniki)
 - Placeholder: `{{VOICE_ADJECTIVES}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Note: Supplementary to Q2-Q4. Concrete examples are primary. Derive `{{VOICE_PACING_DESCRIPTION}}`, `{{VOICE_ANTI_PATTERN}}`, `{{VOICE_ANTI_PATTERN_DESCRIPTION}}` from this plus Q2-Q4.
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Uwaga: Uzupełnienie dla Q2-Q4. Konkretne przykłady są głównym źródłem. Wyprowadź `{{VOICE_PACING_DESCRIPTION}}`, `{{VOICE_ANTI_PATTERN}}` i `{{VOICE_ANTI_PATTERN_DESCRIPTION}}` z tego oraz Q2-Q4.
 
-### Q6: Who is your audience, what do they care about, and what do they already know?
-- Placeholders: `{{TARGET_AUDIENCE}}`, `{{AUDIENCE_CARES_ABOUT}}`, `{{AUDIENCE_KNOWLEDGE_LEVEL}}`
-- Files: `brand-vault/identity.md`, `brand-vault/voice-rules.md`
-- Type: free text
+### Q6: Kto jest twoim odbiorcą, na czym mu zależy i co już wie?
+- Placeholdery: `{{TARGET_AUDIENCE}}`, `{{AUDIENCE_CARES_ABOUT}}`, `{{AUDIENCE_KNOWLEDGE_LEVEL}}`
+- Pliki: `brand-vault/identity.md`, `brand-vault/voice-rules.md`
+- Typ: wolny tekst
 
-### Q7: What does your brand do, in one sentence?
+### Q7: Co robi twoja marka? Jednym zdaniem.
 - Placeholder: `{{BRAND_MISSION}}`
-- Files: `brand-vault/identity.md`
-- Type: free text
-- Derive `{{BRAND_POSITIONING}}` and `{{CONTENT_MISSION}}` from Q1 + Q6 + Q7.
+- Pliki: `brand-vault/identity.md`
+- Typ: wolny tekst
+- Wyprowadź `{{BRAND_POSITIONING}}` i `{{CONTENT_MISSION}}` z Q1 + Q6 + Q7.
 
-### Q8: What are your content pillars? (3-5 recurring themes)
-- Placeholders: `{{CONTENT_PILLAR_1}}` through `{{CONTENT_PILLAR_5}}`
-- Files: `stages/01-research/references/source-types.md`
-- Type: free text (comma-separated)
+### Q8: Jakie są twoje filary treści? (3-5 powtarzających się tematów)
+- Placeholdery: `{{CONTENT_PILLAR_1}}` do `{{CONTENT_PILLAR_5}}`
+- Pliki: `stages/01-research/references/source-types.md`
+- Typ: wolny tekst (lista oddzielona przecinkami)
 
-### Q9: Default tone tags you want ElevenLabs to honor.
+### Q9: Domyślne znaczniki tonu, które ElevenLabs ma respektować.
 - Placeholder: `{{TONE_TAG_VOCABULARY}}`
-- Files: `stages/02-script/references/beat-markers.md`, `skills/elevenlabs-narration/rules/tone-tags.md`
-- Type: free text (comma-separated)
-- Example: matter-of-fact, wry, pointed, warm, thoughtful
+- Pliki: `stages/02-script/references/beat-markers.md`, `skills/elevenlabs-narration/rules/tone-tags.md`
+- Typ: wolny tekst (lista oddzielona przecinkami)
+- Przykład: rzeczowy, ironiczny, dociekliwy, ciepły, refleksyjny
 
-### Q10: Target platform and runtime?
-- Placeholders: `{{PRIMARY_PLATFORM}}`, `{{TARGET_DURATION}}`
-- Files: `shared/platform-specs.md`, `stages/02-script/CONTEXT.md`
-- Type: free text
-- Example: YouTube, 2-3 minutes
+### Q10: Docelowa platforma i czas trwania?
+- Placeholdery: `{{PRIMARY_PLATFORM}}`, `{{TARGET_DURATION}}`
+- Pliki: `shared/platform-specs.md`, `stages/02-script/CONTEXT.md`
+- Typ: wolny tekst
+- Przykład: YouTube, 2-3 minuty
 
-### Q11: Brand colors? (primary, accent, background, text as hex)
-- Placeholders: `{{PRIMARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BACKGROUND_COLOR}}`, `{{TEXT_COLOR}}`
-- Files: `stages/04-animate/references/scene-template.md`
-- Type: free text
+### Q11: Kolory marki? (główny, akcent, tło, tekst jako kody hex)
+- Placeholdery: `{{PRIMARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BACKGROUND_COLOR}}`, `{{TEXT_COLOR}}`
+- Pliki: `stages/04-animate/references/scene-template.md`
+- Typ: wolny tekst
 
-### Q12: Heading and body fonts?
-- Placeholders: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
-- Files: `stages/04-animate/references/scene-template.md`
-- Type: free text
-- Default: Inter for body, a bold sans-serif for headings.
+### Q12: Czcionka nagłówków i czcionka tekstu głównego?
+- Placeholdery: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
+- Pliki: `stages/04-animate/references/scene-template.md`
+- Typ: wolny tekst
+- Domyślnie: Inter dla tekstu głównego, pogrubiona bezszeryfowa dla nagłówków.
 
-### Q13: ElevenLabs voice settings (the voice id stays in `.env`, never here).
-- Placeholders: `{{ELEVEN_VOICE_LABEL}}`, `{{ELEVEN_MODEL_ID}}`, `{{ELEVEN_STABILITY}}`, `{{ELEVEN_SIMILARITY_BOOST}}`, `{{ELEVEN_SPEED}}`, `{{ELEVEN_OUTPUT_FORMAT}}`
-- Files: `skills/elevenlabs-narration/SKILL.md`, `shared/env-template.md`
-- Type: structured
-- Example: voice label "Jake (Pro Voice Clone)", model `eleven_v3`, stability 0.5, similarity_boost 0.75, speed 1.0, output `mp3_44100_128`
-- Note: `{{ELEVEN_VOICE_LABEL}}` is a human-readable name only. The actual id lives in `.env` under `ELEVEN_VOICE_ID`.
+### Q13: Ustawienia głosu ElevenLabs (ID głosu zostaje w `.env`, nigdy tutaj).
+- Placeholdery: `{{ELEVEN_VOICE_LABEL}}`, `{{ELEVEN_MODEL_ID}}`, `{{ELEVEN_STABILITY}}`, `{{ELEVEN_SIMILARITY_BOOST}}`, `{{ELEVEN_SPEED}}`, `{{ELEVEN_OUTPUT_FORMAT}}`
+- Pliki: `skills/elevenlabs-narration/SKILL.md`, `shared/env-template.md`
+- Typ: strukturalny
+- Przykład: etykieta głosu "Jake (Pro Voice Clone)", model `eleven_v3`, stability 0.5, similarity_boost 0.75, speed 1.0, output `mp3_44100_128`
+- Uwaga: `{{ELEVEN_VOICE_LABEL}}` to wyłącznie czytelna nazwa. Faktyczne ID jest w `.env` pod `ELEVEN_VOICE_ID`.
 
-### Q14: Whisper transcription preference?
+### Q14: Preferencja transkrypcji Whisper?
 - Placeholder: `{{WHISPER_MODEL}}`
-- Files: `skills/whisper-beat-finder/SKILL.md`, `stages/03-voice/references/audio-pipeline.md`
-- Type: selection
-- Options: `medium.en` on CPU (default -- safe across GPUs), `large-v3` on GPU (faster but can segfault on some CUDA drivers; fall back to medium.en on CPU if it crashes), `tiny.en` on CPU (drafts only)
+- Pliki: `skills/whisper-beat-finder/SKILL.md`, `stages/03-voice/references/audio-pipeline.md`
+- Typ: wybór
+- Opcje: `medium.en` na CPU (domyślnie -- bezpieczne dla każdego GPU), `large-v3` na GPU (szybsze, ale na niektórych sterownikach CUDA może powodować segfault; w razie awarii przełącz na medium.en na CPU), `tiny.en` na CPU (tylko szkice)
 
-### Q15: End-card lockup asset and website URL.
-- Placeholders: `{{LOCKUP_PATH}}`, `{{WEBSITE_URL}}`
-- Files: `skills/remotion-scene-anatomy/rules/end-card-pattern.md`, `stages/04-animate/references/scene-template.md`
-- Type: free text
-- Example: `public/brand/lockup.svg`, `yourcompany.com`
-- Note: The end card is always lockup + website url, never a tagline overlay. If the brand previously used a tagline ("AI Realized.", etc.), that lives elsewhere -- not on the end card.
+### Q15: Zasób logo zakończenia i adres strony.
+- Placeholdery: `{{LOCKUP_PATH}}`, `{{WEBSITE_URL}}`
+- Pliki: `skills/remotion-scene-anatomy/rules/end-card-pattern.md`, `stages/04-animate/references/scene-template.md`
+- Typ: wolny tekst
+- Przykład: `public/brand/lockup.svg`, `twojafirma.pl`
+- Uwaga: Zakończenie to zawsze logo + adres strony, nigdy nakładka z hasłem. Jeśli marka używała wcześniej hasła ("AI Realized." itd.), żyje ono gdzie indziej, a nie na zakończeniu.
 
-### Q16: Multi-video project, or single video at a time?
+### Q16: Projekt wielowideo czy pojedyncze wideo naraz?
 - Placeholder: `{{PROJECT_SHAPE}}`
-- Files: `stages/02-script/CONTEXT.md`, `stages/04-animate/references/scene-template.md`
-- Type: selection
-- Options: single (one video per workspace run), series (multiple related videos sharing brand and scenes -- file names use `videoN.mp3`, `Video1.tsx`, etc.)
+- Pliki: `stages/02-script/CONTEXT.md`, `stages/04-animate/references/scene-template.md`
+- Typ: wybór
+- Opcje: pojedyncze (jedno wideo na uruchomienie workspace'u), seria (wiele powiązanych wideo dzielących markę i sceny -- nazwy plików używają `videoN.mp3`, `Video1.tsx` itd.)
 
 ---
 
-## After Onboarding (Two-Pass Process)
+## Po onboardingu (proces dwuprzebiegowy)
 
-**Pass 1:** Collect all answers above and replace direct placeholders across the workspace.
+**Przebieg 1:** Zbierz wszystkie odpowiedzi powyżej i zastąp bezpośrednie placeholdery w całym workspace'ie.
 
-**Pass 2 (Voice Review):** Present the generated `brand-vault/voice-rules.md` to the user:
+**Przebieg 2 (przegląd głosu):** Przedstaw wygenerowany `brand-vault/voice-rules.md` użytkownikowi:
 
-"Here are the voice rules I derived from your examples. Read these and edit anything that does not match how you actually sound."
+"Oto zasady głosu, które wyprowadziłem z twoich przykładów. Przeczytaj je i popraw wszystko, co nie pasuje do tego, jak naprawdę brzmisz."
 
-Show the populated Hard Constraints, Sentence Rules table, Pacing, and What the Voice Is NOT sections. The user edits before the rules are finalized. This catches misinterpretations early.
+Pokaż wypełnione sekcje Twardych ograniczeń, tabelę Reguł zdań, Tempo i Czym głos NIE jest. Użytkownik edytuje je, zanim zasady zostaną sfinalizowane. Pozwala to wcześnie wychwycić błędne interpretacje.
 
-**After both passes:** Derive and fill remaining fields:
-1. Pacing description and anti-patterns (from Q2-Q5)
-2. Brand positioning and content mission (from Q1, Q6, Q7)
-3. Pillar context entries (from Q8 + Q6)
+**Po obu przebiegach:** Wyprowadź i uzupełnij pozostałe pola:
+1. Opis tempa i antywzorce (z Q2-Q5)
+2. Pozycjonowanie marki i misję treści (z Q1, Q6, Q7)
+3. Wpisy kontekstu filarów (z Q8 + Q6)
 
-Then scan every `.md` file for remaining `{{` patterns. If any remain, resolve them.
+Następnie przeskanuj każdy plik `.md` w poszukiwaniu pozostałych wzorców `{{`. Jeśli jakieś zostaną, rozwiąż je.
 
-**Finally:** Remind the user to populate `.env` using `shared/env-template.md`. They paste their real `ELEVEN_API_KEY` and `ELEVEN_VOICE_ID` into that file locally. Do not write those values into any committed file.
+**Na końcu:** Przypomnij użytkownikowi, by wypełnił `.env` według `shared/env-template.md`. Lokalnie wkleja tam prawdziwe `ELEVEN_API_KEY` i `ELEVEN_VOICE_ID`. Nie zapisuj tych wartości w żadnym pliku przeznaczonym do commita.
 
-Tell the user: "You are set up. To make a video, give me a topic and we will start at Stage 1."
+Powiedz użytkownikowi: "Gotowe. Aby zrobić wideo, podaj mi temat, a zaczniemy od etapu 1."

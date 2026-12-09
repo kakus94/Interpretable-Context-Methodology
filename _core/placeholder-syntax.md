@@ -1,12 +1,12 @@
-# Placeholder Syntax
+# Składnia placeholderów
 
-How the onboarding system works. Workspaces ship with placeholder variables in their markdown files. The onboarding agent replaces these with real content when a user runs `setup`.
+Jak działa system onboardingu. Workspace'y zawierają zmienne-placeholdery w plikach markdown. Agent onboardingu zastępuje je prawdziwą treścią, gdy użytkownik uruchamia `setup`.
 
 ---
 
-## Basic Syntax
+## Podstawowa składnia
 
-Placeholders use double braces and SCREAMING_SNAKE_CASE:
+Placeholdery używają podwójnych nawiasów klamrowych i SCREAMING_SNAKE_CASE:
 
 ```
 {{BRAND_NAME}}
@@ -14,117 +14,117 @@ Placeholders use double braces and SCREAMING_SNAKE_CASE:
 {{PRIMARY_COLOR}}
 ```
 
-These are literal strings in markdown files. They are not code variables. The onboarding agent finds them and replaces them with the user's answers through string substitution.
+To dosłowne ciągi znaków w plikach markdown. Nie są zmiennymi kodu. Agent onboardingu znajduje je i zastępuje odpowiedziami użytkownika przez podstawienie tekstu.
 
 ---
 
-## Replacement Rules
+## Zasady zastępowania
 
-1. The onboarding agent reads `setup/questionnaire.md` for the list of questions
-2. Each question maps to one or more placeholders
-3. Each question specifies which files contain its placeholder
-4. The agent asks the questions conversationally, collecting answers
-5. The agent replaces every instance of each placeholder with the corresponding answer
-6. After all replacements, the agent scans the entire workspace for any remaining `{{` patterns
-7. If any remain, the agent flags them and asks the user for the missing information
-8. Onboarding is complete only when zero placeholders remain
-
----
-
-## Where Placeholders Can Appear
-
-Placeholders can appear in any markdown file within a workspace:
-- Brand vault files (voice-rules.md, identity.md)
-- Reference files (hook-system.md, design-system.md, etc.)
-- Shared files (platform-specs.md)
-- Stage CONTEXT.md files (only in Inputs table values, not in routing structure)
-
-Placeholders should NOT appear in:
-- CLAUDE.md files (these need to work before onboarding runs)
-- Top-level CONTEXT.md routing tables (these need to work before onboarding runs)
-- The questionnaire.md itself (the questions are the source, not the target)
+1. Agent onboardingu czyta `setup/questionnaire.md`, żeby poznać listę pytań
+2. Każde pytanie odpowiada jednemu lub większej liczbie placeholderów
+3. Każde pytanie określa, w których plikach występuje jego placeholder
+4. Agent zadaje pytania w formie rozmowy i zbiera odpowiedzi
+5. Agent zastępuje każde wystąpienie placeholdera odpowiadającą mu odpowiedzią
+6. Po wszystkich podstawieniach agent skanuje cały workspace w poszukiwaniu pozostałych wzorców `{{`
+7. Jeśli jakieś zostaną, agent je zgłasza i pyta użytkownika o brakujące informacje
+8. Onboarding jest zakończony dopiero, gdy nie pozostał żaden placeholder
 
 ---
 
-## Conditional Sections
+## Gdzie mogą występować placeholdery
 
-Conditional sections wrap content that gets removed if the user indicates it is not needed.
+Placeholdery mogą występować w dowolnym pliku markdown w workspace'ie:
+- Pliki brand vault (voice-rules.md, identity.md)
+- Pliki referencyjne (hook-system.md, design-system.md itd.)
+- Pliki wspólne (platform-specs.md)
+- Pliki CONTEXT.md etapów (tylko w wartościach tabeli Inputs, nie w strukturze routingu)
 
-Syntax:
+Placeholderów NIE należy umieszczać w:
+- Plikach CLAUDE.md (muszą działać przed onboardingiem)
+- Tabelach routingu w głównym CONTEXT.md (muszą działać przed onboardingiem)
+- Samym pliku questionnaire.md (pytania są źródłem, a nie celem)
+
+---
+
+## Sekcje warunkowe
+
+Sekcje warunkowe obejmują treść, która zostanie usunięta, jeśli użytkownik wskaże, że nie jest potrzebna.
+
+Składnia:
 
 ```markdown
 {{?SECTION_NAME}}
 
-## Section Heading
+## Nagłówek sekcji
 
-Content that may or may not be relevant...
+Treść, która może być lub nie być istotna...
 
 {{/SECTION_NAME}}
 ```
 
-**Rule: Conditional blocks can only wrap entire sections.** A section means a heading and all content below it, up to the next heading of the same or higher level.
+**Reguła: bloki warunkowe mogą obejmować tylko całe sekcje.** Sekcja to nagłówek i cała treść pod nim, aż do następnego nagłówka tego samego lub wyższego poziomu.
 
-Valid:
+Poprawnie:
 
 ```markdown
 {{?VIDEO_PRODUCTION}}
 
-## Video Production Settings
+## Ustawienia produkcji wideo
 
-Resolution, frame rate, and export format for your video pipeline.
+Rozdzielczość, liczba klatek na sekundę i format eksportu dla potoku wideo.
 
-- Resolution: 1920x1080
-- Frame rate: 30fps
-- Export format: MP4
+- Rozdzielczość: 1920x1080
+- Liczba klatek: 30 fps
+- Format eksportu: MP4
 
 {{/VIDEO_PRODUCTION}}
 ```
 
-Invalid (do not do this):
+Niepoprawnie (nie rób tego):
 
 ```markdown
-- Item one
+- Pozycja pierwsza
 {{?OPTIONAL_ITEM}}
-- Item two (optional)
+- Pozycja druga (opcjonalna)
 {{/OPTIONAL_ITEM}}
-- Item three
+- Pozycja trzecia
 ```
 
-Invalid (do not do this):
+Niepoprawnie (nie rób tego):
 
 ```markdown
-The brand voice is {{?FORMAL}}formal and authoritative{{/FORMAL}}
-{{?CASUAL}}casual and conversational{{/CASUAL}}.
+Głos marki jest {{?FORMAL}}formalny i autorytatywny{{/FORMAL}}
+{{?CASUAL}}swobodny i rozmowny{{/CASUAL}}.
 ```
 
-Why this rule exists: removing inline content leaves orphaned list markers, broken sentences, or malformed markdown. Wrapping complete sections means removal always produces clean markdown.
+Dlaczego ta reguła istnieje: usunięcie treści z wnętrza zdania zostawia osierocone znaczniki list, zepsute zdania lub niepoprawny markdown. Obejmowanie całych sekcji sprawia, że usunięcie zawsze zostawia czysty markdown.
 
 ---
 
-## Naming Conventions
+## Konwencje nazw
 
-Use descriptive names: `{{BRAND_NAME}}` not `{{BN}}`.
+Używaj opisowych nazw: `{{BRAND_NAME}}`, a nie `{{BN}}`.
 
-Group related placeholders with common prefixes:
+Grupuj powiązane placeholdery wspólnymi prefiksami:
 - `{{VOICE_DESCRIPTION}}`, `{{VOICE_ADJECTIVES}}`
 - `{{PRIMARY_COLOR}}`, `{{SECONDARY_COLOR}}`, `{{ACCENT_COLOR}}`
 - `{{CONTENT_PILLAR_1}}`, `{{CONTENT_PILLAR_2}}`
 
-Conditional section names should describe what they wrap:
-- `{{?BUILD_STAGE}}` for the build stage section
-- `{{?PILLAR_4}}` for the fourth content pillar
+Nazwy sekcji warunkowych powinny opisywać to, co obejmują:
+- `{{?BUILD_STAGE}}` dla sekcji etapu budowy
+- `{{?PILLAR_4}}` dla czwartego filara treści
 
 ---
 
-## Questionnaire Mapping
+## Mapowanie kwestionariusza
 
-The `setup/questionnaire.md` file is the bridge between questions and placeholders. Each question entry specifies:
+Plik `setup/questionnaire.md` łączy pytania z placeholderami. Każdy wpis pytania określa:
 
-- The question text (what the agent asks the user)
-- The placeholder(s) it populates
-- The file(s) where those placeholders appear
-- The input type (free text, multiple choice, yes/no)
-- Optional: follow-up questions for vague answers
-- Optional: conditional logic (if answer is X, remove section Y)
+- Treść pytania (to, o co pyta agent)
+- Placeholder(y), które wypełnia
+- Plik(i), w których występują te placeholdery
+- Typ wejścia (wolny tekst, wybór wielokrotny, tak/nie)
+- Opcjonalnie: pytania uzupełniające przy niejasnych odpowiedziach
+- Opcjonalnie: logikę warunkową (jeśli odpowiedź to X, usuń sekcję Y)
 
-See `_core/templates/questionnaire-template.md` for the format.
+Format opisany jest w `_core/templates/questionnaire-template.md`.

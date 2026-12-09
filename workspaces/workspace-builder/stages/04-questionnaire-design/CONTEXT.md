@@ -1,50 +1,50 @@
-# Stage 04: Questionnaire Design
+# Etap 04: Projektowanie kwestionariusza
 
-Build the onboarding questionnaire that hydrates the new workspace's placeholder variables.
+Zbuduj kwestionariusz onboardingu, który wypełnia zmienne-placeholdery nowego workspace'u.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Discovery output | `../01-discovery/output/workflow-map.md` | "User-Specific Variables" section | Variables that need onboarding questions |
-| Scaffolding output | `../03-scaffolding/output/` | All files containing `{{PLACEHOLDER}}` patterns | Know where every placeholder lives |
-| Template | `/_core/templates/questionnaire-template.md` | Full file | Format and design rules to follow |
-| Syntax | `/_core/placeholder-syntax.md` | Full file | Placeholder and conditional section rules |
+| Wynik discovery | `../01-discovery/output/workflow-map.md` | Sekcja "User-Specific Variables" | Zmienne wymagające pytań onboardingu |
+| Wynik scaffoldingu | `../03-scaffolding/output/` | Wszystkie pliki zawierające wzorce `{{PLACEHOLDER}}` | Wiedza, gdzie znajduje się każdy placeholder |
+| Szablon | `/_core/templates/questionnaire-template.md` | Cały plik | Format i zasady projektowania do zastosowania |
+| Składnia | `/_core/placeholder-syntax.md` | Cały plik | Reguły placeholderów i sekcji warunkowych |
 
 ## Process
 
-1. Read the workflow map's user-specific variables section
-2. Scan all markdown files in the scaffolded workspace for `{{PLACEHOLDER}}` patterns. Build a complete list.
-3. Split variables into two buckets:
-   - **System-level:** Things that stay the same across runs (identity, brand, design, tools, workflow preferences). These become setup questions.
-   - **Per-run:** Things that change each time the pipeline runs (project name, topic, audience, scope). These do NOT become setup questions. Instead, the entry stage's CONTEXT.md should collect them conversationally at the start of each run.
-4. For each system-level placeholder, write a question:
-   - Question text that a non-technical person can understand
-   - The placeholder(s) it populates
-   - The files where those placeholders appear
-   - Input type (free text, multiple choice, yes/no)
-   - A sensible default or example so the user can skip if they do not care
-5. For voice/style questions, ask for concrete examples rather than descriptions. "Give me 2-3 sentences that sound like your brand" extracts pattern-matchable rules. "Describe your voice" extracts an abstraction the agent must interpret. See Rule 7 in the questionnaire template.
-6. If a field can be derived from another answer, list it as a derived field under the source question. The agent fills derived fields without asking.
-7. Write ALL questions as a flat numbered list -- no category groupings. The user should be able to answer everything in a single message.
-8. Add conditional logic for optional stages: yes/no questions that remove folders or `{{?SECTION}}` blocks.
-9. If the workspace has voice/style rules with derived fields, add a two-pass process: after the agent populates rules from answers, it presents them to the user for review before finalizing. This catches misinterpretations.
-10. Verify every system-level placeholder has a corresponding question
-11. Verify per-run placeholders are handled by stage CONTEXT.md files, not the questionnaire
-12. Run the audit checks below. If any fail, revise before saving.
-13. Write the questionnaire.md
+1. Przeczytaj sekcję zmiennych specyficznych dla użytkownika z mapy workflow
+2. Przeskanuj wszystkie pliki markdown wygenerowanego workspace'u w poszukiwaniu wzorców `{{PLACEHOLDER}}`. Zbuduj pełną listę.
+3. Podziel zmienne na dwa koszyki:
+   - **Poziom systemu:** Rzeczy, które pozostają takie same przy każdym uruchomieniu (tożsamość, marka, design, narzędzia, preferencje workflow). Stają się pytaniami setupu.
+   - **Per uruchomienie:** Rzeczy, które zmieniają się przy każdym uruchomieniu potoku (nazwa projektu, temat, odbiorca, zakres). NIE stają się pytaniami setupu. Zamiast tego CONTEXT.md etapu wejściowego powinien zbierać je rozmownie na początku każdego uruchomienia.
+4. Dla każdego placeholdera poziomu systemu napisz pytanie:
+   - Treść pytania zrozumiała dla osoby nietechnicznej
+   - Placeholder(y), które wypełnia
+   - Pliki, w których występują te placeholdery
+   - Typ wejścia (wolny tekst, wybór wielokrotny, tak/nie)
+   - Rozsądną wartość domyślną lub przykład, żeby użytkownik mógł pominąć, jeśli mu nie zależy
+5. Dla pytań o głos i styl proś o konkretne przykłady zamiast opisów. "Podaj 2-3 zdania, które brzmią jak twoja marka" daje reguły nadające się do dopasowania wzorcem. "Opisz swój głos" daje abstrakcję, którą agent musi zinterpretować. Zobacz Zasadę 7 w szablonie kwestionariusza.
+6. Jeśli pole można wyprowadzić z innej odpowiedzi, wpisz je jako pole wyprowadzone pod pytaniem źródłowym. Agent wypełnia pola wyprowadzone bez pytania.
+7. Zapisz WSZYSTKIE pytania jako płaską, ponumerowaną listę, bez grupowania w kategorie. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości.
+8. Dodaj logikę warunkową dla opcjonalnych etapów: pytania tak/nie, które usuwają foldery lub bloki `{{?SECTION}}`.
+9. Jeśli workspace ma reguły głosu/stylu z polami wyprowadzonymi, dodaj proces dwuprzebiegowy: po tym, jak agent wypełni reguły z odpowiedzi, przedstawia je użytkownikowi do przeglądu przed finalizacją. Wychwytuje to błędne interpretacje.
+10. Sprawdź, czy każdy placeholder poziomu systemu ma odpowiadające pytanie
+11. Sprawdź, czy placeholdery per uruchomienie są obsługiwane przez pliki CONTEXT.md etapów, a nie przez kwestionariusz
+12. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem.
+13. Zapisz questionnaire.md
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Placeholder coverage | Every system-level placeholder in the workspace has a corresponding question |
-| Per-run separation | No per-run variables appear in the questionnaire (they belong in stage CONTEXT.md files) |
-| Flat structure | All questions are in a single numbered list with no category groupings |
-| Defaults present | Every question has a sensible default or example |
+| Pokrycie placeholderów | Każdy placeholder poziomu systemu w workspace'ie ma odpowiadające pytanie |
+| Rozdział per uruchomienie | Żadne zmienne per uruchomienie nie pojawiają się w kwestionariuszu (należą do plików CONTEXT.md etapów) |
+| Płaska struktura | Wszystkie pytania są w jednej ponumerowanej liście bez grupowania w kategorie |
+| Wartości domyślne | Każde pytanie ma rozsądną wartość domyślną lub przykład |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Questionnaire | `output/questionnaire.md` | Flat, all-at-once questionnaire for the new workspace's setup/ folder |
+| Kwestionariusz | `output/questionnaire.md` | Płaski, jednorazowy kwestionariusz do folderu setup/ nowego workspace'u |

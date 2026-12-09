@@ -1,43 +1,43 @@
-# MWP Conventions Reference
+# Podręcznik konwencji MWP
 
-The canonical MWP conventions live at `/_core/CONVENTIONS.md`. Read that file for the full specification.
+Kanoniczne konwencje MWP znajdują się w `/_core/CONVENTIONS.md`. Pełną specyfikację przeczytaj w tym pliku.
 
-This file is a pointer, not a copy. Do not duplicate content from CONVENTIONS.md here.
+Ten plik jest wskaźnikiem, a nie kopią. Nie powielaj tu treści z CONVENTIONS.md.
 
-## Quick Reference
+## Szybki przegląd
 
-The most important conventions for building a new workspace:
+Najważniejsze konwencje przy budowie nowego workspace'u:
 
-- **Five-layer routing**: CLAUDE.md (Layer 0) -> CONTEXT.md (Layer 1) -> Stage CONTEXT.md (Layer 2) -> Reference material (Layer 3) -> Working artifacts (Layer 4). Layer 3 is persistent context (design systems, voice rules, conventions). Layer 4 is per-run context (previous stage outputs, source material). See "Five-Layer Routing Architecture" in `/_core/CONVENTIONS.md`.
+- **Pięciowarstwowy routing**: CLAUDE.md (Warstwa 0) -> CONTEXT.md (Warstwa 1) -> CONTEXT.md etapu (Warstwa 2) -> Materiały referencyjne (Warstwa 3) -> Artefakty robocze (Warstwa 4). Warstwa 3 to trwały kontekst (systemy designu, zasady głosu, konwencje). Warstwa 4 to kontekst jednego uruchomienia (wyniki poprzednich etapów, materiał źródłowy). Zobacz "Pięciowarstwowa architektura routingu" w `/_core/CONVENTIONS.md`.
 
-- **Stage contracts**: Every stage CONTEXT.md has Inputs, Process, Outputs sections. No exceptions. See "Pattern 1: Stage Contracts" in `/_core/CONVENTIONS.md`.
+- **Kontrakty etapów**: Każdy CONTEXT.md etapu ma sekcje Inputs, Process i Outputs. Bez wyjątków. Zobacz "Wzorzec 1: Kontrakty etapów" w `/_core/CONVENTIONS.md`.
 
-- **Stage handoffs**: Output folders connect stages. Stage N writes to output/, Stage N+1 reads from there. See "Pattern 2: Stage Handoffs" in `/_core/CONVENTIONS.md`.
+- **Przekazania między etapami**: Foldery wyjściowe łączą etapy. Etap N zapisuje do output/, etap N+1 czyta stamtąd. Zobacz "Wzorzec 2: Przekazania między etapami" w `/_core/CONVENTIONS.md`.
 
-- **One-way references**: If A references B, B must not reference A. See "Pattern 3: One-Way Cross-References" in `/_core/CONVENTIONS.md`.
+- **Jednokierunkowe referencje**: Jeśli A odwołuje się do B, B nie może odwoływać się do A. Zobacz "Wzorzec 3: Jednokierunkowe referencje" w `/_core/CONVENTIONS.md`.
 
-- **Selective loading**: CONTEXT.md tables specify sections within files, not just filenames. See "Pattern 4: Selective Section Routing" in `/_core/CONVENTIONS.md`.
+- **Selektywne wczytywanie**: Tabele w CONTEXT.md określają sekcje w plikach, a nie tylko nazwy plików. Zobacz "Wzorzec 4: Selektywne kierowanie do sekcji" w `/_core/CONVENTIONS.md`.
 
-- **One canonical home**: Every piece of information lives in one place. Other files point there. See "Pattern 5: Canonical Sources" in `/_core/CONVENTIONS.md`.
+- **Jedno kanoniczne miejsce**: Każda informacja żyje w jednym miejscu. Inne pliki wskazują na nie. Zobacz "Wzorzec 5: Kanoniczne źródła" w `/_core/CONVENTIONS.md`.
 
-- **CONTEXT.md = routing only**: No definitions, rules, or extended content in CONTEXT.md files. See "Pattern 6: CONTEXT.md = Routing, Not Content" in `/_core/CONVENTIONS.md`.
+- **CONTEXT.md = tylko routing**: Brak definicji, reguł ani rozbudowanej treści w plikach CONTEXT.md. Zobacz "Wzorzec 6: CONTEXT.md = routing, a nie treść" w `/_core/CONVENTIONS.md`.
 
-- **Tool prerequisites**: If stages need system-level tools (Node.js, Python, LibreOffice), write setup guides in the relevant stage's references/ folder. See "Pattern 7: Tool Prerequisites" in `/_core/CONVENTIONS.md`.
+- **Wymagania narzędziowe**: Jeśli etapy wymagają narzędzi systemowych (Node.js, Python, LibreOffice), napisz przewodniki instalacji w folderze references/ odpowiedniego etapu. Zobacz "Wzorzec 7: Wymagania narzędziowe" w `/_core/CONVENTIONS.md`.
 
-- **Bundled skills**: Copy relevant Claude Code skills into skills/ folder. Skills provide domain knowledge (APIs, best practices, code examples) and can replace custom reference docs. Discover local skills and search GitHub during Stage 01. See "Pattern 9: Bundled Skills" in `/_core/CONVENTIONS.md`.
+- **Dołączone skille**: Kopiuj odpowiednie skille Claude Code do folderu skills/. Skille dają wiedzę domenową (API, dobre praktyki, przykłady kodu) i mogą zastąpić własne dokumenty referencyjne. Wykrywaj lokalne skille i przeszukuj GitHub podczas etapu 01. Zobacz "Wzorzec 9: Dołączone skille" w `/_core/CONVENTIONS.md`.
 
-- **Specs are contracts**: Specification stages define WHAT and WHEN, not HOW. No component names, frame numbers, or prop definitions in specs. The build stage has creative freedom within the quality floor. See "Pattern 10: Specs Are Contracts" in `/_core/CONVENTIONS.md`.
+- **Specyfikacje są kontraktami**: Etapy specyfikacji definiują CO i KIEDY, a nie JAK. Brak nazw komponentów, numerów klatek czy definicji propsów w specyfikacjach. Etap budowy ma swobodę twórczą w ramach progu jakości. Zobacz "Wzorzec 10: Specyfikacje są kontraktami" w `/_core/CONVENTIONS.md`.
 
-- **Checkpoints**: Creative stages should pause for human steering between process steps. Agent completes a unit of work, presents options, human redirects. See "Pattern 11: Checkpoints" in `/_core/CONVENTIONS.md`.
+- **Checkpointy**: Etapy kreatywne powinny zatrzymywać się między krokami procesu, by człowiek mógł nimi kierować. Agent kończy jednostkę pracy, przedstawia opcje, a człowiek koryguje kierunek. Zobacz "Wzorzec 11: Checkpointy" w `/_core/CONVENTIONS.md`.
 
-- **Stage audits**: Creative and build stages include a quality checklist the agent runs before writing to output/. Each check has an unambiguous pass condition. See "Pattern 12: Stage Audits" in `/_core/CONVENTIONS.md`.
+- **Audyty etapów**: Etapy kreatywne i budowy zawierają listę kontrolną jakości, którą agent wykonuje przed zapisem do output/. Każda kontrola ma jednoznaczny warunek zaliczenia. Zobacz "Wzorzec 12: Audyty etapów" w `/_core/CONVENTIONS.md`.
 
-- **Value validation**: Content-producing stages define value types and lock which ones each piece will deliver before drafting begins. See "Pattern 13: Value Validation" in `/_core/CONVENTIONS.md`.
+- **Walidacja wartości**: Etapy produkujące treść definiują typy wartości i ustalają, które z nich dany utwór będzie dostarczał, zanim rozpocznie się pisanie. Zobacz "Wzorzec 13: Walidacja wartości" w `/_core/CONVENTIONS.md`.
 
-- **Docs over outputs**: Reference docs are the authoritative source for how to build. Agents do not read other output/ files to learn patterns. See "Pattern 14: Docs Over Outputs" in `/_core/CONVENTIONS.md`.
+- **Dokumentacja ponad wyniki**: Dokumenty referencyjne są autorytatywnym źródłem tego, jak budować. Agenci nie czytają innych plików output/, by nauczyć się wzorców. Zobacz "Wzorzec 14: Dokumentacja ponad wyniki" w `/_core/CONVENTIONS.md`.
 
-- **Shared constants**: Code-producing workspaces define shared constant files (colors, fonts, timing) that all outputs import from. See "Pattern 15: Shared Constants" in `/_core/CONVENTIONS.md`.
+- **Wspólne stałe**: Workspace'y produkujące kod definiują wspólne pliki stałych (kolory, czcionki, czasy), z których importują wszystkie wyniki. Zobacz "Wzorzec 15: Wspólne stałe" w `/_core/CONVENTIONS.md`.
 
-- **Placeholder syntax**: `{{SCREAMING_SNAKE_CASE}}` for variables. `{{?SECTION}}...{{/SECTION}}` for conditional blocks (whole sections only). See `/_core/placeholder-syntax.md`.
+- **Składnia placeholderów**: `{{SCREAMING_SNAKE_CASE}}` dla zmiennych. `{{?SECTION}}...{{/SECTION}}` dla bloków warunkowych (tylko całe sekcje). Zobacz `/_core/placeholder-syntax.md`.
 
-- **Quality rules**: CONTEXT.md under 80 lines, reference files under 200 lines, no em dashes, lowercase-with-hyphens naming.
+- **Zasady jakości**: CONTEXT.md poniżej 80 linii, pliki referencyjne poniżej 200 linii, brak myślników długich (em dash), nazwy w formacie małe-litery-z-myślnikami.

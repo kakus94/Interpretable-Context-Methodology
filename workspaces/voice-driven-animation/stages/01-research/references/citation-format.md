@@ -1,20 +1,20 @@
-# Citation Format
+# Format cytowań
 
-Brief citations live inline in the brief. Full citations live in a "Sources" section at the end of the brief.
+Cytowania w briefie znajdują się w tekście. Pełne cytowania są w sekcji "Sources" na końcu briefu.
 
-## Inline Format
+## Format w tekście
 
-Use a footnote-style superscript-like marker, but with a numeric label inside square brackets, so plaintext editors stay readable:
+Używaj markera w stylu przypisu, ale z numerem w nawiasach kwadratowych, tak by edytory zwykłego tekstu pozostały czytelne:
 
 ```
-BBVA trained 250 senior leaders before anyone else got access [1].
-Adoption hit 83% weekly use across the company [1].
-Lumen's sellers save about 4 hours a week [2].
+BBVA przeszkoliło 250 starszych liderów, zanim ktokolwiek inny dostał dostęp [1].
+Adopcja osiągnęła 83% tygodniowego użycia w całej firmie [1].
+Sprzedawcy Lumen oszczędzają około 4 godzin tygodniowo [2].
 ```
 
-## Sources Block
+## Blok źródeł
 
-At the bottom of the brief:
+Na dole briefu:
 
 ```
 ## Sources
@@ -25,30 +25,30 @@ At the bottom of the brief:
     Reuters, 2026-01-22. https://example.com/...
 ```
 
-Each entry has the outlet, the title (in quotes), the publication date in ISO format, and the URL.
+Każdy wpis ma wydawcę, tytuł (w cudzysłowie), datę publikacji w formacie ISO i adres URL.
 
-## Direct-Quote Format
+## Format cytatu dosłownego
 
-When a claim is a verbatim quote, mark it with quotation marks inline and include the speaker in the citation:
+Gdy twierdzenie jest dosłownym cytatem, oznacz je cudzysłowem w tekście i podaj mówcę w cytowaniu:
 
 ```
-"Training leadership first was the key to adoption across the whole company." [1, BBVA CTO quoted]
+"Szkolenie kierownictwa jako pierwsze było kluczem do adopcji w całej firmie." [1, cytat z CTO BBVA]
 ```
 
-## Internal Sources
+## Źródła wewnętrzne
 
-If a claim comes from a non-public document (a partner case study you have but the public does not), cite the document name and date, and note "[internal]" so the script writer can decide whether to keep, paraphrase, or omit.
+Jeśli twierdzenie pochodzi z dokumentu niepublicznego (studium przypadku partnera, które masz, a publiczność nie), podaj nazwę dokumentu i datę oraz zaznacz "[wewnętrzne]", by pisarz scenariusza mógł zdecydować, czy zachować, sparafrazować, czy pominąć.
 
-## Open Questions Section
+## Sekcja otwartych pytań
 
-At the bottom of the brief, before Sources, include:
+Na dole briefu, przed Sources, dołącz:
 
 ```
 ## Open Questions
 
-- Two sources disagree on the seat count: 200 vs 250. Need confirmation.
-- The 3hr/week figure is from a press release; no independent verification yet.
-- Director-level testimony available but uncleared for public attribution.
+- Dwa źródła różnią się co do liczby miejsc: 200 vs 250. Potrzebne potwierdzenie.
+- Dane 3 godzin tygodniowo pochodzą z komunikatu prasowego; brak niezależnej weryfikacji.
+- Dostępne świadectwo dyrektora, ale niezatwierdzone do publicznego przypisania.
 ```
 
-This is where uncertainty lives so the script writer can route around it.
+Tu znajduje się niepewność, by pisarz scenariusza mógł ją obejść.

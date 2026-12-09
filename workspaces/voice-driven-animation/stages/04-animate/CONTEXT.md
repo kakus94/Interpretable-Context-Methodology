@@ -1,55 +1,55 @@
-# Stage 04: Animate
+# Etap 04: Animacja
 
-Take `beat-timings.md` from Stage 03 and build the Remotion scenes. Each beat is one scene file with beat-local `T` constants derived from sub-callouts. The master composition assembles them with gap-fill sequencing.
+Weź `beat-timings.md` z etapu 03 i zbuduj sceny Remotion. Każdy bit to jeden plik sceny ze stałymi `T` w czasie lokalnym bitu, wyprowadzonymi z podpisów. Kompozycja główna składa je z sekwencjonowaniem wypełniania luk.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Stage 03 | `../03-voice/output/beat-timings.md` | Full table | Beat boundaries and sub-callout absolute times |
-| Stage 03 | `../03-voice/output/audio.mp3` | Path only | The audio mounts on the master composition |
-| Reference | `references/scene-template.md` | Full file | The shape every scene file follows |
-| Skill | `../../skills/remotion-scene-anatomy/SKILL.md` | Full file | Pattern overview |
-| Skill | `../../skills/remotion-scene-anatomy/rules/timing-ts.md` | Full file | `timing.ts` structure |
-| Skill | `../../skills/remotion-scene-anatomy/rules/beat-local-time.md` | Full file | How to convert absolute timings to beat-local `T` |
-| Skill | `../../skills/remotion-scene-anatomy/rules/gap-fill-sequence.md` | Full file | The `<Sequence>` pattern |
-| Skill | `../../skills/remotion-scene-anatomy/rules/end-card-pattern.md` | Full file | End-card scene |
-| External | `../../../script-to-animation/skills/remotion-best-practices/SKILL.md` | When deeper Remotion API help is needed | Reuse the upstream skill rather than re-bundling |
+| Etap 03 | `../03-voice/output/beat-timings.md` | Cała tabela | Granice bitów i bezwzględne czasy podpisów |
+| Etap 03 | `../03-voice/output/audio.mp3` | Tylko ścieżka | Audio montuje się w kompozycji głównej |
+| Referencja | `references/scene-template.md` | Cały plik | Kształt, jaki przyjmuje każdy plik sceny |
+| Skill | `../../skills/remotion-scene-anatomy/SKILL.md` | Cały plik | Przegląd wzorców |
+| Skill | `../../skills/remotion-scene-anatomy/rules/timing-ts.md` | Cały plik | Struktura `timing.ts` |
+| Skill | `../../skills/remotion-scene-anatomy/rules/beat-local-time.md` | Cały plik | Jak przeliczyć bezwzględne czasy na lokalne `T` |
+| Skill | `../../skills/remotion-scene-anatomy/rules/gap-fill-sequence.md` | Cały plik | Wzorzec `<Sequence>` |
+| Skill | `../../skills/remotion-scene-anatomy/rules/end-card-pattern.md` | Cały plik | Scena zakończenia |
+| Zewnętrzne | `../../../script-to-animation/skills/remotion-best-practices/SKILL.md` | Gdy potrzebna głębsza pomoc z API Remotion | Użyj upstreamowego skilla zamiast kopiować go ponownie |
 
 ## Process
 
-1. Build `timing.ts` from `beat-timings.md`. Each beat's `start`, `end`, and `callouts[]` come from the table.
-2. For each beat, create `scenes/BeatN.tsx` from the scene template. Compute local `T` constants: `T.callout = absolute_callout_time - beat.start`.
-3. Build the master composition `Video1.tsx`. Mount audio once. Map each beat through `<Sequence from={Math.floor(b.start*fps)} durationInFrames={endFrame-from}>`. End frame = next beat's start, or `totalFrames` for the last beat.
-4. Lay a background `AbsoluteFill` at the top of the master composition so no black frames can leak between sequences.
-5. Build the end-card scene per `rules/end-card-pattern.md`. Silent, ~5s, lockup + url + green rule.
-6. Register the composition in `Root.tsx`. For series projects, register one composition per video.
-7. Run `npm run dev` (Remotion Studio) and preview each beat. Adjust `T` constants if a reveal lands off-cue. Never adjust by ear; pull the corrected absolute time from the transcript and recompute.
-8. Save scenes under `output/scenes/` (or write directly into the live Remotion project's `src/scenes/` and treat that as the canonical location).
+1. Zbuduj `timing.ts` z `beat-timings.md`. `start`, `end` i `callouts[]` każdego bitu pochodzą z tabeli.
+2. Dla każdego bitu utwórz `scenes/BeatN.tsx` na podstawie szablonu sceny. Oblicz lokalne stałe `T`: `T.callout = absolute_callout_time - beat.start`.
+3. Zbuduj kompozycję główną `Video1.tsx`. Zamontuj audio raz. Zmapuj każdy bit przez `<Sequence from={Math.floor(b.start*fps)} durationInFrames={endFrame-from}>`. Klatka końcowa to start następnego bitu, a dla ostatniego bitu `totalFrames`.
+4. Połóż tło `AbsoluteFill` na górze kompozycji głównej, by między sekwencjami nie mogły przeciec czarne klatki.
+5. Zbuduj scenę zakończenia według `rules/end-card-pattern.md`. Cicha, ~5 s, logo + url + zielona linia.
+6. Zarejestruj kompozycję w `Root.tsx`. W projektach serii zarejestruj jedną kompozycję na wideo.
+7. Uruchom `npm run dev` (Remotion Studio) i podglądaj każdy bit. Dopasuj stałe `T`, jeśli odsłonięcie wypada poza sygnałem. Nigdy nie dopasowuj "na czuja"; pobierz poprawiony czas bezwzględny z transkryptu i przelicz.
+8. Zapisz sceny w `output/scenes/` (lub zapisz bezpośrednio w `src/scenes/` żywego projektu Remotion i traktuj to jako kanoniczną lokalizację).
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 1 | `timing.ts` for review against `beat-timings.md` | Approve or fix discrepancies |
-| 6 | Studio preview of the full composition | Approve, request scene-level adjustments, or send a beat back to Stage 02 if VO needs a rewrite |
+| 1 | `timing.ts` do przeglądu względem `beat-timings.md` | Zatwierdź lub popraw rozbieżności |
+| 6 | Podgląd całej kompozycji w Studio | Zatwierdź, poproś o korekty scen lub odeślij bit do etapu 02, jeśli lektor wymaga przepisania |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Beat count | `beats` array length matches the number of scene files registered |
-| Local `T` derivation | Every `T` constant was computed `absolute - beat.start`; no values guessed |
-| Gap-fill | Each sequence's `durationInFrames` extends to the next beat's start |
-| Background underlay | Master composition has an `<AbsoluteFill style={{background: BG}} />` underneath everything |
-| End card | Final beat is the lockup + url scene per `end-card-pattern.md` |
-| Studio preview | All beats play, no black frames, reveals land on-cue |
+| Liczba bitów | Długość tablicy `beats` zgadza się z liczbą zarejestrowanych plików scen |
+| Wyprowadzenie lokalnych `T` | Każda stała `T` jest obliczona jako `absolute - beat.start`; żadna wartość nie jest zgadywana |
+| Wypełnianie luk | `durationInFrames` każdej sekwencji sięga do startu następnego bitu |
+| Podkład tła | Kompozycja główna ma `<AbsoluteFill style={{background: BG}} />` pod wszystkim |
+| Karta zakończenia | Ostatni bit to scena logo + url zgodna z `end-card-pattern.md` |
+| Podgląd w Studio | Wszystkie bity się odtwarzają, brak czarnych klatek, odsłonięcia trafiają w sygnały |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Scenes + master composition | `output/scenes/` and `output/Video1.tsx` (or the live Remotion project equivalent) | TSX |
-| Updated timing | `output/timing.ts` | TS |
+| Sceny i kompozycja główna | `output/scenes/` i `output/Video1.tsx` (lub odpowiednik w żywym projekcie Remotion) | TSX |
+| Zaktualizowany czas | `output/timing.ts` | TS |
 
-Stage 05 reads the composition by name from `Root.tsx`. No file handoff required beyond a passing studio preview.
+Etap 05 odczytuje kompozycję po nazwie z `Root.tsx`. Nie jest wymagane żadne przekazanie plików poza zaliczonym podglądem w Studio.

@@ -5,38 +5,38 @@ metadata:
   tags: remotion, video, animation, narration, react
 ---
 
-## When to Use
+## Kiedy używać
 
-Use this in Stage 04 after `beat-timings.md` is finalized. This skill encodes the four patterns that make narrated Remotion videos behave correctly:
+Używaj tego w etapie 04, gdy `beat-timings.md` jest sfinalizowany. Ten skill zawiera cztery wzorce, dzięki którym narracyjne wideo w Remotion zachowuje się poprawnie:
 
-1. **`timing.ts`** -- a single source of truth for beat boundaries
-2. **Beat-local time** -- each scene reads `useCurrentFrame()` inside its `<Sequence>`, so its `T` constants live in beat-local seconds
-3. **Gap-fill sequences** -- each scene's `durationInFrames` extends to the next beat's start, with a background `AbsoluteFill` underlay, so no black frames appear between scenes
-4. **End-card pattern** -- always lockup + website url, never a tagline overlay
+1. **`timing.ts`** -- jedno źródło prawdy dla granic bitów
+2. **Czas lokalny bitu** -- każda scena czyta `useCurrentFrame()` wewnątrz swojego `<Sequence>`, więc jej stałe `T` żyją w sekundach lokalnych bitu
+3. **Sekwencje wypełniania luk** -- `durationInFrames` każdej sceny sięga do startu następnego bitu, z tłem `AbsoluteFill` pod spodem, więc między scenami nie pojawiają się czarne klatki
+4. **Wzorzec zakończenia** -- zawsze logo + adres strony, nigdy nakładka z hasłem
 
-For deeper Remotion API reference, see the upstream `remotion-best-practices` skill in `../../../script-to-animation/skills/remotion-best-practices/`.
+Głębszą referencję API Remotion znajdziesz w upstreamowym skillu `remotion-best-practices` w `../../../script-to-animation/skills/remotion-best-practices/`.
 
-## Rules
+## Reguły
 
-- [`rules/timing-ts.md`](rules/timing-ts.md) -- the exact `timing.ts` structure
-- [`rules/beat-local-time.md`](rules/beat-local-time.md) -- why scenes use beat-local `T` constants and how to re-time when audio changes
-- [`rules/gap-fill-sequence.md`](rules/gap-fill-sequence.md) -- the `endFrame = next ? Math.floor(next.start*fps) : totalFrames` pattern
-- [`rules/end-card-pattern.md`](rules/end-card-pattern.md) -- lockup + url, springs, no tagline
+- [`rules/timing-ts.md`](rules/timing-ts.md) -- dokładna struktura `timing.ts`
+- [`rules/beat-local-time.md`](rules/beat-local-time.md) -- dlaczego sceny używają stałych `T` w czasie lokalnym bitu i jak przeliczać czas, gdy zmienia się audio
+- [`rules/gap-fill-sequence.md`](rules/gap-fill-sequence.md) -- wzorzec `endFrame = next ? Math.floor(next.start*fps) : totalFrames`
+- [`rules/end-card-pattern.md`](rules/end-card-pattern.md) -- logo + url, springi, bez hasła
 
-## Per-Scene Anatomy
+## Anatomia sceny
 
-Every scene file follows the same shape:
+Każdy plik sceny ma ten sam kształt:
 
 ```
-// Beat N -- short description (abs start - end seconds)
-// VO callouts (local seconds): tag = local_t
+// Bit N -- krótki opis (bezwzględny start - koniec w sekundach)
+// Podpisy VO (czas lokalny w sekundach): tag = local_t
 
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 const T = {
-  callout1: <local seconds>,
-  callout2: <local seconds>,
+  callout1: <sekundy lokalne>,
+  callout2: <sekundy lokalne>,
   // ...
 };
 
@@ -44,16 +44,16 @@ export const BeatN: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  // reveals keyed off t and T.*
+  // odsłonięcia powiązane z t i T.*
   return (/* JSX */);
 };
 ```
 
-When the audio is regenerated, `beat-timings.md` changes, `timing.ts` changes, and the per-scene `T` constants are re-derived from the new sub-callout values (absolute time minus the new beat start).
+Gdy audio zostanie wygenerowane ponownie, `beat-timings.md` się zmienia, `timing.ts` się zmienia, a stałe `T` każdej sceny są wyprowadzane na nowo z nowych wartości podpisów (czas bezwzględny minus nowy start bitu).
 
-## Master Composition
+## Komponent główny
 
-The master composition assembles every beat with gap-fill sequencing and mounts the audio once at the top:
+Komponent główny składa każdy bit z sekwencjonowaniem wypełniania luk i montuje audio raz, na górze:
 
 ```tsx
 <AbsoluteFill>
@@ -73,19 +73,19 @@ The master composition assembles every beat with gap-fill sequencing and mounts 
 </AbsoluteFill>
 ```
 
-`premountFor={30}` keeps each scene mounted one second before its start so spring entrances are already in flight when the cut happens.
+`premountFor={30}` utrzymuje każdą scenę zamontowaną sekundę przed jej startem, więc wejścia sprężynowe już się liczą, gdy nastąpi cięcie.
 
-## End-Card Convention
+## Konwencja zakończenia
 
-Configured assets: lockup at `{{LOCKUP_PATH}}`, website at `{{WEBSITE_URL}}`. The final beat is silent (no VO), runs ~5 seconds, fades in the lockup, draws a green rule, then reveals the url. No tagline overlay.
+Skonfigurowane zasoby: logo w `{{LOCKUP_PATH}}`, strona w `{{WEBSITE_URL}}`. Ostatni bit jest cichy (bez lektora), trwa ~5 sekund, pojawia się logo, rysuje się zielona linia, a potem ujawnia się url. Bez nakładki z hasłem.
 
-## When Audio Changes
+## Gdy audio się zmienia
 
-The hard rule: **audio change -> re-derive everything**. Procedure:
+Twarda zasada: **zmiana audio -> wyprowadź wszystko na nowo**. Procedura:
 
-1. Stage 03 produces a new `transcript.json` and `beat-timings.md`.
-2. Edit `timing.ts` with the new `start`/`end` values.
-3. For each scene, recompute its `T` constants from the new sub-callout absolute times.
-4. Re-render.
+1. Etap 03 produkuje nowe `transcript.json` i `beat-timings.md`.
+2. Edytuj `timing.ts` z nowymi wartościami `start`/`end`.
+3. Dla każdej sceny przelicz jej stałe `T` z nowych bezwzględnych czasów podpisów.
+4. Wyrenderuj ponownie.
 
-Never edit `T` constants by ear. They come from the transcript.
+Nigdy nie edytuj stałych `T` "na słuch". Pochodzą z transkryptu.

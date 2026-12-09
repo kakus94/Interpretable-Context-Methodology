@@ -1,17 +1,17 @@
-# Environment Template
+# Szablon środowiska
 
-The pipeline reads secrets from a local `.env` file. **Never commit `.env`.** This file shows what variables to populate locally.
+Potok czyta sekrety z lokalnego pliku `.env`. **Nigdy nie commituj `.env`.** Ten plik pokazuje, jakie zmienne wypełnić lokalnie.
 
-## Required `.env` Contents
+## Wymagana zawartość `.env`
 
-Create a file named `.env` in the project root (next to `package.json` or whichever directory hosts the Python scripts) with these keys:
+Utwórz plik o nazwie `.env` w katalogu głównym projektu (obok `package.json` lub katalogu z plikami Python) z tymi kluczami:
 
 ```
-# ElevenLabs (required for Stage 03 voice generation)
+# ElevenLabs (wymagane dla generowania lektora w etapie 03)
 ELEVEN_API_KEY=
 ELEVEN_VOICE_ID=
 
-# ElevenLabs voice settings (optional -- defaults shown)
+# Ustawienia głosu ElevenLabs (opcjonalne -- pokazane wartości domyślne)
 ELEVEN_MODEL_ID=eleven_v3
 ELEVEN_STABILITY=0.5
 ELEVEN_SIMILARITY_BOOST=0.75
@@ -19,14 +19,14 @@ ELEVEN_SPEED=1.0
 ELEVEN_OUTPUT_FORMAT=mp3_44100_128
 ```
 
-## How to Get the Values
+## Jak zdobyć wartości
 
-- `ELEVEN_API_KEY` -- ElevenLabs dashboard, Profile menu, "API Keys". Generate a new key for this project only.
-- `ELEVEN_VOICE_ID` -- ElevenLabs dashboard, "Voices", click your voice, copy the id from the URL or the voice settings panel.
+- `ELEVEN_API_KEY` -- panel ElevenLabs, menu profilu, "API Keys". Wygeneruj nowy klucz tylko dla tego projektu.
+- `ELEVEN_VOICE_ID` -- panel ElevenLabs, "Voices", kliknij swój głos, skopiuj ID z adresu URL lub z panelu ustawień głosu.
 
 ## `.gitignore`
 
-Confirm `.env` is in `.gitignore` before doing anything else:
+Przed czymkolwiek innym upewnij się, że `.env` jest w `.gitignore`:
 
 ```
 .env
@@ -34,13 +34,13 @@ Confirm `.env` is in `.gitignore` before doing anything else:
 .env.*.local
 ```
 
-## What the Stages Expect
+## Czego oczekują etapy
 
-| Stage | Reads From `.env` | Notes |
+| Etap | Czyta z `.env` | Uwagi |
 |-------|-------------------|-------|
-| 03-voice | `ELEVEN_API_KEY`, `ELEVEN_VOICE_ID`, plus the optional voice-settings vars | The Python script in `skills/elevenlabs-narration/scripts/generate-audio.py` loads these via `python-dotenv`. |
-| All others | Nothing | Stages 01, 02, 04, 05 do not call any paid service. |
+| 03-voice | `ELEVEN_API_KEY`, `ELEVEN_VOICE_ID` oraz opcjonalne zmienne ustawień głosu | Skrypt Python `skills/elevenlabs-narration/scripts/generate-audio.py` wczytuje je przez `python-dotenv`. |
+| Wszystkie pozostałe | Nic | Etapy 01, 02, 04 i 05 nie wywołują żadnej płatnej usługi. |
 
-## What Never Goes Into `.env`
+## Czego NIE wpisujemy do `.env`
 
-Per-video creative content (script text, beat timings, scene code). Those live in stage outputs and are committed normally. `.env` is for credentials only.
+Treści kreatywnej dla konkretnego wideo (tekst scenariusza, czasy bitów, kod scen). Te żyją w wynikach etapów i są commitowane normalnie. `.env` służy wyłącznie do danych uwierzytelniających.

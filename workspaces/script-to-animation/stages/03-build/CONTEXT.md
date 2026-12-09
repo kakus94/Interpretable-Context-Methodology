@@ -1,48 +1,48 @@
-# Stage 03: Build
+# Etap 03: Budowa
 
-Take an animation spec and produce Remotion component code.
+Weź specyfikację animacji i stwórz kod komponentów Remotion.
 
-<!-- After loading the reference docs and skill rules below, you have the complete
-     reference. Do not read other output/ files to learn patterns. -->
+<!-- Po wczytaniu dokumentów referencyjnych i reguł skilli poniżej masz pełną referencję.
+     Nie czytaj innych plików output/, by poznać wzorce. -->
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Previous stage | `../02-spec/output/` | Most recent spec file (full) | The spec to implement |
-| Reference | `references/build-conventions.md` | Full file | File structure, naming, beat/composition patterns |
-| Skill | `../../skills/remotion-best-practices/SKILL.md` | Index, then load rule files as needed | Remotion APIs, animations, timing, sequencing, transitions |
-| Skill | `../../skills/frontend-design/SKILL.md` | Full file | Design thinking, aesthetics |
-| Stage 02 reference | `../02-spec/references/component-registry.md` | Full file | Component implementation reference |
-| Stage 02 reference | `../02-spec/references/design-system.md` | "Colors" and "Typography" sections | Exact values for code |
-| Reference | `references/remotion-setup.md` | Full file | Project setup, rendering, troubleshooting |
+| Poprzedni etap | `../02-spec/output/` | Najnowszy plik specyfikacji (cały) | Specyfikacja do wdrożenia |
+| Referencja | `references/build-conventions.md` | Cały plik | Struktura plików, nazewnictwo, wzorce bitów i kompozycji |
+| Skill | `../../skills/remotion-best-practices/SKILL.md` | Indeks, potem wczytuj pliki reguł w miarę potrzeby | API Remotion, animacje, czas, sekwencjonowanie, przejścia |
+| Skill | `../../skills/frontend-design/SKILL.md` | Cały plik | Myślenie o designie, estetyka |
+| Referencja etapu 02 | `../02-spec/references/component-registry.md` | Cały plik | Referencja implementacji komponentów |
+| Referencja etapu 02 | `../02-spec/references/design-system.md` | Sekcje "Colors" i "Typography" | Dokładne wartości do kodu |
+| Referencja | `references/remotion-setup.md` | Cały plik | Konfiguracja projektu, renderowanie, rozwiązywanie problemów |
 
 ## Process
 
-1. Read the spec from `../02-spec/output/`
-2. Create the composition folder structure per build conventions
-3. Interpret the spec's visual concepts and implement each beat as a separate component. The spec defines WHAT and WHEN; choose HOW (animation approach, layout, component choices, transitions)
-4. Use exact values from the design system for all colors, fonts, and sizes
-5. Stitch beats together in the index composition file with transitions (no hard cuts unless the spec specifically calls for one)
-6. Follow file naming conventions
-7. Run the audit checks below. If any fail, revise before saving
-8. Save to output/
+1. Przeczytaj specyfikację z `../02-spec/output/`
+2. Utwórz strukturę folderów kompozycji zgodnie z konwencjami budowy
+3. Zinterpretuj koncepcje wizualne ze specyfikacji i wdroż każdy bit jako osobny komponent. Specyfikacja określa CO i KIEDY; ty wybierasz JAK (podejście do animacji, układ, wybór komponentów, przejścia)
+4. Używaj dokładnych wartości z systemu designu dla wszystkich kolorów, czcionek i rozmiarów
+5. Połącz bity w pliku kompozycji głównej z przejściami (bez twardych cięć, chyba że specyfikacja wyraźnie tego wymaga)
+6. Przestrzegaj konwencji nazewnictwa plików
+7. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem
+8. Zapisz do output/
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Spec coverage | Every beat from the spec has a corresponding implementation |
-| Design system compliance | Colors, fonts, and sizes reference shared constants, not hardcoded values |
-| Platform specs | Output dimensions and duration match platform requirements |
-| Transitions | No hard cuts between beats (unless spec specifically calls for it) |
-| Mobile readability | All text is readable at phone resolution |
-| Safe zones | No critical content in the outer 5% of frame |
+| Pokrycie specyfikacji | Każdy bit ze specyfikacji ma odpowiednią implementację |
+| Zgodność z systemem designu | Kolory, czcionki i rozmiary odwołują się do wspólnych stałych, a nie wartości wpisanych na sztywno |
+| Specyfikacje platform | Wymiary i czas trwania wyniku zgadzają się z wymaganiami platformy |
+| Przejścia | Brak twardych cięć między bitami (chyba że specyfikacja wyraźnie tego wymaga) |
+| Czytelność na telefonie | Cały tekst czytelny w rozdzielczości telefonu |
+| Strefy bezpieczne | Brak kluczowych treści w zewnętrznych 5% kadru |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Remotion composition | `output/[topic-slug]/` | Folder with index.tsx, beats/*.tsx, and assets/ |
+| Kompozycja Remotion | `output/[topic-slug]/` | Folder z index.tsx, beats/*.tsx i assets/ |
 
-The code files in `output/` are the human edit surface. Tweak animations, adjust timing, modify component props directly.
+Pliki kodu w `output/` to powierzchnia edycji dla człowieka. Dostosuj animacje, zmień czas, modyfikuj propsy komponentów bezpośrednio.

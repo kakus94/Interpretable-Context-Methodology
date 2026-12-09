@@ -1,8 +1,8 @@
-# Build Conventions
+# Konwencje budowy
 
-How to structure the JS file and HTML files for each session deck.
+Jak strukturyzować plik JS i pliki HTML dla każdej prezentacji sesji.
 
-## File Naming
+## Nazewnictwo plików
 
 ```
 output/
@@ -18,13 +18,13 @@ output/
     └── session-01-intro.pptx
 ```
 
-- Session folders: `[session-slug]/` matching the outline file name
-- HTML files: `slide-[NN]-[short-name].html` (zero-padded, two digits)
-- Images: all rasterized PNGs go in `images/` subfolder
-- JS file: same name as session folder
-- Output pptx: same name as session folder
+- Foldery sesji: `[session-slug]/`, zgodne z nazwą pliku konspektu
+- Pliki HTML: `slide-[NN]-[krotka-nazwa].html` (z zerami wiodącymi, dwie cyfry)
+- Obrazy: wszystkie zrastrowane PNG trafiają do podfolderu `images/`
+- Plik JS: ta sama nazwa co folder sesji
+- Wynikowy pptx: ta sama nazwa co folder sesji
 
-## JS File Structure
+## Struktura pliku JS
 
 ```javascript
 const pptxgen = require('pptxgenjs');
@@ -37,20 +37,20 @@ async function build() {
     pptx.author = '[INSTRUCTOR_NAME]';
     pptx.title = '[SESSION_TITLE]';
 
-    // Step 1: Rasterize any gradients or icons
+    // Krok 1: Zrastrowanie gradientów lub ikon
     // await createGradient(...);
     // await rasterizeIcon(...);
 
-    // Step 2: Convert HTML slides to PowerPoint
+    // Krok 2: Konwersja slajdów HTML na PowerPoint
     await html2pptx('slide-01-title.html', pptx);
     const { slide: s2, placeholders: p2 } = await html2pptx('slide-02-data.html', pptx);
 
-    // Step 3: Add charts/tables to placeholder areas
+    // Krok 3: Dodanie wykresów/tabel w obszarach placeholderów
     if (p2.length > 0) {
         s2.addChart(pptx.charts.BAR, chartData, { ...p2[0] });
     }
 
-    // Step 4: Save
+    // Krok 4: Zapis
     await pptx.writeFile({ fileName: '[session-slug].pptx' });
     console.log('Done');
 }
@@ -58,9 +58,9 @@ async function build() {
 build().catch(console.error);
 ```
 
-## HTML Template
+## Szablon HTML
 
-Every HTML slide starts from this base:
+Każdy slajd HTML zaczyna się od tej bazy:
 
 ```html
 <!DOCTYPE html>
@@ -76,18 +76,18 @@ body {
 </style>
 </head>
 <body>
-<!-- Slide content here -->
+<!-- Treść slajdu tutaj -->
 </body>
 </html>
 ```
 
-## Checklist Before Running
+## Lista kontrolna przed uruchomieniem
 
-- [ ] All text is inside `<p>`, `<h1>`-`<h6>`, `<ul>`, or `<ol>`
-- [ ] No `<br>` tags anywhere
-- [ ] No CSS gradients (all gradients are PNG images)
-- [ ] No manual bullet symbols
-- [ ] All fonts are web-safe
-- [ ] Hex colors in PptxGenJS do NOT have `#` prefix
-- [ ] Chart/table areas use `class="placeholder"`
-- [ ] Body dimensions match: 720pt x 405pt
+- [ ] Cały tekst jest w `<p>`, `<h1>`-`<h6>`, `<ul>` lub `<ol>`
+- [ ] Nigdzie nie ma tagów `<br>`
+- [ ] Brak gradientów CSS (wszystkie gradienty są obrazami PNG)
+- [ ] Brak ręcznych symboli punktorów
+- [ ] Wszystkie czcionki są web-safe
+- [ ] Kody hex w PptxGenJS NIE mają prefiksu `#`
+- [ ] Obszary wykresów/tabel używają `class="placeholder"`
+- [ ] Wymiary body zgodne: 720pt x 405pt

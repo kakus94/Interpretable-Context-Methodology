@@ -1,54 +1,54 @@
-# Stage 03: Outline
+# Etap 03: Konspekt
 
-Create a detailed slide-by-slide outline for each session in the curriculum.
+Przygotuj szczegółowy konspekt slajd po slajdzie dla każdej sesji z programu.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Previous stage | `../02-curriculum/output/[course-slug]-curriculum.md` | Full file | Session structure and content allocation |
-| Previous stage | `../02-curriculum/output/[course-slug]-meta.md` | Full file | Course name, audience, session count |
-| Shared | `../../shared/producer-identity.md` | Full file | Producer name |
-| Template | `../../shared/course-meta.md` | Full file | Template for collecting course details (if entering here) |
-| Design system | `../../design-system/CONTEXT.md` | Routes to palette, typography | Visual direction |
-| Skill | `../../skills/pptx/SKILL.md` | Design principles, layout constraints | Slide layout rules |
-| Skill | `../../skills/frontend-design/SKILL.md` | Full file | Design thinking, aesthetics |
-| Reference | `references/slide-patterns.md` | Full file | Common slide types and when to use each |
+| Poprzedni etap | `../02-curriculum/output/[course-slug]-curriculum.md` | Cały plik | Struktura sesji i przypisanie treści |
+| Poprzedni etap | `../02-curriculum/output/[course-slug]-meta.md` | Cały plik | Nazwa kursu, grupa docelowa, liczba sesji |
+| Wspólne | `../../shared/producer-identity.md` | Cały plik | Nazwa producenta |
+| Szablon | `../../shared/course-meta.md` | Cały plik | Szablon do zbierania szczegółów kursu (jeśli wchodzisz tutaj) |
+| System designu | `../../design-system/CONTEXT.md` | Kieruje do palety i typografii | Kierunek wizualny |
+| Skill | `../../skills/pptx/SKILL.md` | Zasady designu, ograniczenia układu | Reguły układu slajdów |
+| Skill | `../../skills/frontend-design/SKILL.md` | Cały plik | Myślenie o designie, estetyka |
+| Referencja | `references/slide-patterns.md` | Cały plik | Typowe typy slajdów i kiedy każdego używać |
 
 ## Process
 
-1. If this is the entry stage (no Stage 02 output exists), collect course metadata from the user and write it to `output/[course-slug]-meta.md`. Also ask for the curriculum or have the user provide it directly.
-2. Read the curriculum document
-3. Load the design system via its CONTEXT.md
-4. For each session in the curriculum:
-   a. Determine slide count (target 15-25)
-   b. Choose a slide type for each slide from the patterns library
-   c. Write the content for each slide (title, bullets, speaker notes)
-   d. Add visual direction (which colors, layout variant, chart/image needed)
-   e. Flag any slide that needs a chart, table, or image (becomes a `class="placeholder"` in Stage 04)
-5. Verify no single-column chart-below-text layouts (pptx SKILL.md constraint)
-6. **[Checkpoint]** -- Present the outlines to the user. Ask: Do the slide flows make sense? Any slides to add, remove, or restructure?
-7. Run the audit checks below. If any fail, revise before saving.
-8. Save one outline file per session
+1. Jeśli to etap wejściowy (nie istnieje wynik etapu 02), zbierz od użytkownika metadane kursu i zapisz do `output/[course-slug]-meta.md`. Poproś też o program kursu lub niech użytkownik podsunie go bezpośrednio.
+2. Przeczytaj dokument programu kursu
+3. Wczytaj system designu przez jego CONTEXT.md
+4. Dla każdej sesji w programie:
+   a. Określ liczbę slajdów (celuj w 15-25)
+   b. Wybierz typ slajdu dla każdego slajdu z biblioteki wzorców
+   c. Napisz treść każdego slajdu (tytuł, punkty, notatki dla prezentera)
+   d. Dodaj wskazówki wizualne (jakie kolory, wariant układu, czy potrzebny wykres/obraz)
+   e. Oznacz każdy slajd wymagający wykresu, tabeli lub obrazu (w etapie 04 stanie się to `class="placeholder"`)
+5. Sprawdź, czy nie ma układów jednokolumnowych z wykresem pod tekstem (ograniczenie z SKILL.md pptx)
+6. **[Checkpoint]** -- Przedstaw konspekty użytkownikowi. Zapytaj: Czy przepływ slajdów ma sens? Czy trzeba dodać, usunąć lub przebudować slajdy?
+7. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem.
+8. Zapisz jeden plik konspektu na sesję
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 5 | Complete slide outlines for all sessions with types, content, and visual direction | Whether slide flow, content density, and visual direction are right |
+| 5 | Kompletne konspekty slajdów dla wszystkich sesji z typami, treścią i wskazówkami wizualnymi | Czy przepływ slajdów, gęstość treści i kierunek wizualny są właściwe |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Slide count | Each session has 15-25 slides |
-| Layout compliance | No single-column chart-below-text layouts (pptx skill constraint) |
-| Visual direction | Every slide has a specified color scheme and layout variant |
-| Content completeness | Every learning objective from the curriculum is addressed by at least one slide |
+| Liczba slajdów | Każda sesja ma 15-25 slajdów |
+| Zgodność z układem | Brak układów jednokolumnowych z wykresem pod tekstem (ograniczenie skilla pptx) |
+| Kierunek wizualny | Każdy slajd ma określony schemat kolorów i wariant układu |
+| Kompletność treści | Każdy cel nauczania z programu jest adresowany przez co najmniej jeden slajd |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Course metadata | `output/[course-slug]-meta.md` | Carried forward or newly collected |
-| Session outlines | `output/[session-slug]-outline.md` (one per session) | Markdown: slide-by-slide with type, content, notes, visual direction |
+| Metadane kursu | `output/[course-slug]-meta.md` | Przeniesione lub nowo zebrane |
+| Konspekty sesji | `output/[session-slug]-outline.md` (jeden na sesję) | Markdown: slajd po slajdzie z typem, treścią, notatkami i kierunkiem wizualnym |

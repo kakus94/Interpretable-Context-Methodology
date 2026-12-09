@@ -1,122 +1,122 @@
-# Example Workspace: Script-to-Animation
+# Przykładowy workspace: Script-to-Animation
 
-A condensed summary of the script-to-animation workspace. Use this as a reference when building new workspaces to understand what a completed MWP workspace looks like.
-
----
-
-## Overview
-
-**What it does:** Takes a content idea through three stages to produce an animated video.
-**Stages:** 3 (script writing, animation specification, code build)
-**Target user:** Content creators who produce educational/explainer video content
-**Bundled skills:** remotion-best-practices (Remotion API, 35 rule files), frontend-design (design philosophy)
+Skondensowane podsumowanie workspace'u script-to-animation. Używaj go jako odniesienia przy budowie nowych workspace'ów, by zrozumieć, jak wygląda ukończony workspace MWP.
 
 ---
 
-## Stage Summary
+## Przegląd
 
-### 01-script: Topic to Finished Script
-- **Input:** A topic or content idea from the user
-- **References loaded:** Voice rules (Hard Constraints, Sentence Rules, Pacing), brand identity, hook system, script templates, content pillars (relevant pillar only), value framework, platform specs
-- **Checkpoints:**
-  - After ideation: agent presents 3-5 concept angles with value slot tags, human picks direction
-  - After value brief: agent presents concept + value slots + format + hook + close, human confirms
-- **Audit:** Voice constraint violations, value delivery, hook timing, close quality, retention beats (no 5s gap without a beat), share test
-- **Output:** A markdown script with metadata header (pillar, hook type, template, value slots, duration, platform)
-- **Human edit surface:** The finished script. User can rewrite lines, change the hook, adjust timing.
-
-### 02-spec: Script to Animation Specification
-- **Input:** The finished script from 01-script/output/
-- **References loaded:** Spec format (contract style), design system (colors, typography), animation guide, frontend-design skill
-- **Audit:** Mute test, one concept per beat, contract purity (zero component names or frame numbers), key moments identified, audio sync points, color flow
-- **Output:** Contract-format spec with beat map, visual philosophy, key moments, audio sync points, color flow
-- **Human edit surface:** The spec file. User can adjust timing, change visual concepts, refine the color arc.
-- **Key principle:** The spec defines WHAT and WHEN, not HOW. No component names, frame numbers, pixel positions, or prop definitions.
-
-### 03-build: Spec to Remotion Code
-- **Input:** The animation spec from 02-spec/output/
-- **References loaded:** Build conventions, remotion-best-practices skill (loads rule files as needed), frontend-design skill, component registry (from stage 02), design system with recipes (from stage 02), remotion-setup.md
-- **Audit:** Spec coverage, design system compliance (shared constants), platform specs, transitions (no hard cuts), mobile readability, safe zones
-- **Output:** A folder of Remotion/React components (.tsx files) with shared constants
-- **Human edit surface:** The code files. User can tweak animations directly.
-- **Note:** This stage is optional. Some users stop at the spec stage.
-- **Key principle:** The builder has creative freedom for HOW within the spec (WHAT/WHEN) and design system (quality floor). Does not read other output/ files to learn patterns.
+**Co robi:** Prowadzi pomysł na treść przez trzy etapy do animowanego wideo.
+**Etapy:** 3 (pisanie scenariusza, specyfikacja animacji, budowa kodu)
+**Docelowy użytkownik:** Twórcy treści, którzy produkują edukacyjne i objaśniające materiały wideo
+**Dołączone skille:** remotion-best-practices (API Remotion, 35 plików reguł), frontend-design (filozofia designu)
 
 ---
 
-## Shared Context
+## Podsumowanie etapów
 
-### Brand Vault (brand-vault/)
-Two files, each with selectively loaded sections:
-- **voice-rules.md** -- Structured as Hard Constraints (numbered error list), Sentence Rules (wrong/right pairs with verbatim examples), and Pacing. Plus "What the Voice Is NOT" and "Strategic Rationale". Agents load the rules sections, not the strategic rationale.
-- **identity.md** -- Brand name, audience, positioning, content mission.
+### 01-script: Temat do gotowego scenariusza
+- **Wejście:** Temat lub pomysł na treść od użytkownika
+- **Załadowane referencje:** Zasady głosu (Twarde ograniczenia, Reguły zdań, Tempo), tożsamość marki, system haczyków, szablony scenariuszy, filary treści (tylko odpowiedni filar), ramy wartości, specyfikacje platform
+- **Checkpointy:**
+  - Po ideacji: agent przedstawia 3-5 kątów koncepcji z tagami slotów wartości, człowiek wybiera kierunek
+  - Po briefie wartości: agent przedstawia koncepcję + sloty wartości + format + haczyk + zakończenie, człowiek potwierdza
+- **Audyt:** Naruszenia ograniczeń głosu, dostarczanie wartości, czas haczyka, jakość zakończenia, punkty zatrzymania uwagi (brak 5-sekundowej przerwy bez punktu), test udostępnienia
+- **Wyjście:** Scenariusz w markdown z nagłówkiem metadanych (filar, typ haczyka, szablon, sloty wartości, czas trwania, platforma)
+- **Powierzchnia edycji dla człowieka:** Gotowy scenariusz. Użytkownik może przepisać linie, zmienić haczyk, dostosować czas.
 
-The brand vault has its own CONTEXT.md that tells agents which sections of which files to load.
+### 02-spec: Scenariusz do specyfikacji animacji
+- **Wejście:** Gotowy scenariusz z 01-script/output/
+- **Załadowane referencje:** Format specyfikacji (styl kontraktu), system designu (kolory, typografia), przewodnik po animacji, skill frontend-design
+- **Audyt:** Test wyciszenia, jedna koncepcja na bit, czystość kontraktu (zero nazw komponentów i numerów klatek), zidentyfikowane kluczowe momenty, punkty synchronizacji audio, przepływ kolorów
+- **Wyjście:** Specyfikacja w formacie kontraktu z mapą bitów, filozofią wizualną, kluczowymi momentami, punktami synchronizacji audio i przepływem kolorów
+- **Powierzchnia edycji dla człowieka:** Plik specyfikacji. Użytkownik może dostosować czas, zmienić koncepcje wizualne, dopracować łuk kolorów.
+- **Kluczowa zasada:** Specyfikacja definiuje CO i KIEDY, a nie JAK. Brak nazw komponentów, numerów klatek, pozycji w pikselach i definicji propsów.
 
-### Shared Files (shared/)
-- **platform-specs.md** -- Resolution, duration, format per platform. Used by stage 01 (for duration constraints) and implicitly by stages 02-03 (for visual constraints).
+### 03-build: Specyfikacja do kodu Remotion
+- **Wejście:** Specyfikacja animacji z 02-spec/output/
+- **Załadowane referencje:** Konwencje budowy, skill remotion-best-practices (ładuje pliki reguł w miarę potrzeby), skill frontend-design, rejestr komponentów (z etapu 02), system designu z przepisami (z etapu 02), remotion-setup.md
+- **Audyt:** Pokrycie specyfikacji, zgodność z systemem designu (wspólne stałe), specyfikacje platform, przejścia (brak twardych cięć), czytelność na telefonie, strefy bezpieczne
+- **Wyjście:** Folder komponentów Remotion/React (pliki .tsx) ze wspólnymi stałymi
+- **Powierzchnia edycji dla człowieka:** Pliki kodu. Użytkownik może bezpośrednio poprawiać animacje.
+- **Uwaga:** Ten etap jest opcjonalny. Niektórzy użytkownicy zatrzymują się na etapie specyfikacji.
+- **Kluczowa zasada:** Budowniczy ma swobodę twórczą co do JAK w ramach specyfikacji (CO/KIEDY) i systemu designu (próg jakości). Nie czyta innych plików output/, by nauczyć się wzorców.
 
 ---
 
-## Bundled Skills (skills/)
+## Wspólny kontekst
 
-Skills are copied from local installations or cloned from GitHub during workspace scaffolding. They replace custom reference docs when the skill covers the same ground.
+### Brand vault (brand-vault/)
+Dwa pliki, z których każdy ma selektywnie wczytywane sekcje:
+- **voice-rules.md** -- Ustrukturyzowany jako Twarde ograniczenia (ponumerowana lista błędów), Reguły zdań (pary błędne/poprawne z dosłownymi przykładami) i Tempo. Plus "Czym głos NIE jest" i "Uzasadnienie strategiczne". Agenci wczytują sekcje reguł, nie uzasadnienie strategiczne.
+- **identity.md** -- Nazwa marki, odbiorca, pozycjonowanie, misja treści.
 
-- **remotion-best-practices/** -- SKILL.md index + 35 rule files covering animations, timing, sequencing, transitions, fonts, audio, charts, text animations, 3D, captions, and more. Includes example .tsx assets. Replaces what would have been a hand-written Remotion API reference.
-- **frontend-design/** -- SKILL.md with design philosophy, aesthetics guidelines, avoiding generic AI look. Referenced by stages 02 and 03 for visual direction.
+Brand vault ma własny CONTEXT.md, który mówi agentom, które sekcje których plików wczytać.
 
-Stage CONTEXT.md files reference skills in their Inputs table:
+### Pliki wspólne (shared/)
+- **platform-specs.md** -- Rozdzielczość, czas trwania, format dla każdej platformy. Używany przez etap 01 (dla ograniczeń czasu trwania) i domyślnie przez etapy 02-03 (dla ograniczeń wizualnych).
+
+---
+
+## Dołączone skille (skills/)
+
+Skille są kopiowane z lokalnych instalacji lub klonowane z GitHuba podczas tworzenia szkieletu workspace'u. Zastępują własne dokumenty referencyjne, gdy skill obejmuje ten sam obszar.
+
+- **remotion-best-practices/** -- Indeks SKILL.md + 35 plików reguł obejmujących animacje, czasy, sekwencjonowanie, przejścia, czcionki, audio, wykresy, animacje tekstu, 3D, napisy i więcej. Zawiera przykładowe zasoby .tsx. Zastępuje ręcznie pisaną referencję API Remotion.
+- **frontend-design/** -- SKILL.md z filozofią designu, wytycznymi estetycznymi, unikaniem generycznego wyglądu AI. Używany przez etapy 02 i 03 jako wskazówka wizualna.
+
+Pliki CONTEXT.md etapów odwołują się do skilli w tabeli Inputs:
 ```
-| Skill | `../../skills/remotion-best-practices/SKILL.md` | Index, then load rules as needed | Remotion APIs |
-| Skill | `../../skills/frontend-design/SKILL.md` | Full file | Design thinking |
+| Skill | `../../skills/remotion-best-practices/SKILL.md` | Indeks, potem wczytuj reguły w miarę potrzeby | API Remotion |
+| Skill | `../../skills/frontend-design/SKILL.md` | Cały plik | Myślenie o designie |
 ```
 
 ---
 
-## Reference File Strategy
+## Strategia plików referencyjnych
 
-Each stage has its own `references/` folder with workspace-specific files:
+Każdy etap ma własny folder `references/` z plikami specyficznymi dla workspace'u:
 - 01-script: hook-system.md, script-templates.md, content-pillars.md, value-framework.md
-- 02-spec: spec-format.md, component-registry.md, design-system.md (with recipes + anti-patterns + production checklist), animation-guide.md
+- 02-spec: spec-format.md, component-registry.md, design-system.md (z przepisami, antywzorcami i listą kontrolną produkcji), animation-guide.md
 - 03-build: build-conventions.md, remotion-setup.md
 
-**Key design decisions:**
-- component-registry.md lives in stage 02. Stage 03 references it via a one-way path (`../02-spec/references/component-registry.md`). One canonical source, no duplication.
-- design-system.md includes Recipes (depth stack, surface treatment, beat orchestration, transitions), Anti-Patterns table, and Production Checklist. The build stage audit references this checklist.
-- Spec format uses contract style (beat map, visual philosophy, key moments, audio sync points, color flow). No component names or frame numbers.
-- Build conventions establish creative freedom: spec = WHAT/WHEN, design system = quality floor, builder = HOW.
+**Kluczowe decyzje projektowe:**
+- component-registry.md znajduje się w etapie 02. Etap 03 odwołuje się do niego jednokierunkową ścieżką (`../02-spec/references/component-registry.md`). Jedno kanoniczne źródło, bez duplikacji.
+- design-system.md zawiera Przepisy (stos głębi, obróbka powierzchni, orkiestracja bitów, przejścia), tabelę Antywzorców i Listę kontrolną produkcji. Audyt etapu budowy odwołuje się do tej listy.
+- Format specyfikacji używa stylu kontraktu (mapa bitów, filozofia wizualna, kluczowe momenty, punkty synchronizacji audio, przepływ kolorów). Bez nazw komponentów ani numerów klatek.
+- Konwencje budowy ustalają swobodę twórczą: specyfikacja = CO/KIEDY, system designu = próg jakości, budowniczy = JAK.
 
-**Skills vs. references:** The remotion-best-practices skill handles all Remotion API knowledge (interpolate, spring, Sequence, etc.). The workspace-specific build-conventions.md handles folder structure, beat patterns, and shared constants integration that are unique to this workflow.
-
----
-
-## Placeholder Strategy
-
-**What got placeholders:** Brand name, voice hard constraints (3), voice examples (2 wrong/right pairs), voice pacing description, voice anti-pattern, target audience, brand mission, content pillars, value type descriptions (4), hook style, primary platform, target duration, colors (5 values), fonts (2 values), positioning, content mission.
-
-**What was hardcoded:** File structure, process steps, section headings, the stage contract pattern, component registry entries, spec format structure, build conventions, audit checks, checkpoint tables, design system recipes.
-
-**Rule of thumb:** If it varies from one user to another, it is a placeholder. If it is part of the framework's structure, it is hardcoded.
+**Skille a referencje:** Skill remotion-best-practices obsługuje całą wiedzę o API Remotion (interpolate, spring, Sequence itd.). Specyficzny dla workspace'u build-conventions.md obsługuje strukturę folderów, wzorce bitów i integrację wspólnych stałych, które są unikalne dla tego workflow.
 
 ---
 
-## Conditional Sections
+## Strategia placeholderów
 
-Two types of optional content:
-- **Stage removal:** If the user does not need the build stage, the entire `stages/03-build/` folder is removed during onboarding. The workspace CONTEXT.md has a `{{?BUILD_STAGE}}...{{/BUILD_STAGE}}` block around the build stage routing entry.
-- **Partial content:** If the user has fewer than 5 content pillars, the unused pillar sections in content-pillars.md are removed via `{{?PILLAR_4}}...{{/PILLAR_4}}` and `{{?PILLAR_5}}...{{/PILLAR_5}}`.
+**Co dostało placeholdery:** Nazwa marki, twarde ograniczenia głosu (3), przykłady głosu (2 pary błędne/poprawne), opis tempa głosu, antywzorzec głosu, docelowy odbiorca, misja marki, filary treści, opisy typów wartości (4), styl haczyka, główna platforma, docelowy czas trwania, kolory (5 wartości), czcionki (2 wartości), pozycjonowanie, misja treści.
 
-Both conditional blocks wrap entire sections (heading + content), following the conditional section rule.
+**Co zostało zahardkodowane:** Struktura plików, kroki procesu, nagłówki sekcji, wzorzec kontraktu etapu, wpisy rejestru komponentów, struktura formatu specyfikacji, konwencje budowy, kontrole audytu, tabele checkpointów, przepisy systemu designu.
+
+**Reguła kciuka:** Jeśli różni się u poszczególnych użytkowników, jest placeholderem. Jeśli jest częścią struktury frameworka, jest zahardkodowane.
+
+---
+
+## Sekcje warunkowe
+
+Dwa typy opcjonalnej treści:
+- **Usunięcie etapu:** Jeśli użytkownik nie potrzebuje etapu budowy, cały folder `stages/03-build/` jest usuwany podczas onboardingu. CONTEXT.md workspace'u ma blok `{{?BUILD_STAGE}}...{{/BUILD_STAGE}}` wokół wpisu routingu etapu budowy.
+- **Częściowa treść:** Jeśli użytkownik ma mniej niż 5 filarów treści, nieużywane sekcje filarów w content-pillars.md są usuwane przez `{{?PILLAR_4}}...{{/PILLAR_4}}` i `{{?PILLAR_5}}...{{/PILLAR_5}}`.
+
+Oba bloki warunkowe obejmują całe sekcje (nagłówek + treść), zgodnie z regułą sekcji warunkowych.
 
 ---
 
 ## Onboarding
 
-14 flat questions asked all at once. The user answers in a single message:
-- Brand name, example sentences (right + wrong), error patterns, adjectives, audience, mission, content pillars, value types, hook style, platform/duration, colors, fonts, Remotion yes/no
+14 płaskich pytań zadanych naraz. Użytkownik odpowiada jedną wiadomością:
+- Nazwa marki, przykładowe zdania (poprawne i błędne), wzorce błędów, przymiotniki, odbiorca, misja, filary treści, typy wartości, styl haczyka, platforma/czas trwania, kolory, czcionki, tak/nie dla Remotion
 
-Voice questions extract concrete rules, not descriptions. "Give me 2-3 sentences that sound like your brand" produces pattern-matchable examples. "Describe your voice" produces an abstraction the agent must interpret.
+Pytania o głos wyciągają konkretne reguły, a nie opisy. "Podaj 2-3 zdania, które brzmią jak twoja marka" daje przykłady nadające się do dopasowania wzorcem. "Opisz swój głos" daje abstrakcję, którą agent musi zinterpretować.
 
-**Two-pass process:** After collecting answers, the agent populates voice rules and presents the Hard Constraints, Sentence Rules, and Pacing sections to the user for review. The user edits before rules are finalized. This catches misinterpretations and produces better constraints than one-shot derivation.
+**Proces dwuprzebiegowy:** Po zebraniu odpowiedzi agent wypełnia reguły głosu i przedstawia sekcje Twardych ograniczeń, Reguł zdań i Tempa do przeglądu przez użytkownika. Użytkownik edytuje je, zanim reguły zostaną sfinalizowane. Dzięki temu wychwytywane są błędne interpretacje i powstają lepsze ograniczenia niż przy jednorazowym wyprowadzeniu.
 
-Post-onboarding: the agent scans for remaining `{{` patterns to catch anything missed.
+Po onboardingu: agent skanuje pozostałe wzorce `{{`, by wyłapać wszystko, co zostało pominięte.

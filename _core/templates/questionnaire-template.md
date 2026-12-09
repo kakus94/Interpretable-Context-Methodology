@@ -1,48 +1,48 @@
-# Onboarding Questionnaire
+# Kwestionariusz onboardingu
 
-<!-- Agent instructions: Read this file when the user types "setup". Ask ALL questions
-     in a single conversational pass. The user should be able to answer everything in one
-     message. Collect answers. Replace placeholders across the specified files. After all
-     replacements, verify no {{PLACEHOLDER}} patterns remain in the workspace. -->
+<!-- Instrukcje dla agenta: Przeczytaj ten plik, gdy użytkownik wpisze "setup". Zadaj WSZYSTKIE
+     pytania w jednym przebiegu rozmowy. Użytkownik powinien móc odpowiedzieć na wszystko w jednej
+     wiadomości. Zbierz odpowiedzi. Zastąp placeholdery we wskazanych plikach. Po wszystkich
+     podstawieniach sprawdź, czy w workspace'ie nie zostały wzorce {{PLACEHOLDER}}. -->
 
-<!-- Questionnaire design rules:
-     1. FLAT STRUCTURE: No category groupings. Just a numbered list of questions.
-     2. ALL AT ONCE: Every question appears in one pass. The user answers in one message.
-     3. SYSTEM-LEVEL ONLY: Questions configure the production system, not a specific run.
-        Per-run details (project name, topic, audience) are collected conversationally
-        at the start of each pipeline run by the entry stage.
-     4. DERIVE, DON'T ASK: If a field can be derived from other answers, the agent fills
-        it in without asking. List derived fields under the question they depend on.
-     5. SENSIBLE DEFAULTS: Every question should have a default or example so the user
-        can skip what they don't care about.
-     6. ASK ONCE, NEVER AGAIN: After setup, the user should never be asked these questions
-        again. The answers are baked into the workspace files permanently.
-     7. EXAMPLES OVER DESCRIPTIONS: For voice/style questions, ask for concrete examples
-        (sentences that sound right, sentences that sound wrong, specific error patterns)
-        rather than abstract descriptions. Examples are pattern-matchable. Descriptions
-        require interpretation and produce weaker constraints. -->
+<!-- Zasady projektowania kwestionariusza:
+     1. PŁASKA STRUKTURA: Bez grupowania w kategorie. Tylko ponumerowana lista pytań.
+     2. WSZYSTKO NARAZ: Każde pytanie pojawia się w jednym przebiegu. Użytkownik odpowiada jedną wiadomością.
+     3. TYLKO POZIOM SYSTEMU: Pytania konfigurują system produkcyjny, a nie konkretne uruchomienie.
+        Szczegóły pojedynczego uruchomienia (nazwa projektu, temat, odbiorca) są zbierane rozmownie
+        na początku każdego przebiegu potoku przez etap wejściowy.
+     4. WYPROWADZAJ, NIE PYTAJ: Jeśli pole można wyprowadzić z innych odpowiedzi, agent wypełnia je
+        bez pytania. Wyprowadzone pola wypisz pod pytaniem, od którego zależą.
+     5. ROZSĄDNE DOMYŚLNE WARTOŚCI: Każde pytanie powinno mieć wartość domyślną lub przykład, żeby
+        użytkownik mógł pominąć to, czego nie potrzebuje.
+     6. PYTAJ RAZ, NIGDY WIĘCEJ: Po setupie użytkownik nie powinien już widzieć tych pytań.
+        Odpowiedzi trwale wpisują się w pliki workspace'u.
+     7. PRZYKŁADY ZAMIAST OPISÓW: Dla pytań o głos i styl proś o konkretne przykłady
+        (zdania, które brzmią dobrze, zdania, które brzmią źle, konkretne wzorce błędów)
+        zamiast abstrakcyjnych opisów. Przykłady są łatwe do dopasowania wzorcem. Opisy
+        wymagają interpretacji i dają słabsze ograniczenia. -->
 
-### Q1: [Question text]
+### Q1: [Treść pytania]
 - Placeholder: `{{PLACEHOLDER_NAME}}`
-- Files: `path/to/file1.md`, `path/to/file2.md`
-- Type: free text
-- Default: [Default value if user wants to skip]
+- Pliki: `path/to/file1.md`, `path/to/file2.md`
+- Typ: wolny tekst
+- Domyślnie: [Wartość domyślna, jeśli użytkownik chce pominąć]
 
-### Q2: [Question text]
+### Q2: [Treść pytania]
 - Placeholder: `{{PLACEHOLDER_NAME}}`
-- Files: `path/to/file.md`
-- Type: selection
-- Options: Option A, Option B, Option C
+- Pliki: `path/to/file.md`
+- Typ: wybór
+- Opcje: Opcja A, Opcja B, Opcja C
 
-### Q3: [Question about an optional feature -- yes/no]
-- Type: yes/no
-- If NO: Remove `stages/0N-name/` entirely
-- If YES: Keep it
+### Q3: [Pytanie o opcjonalną funkcję -- tak/nie]
+- Typ: tak/nie
+- Jeśli NIE: Usuń `stages/0N-name/` w całości
+- Jeśli TAK: Zostaw
 
 ---
 
-## After Onboarding
+## Po onboardingu
 
-[Tell the user what was configured and where to start.]
+[Powiedz użytkownikowi, co zostało skonfigurowane i gdzie zacząć.]
 
-After all replacements, scan the entire workspace for remaining `{{` patterns. If any remain, ask for the missing info.
+Po wszystkich podstawieniach przeskanuj cały workspace w poszukiwaniu pozostałych wzorców `{{`. Jeśli jakieś zostaną, zapytaj o brakujące informacje.

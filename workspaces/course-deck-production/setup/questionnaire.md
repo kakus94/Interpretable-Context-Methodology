@@ -1,64 +1,64 @@
-# Onboarding Questionnaire: Course Deck Production
+# Kwestionariusz onboardingu: Course Deck Production
 
-Read this file when the user types "setup". Ask ALL questions below in a single conversational pass. These configure the production system -- not a specific course. Individual course details are collected at the start of each pipeline run.
+Przeczytaj ten plik, gdy użytkownik wpisze "setup". Zadaj WSZYSTKIE poniższe pytania w jednym przebiegu rozmowy. Konfigurują system produkcyjny -- a nie konkretny kurs. Szczegóły pojedynczego kursu są zbierane na początku każdego uruchomienia potoku.
 
 ---
 
-Ask these questions all at once. The user should be able to answer everything in one message.
+Zadaj te pytania naraz. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości.
 
-### Q1: What name or organization should appear on the decks?
+### Q1: Jaka nazwa lub organizacja ma pojawiać się na prezentacjach?
 - Placeholder: `{{PRODUCER_NAME}}`
-- Files: `shared/producer-identity.md`
-- Type: free text
-- Example: "Dr. Smith", "Acme Training Co.", "Stanford CS Department"
+- Pliki: `shared/producer-identity.md`
+- Typ: wolny tekst
+- Przykład: "Dr. Smith", "Acme Training Co.", "Katedra Informatyki Uniwersytetu X"
 
-### Q2: Pick a color palette (or bring your own).
-- Placeholders: `{{PRIMARY_COLOR}}`, `{{SECONDARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BG_COLOR}}`, `{{TEXT_COLOR}}`
-- Files: `design-system/palette.md`
-- Type: selection or free text
-- Options:
-  - **Classic Blue:** Primary 1C2833, Secondary 2E4053, Accent 3498DB, BG F4F6F6, Text 2C3E50
-  - **Teal & Coral:** Primary 277884, Secondary 5EA8A7, Accent FE4447, BG FFFFFF, Text 2C3E50
-  - **Burgundy Luxury:** Primary 5D1D2E, Secondary 951233, Accent 997929, BG FAF7F2, Text 2C3E50
-  - **Forest Green:** Primary 1E5128, Secondary 4E9F3D, Accent D4A843, BG FFFFFF, Text 191A19
-  - **Custom:** provide five hex values (primary, secondary, accent, background, text)
+### Q2: Wybierz paletę kolorów (lub podaj własną).
+- Placeholdery: `{{PRIMARY_COLOR}}`, `{{SECONDARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BG_COLOR}}`, `{{TEXT_COLOR}}`
+- Pliki: `design-system/palette.md`
+- Typ: wybór lub wolny tekst
+- Opcje:
+  - **Klasyczny niebieski:** Główny 1C2833, Pomocniczy 2E4053, Akcent 3498DB, Tło F4F6F6, Tekst 2C3E50
+  - **Morska zieleń i koral:** Główny 277884, Pomocniczy 5EA8A7, Akcent FE4447, Tło FFFFFF, Tekst 2C3E50
+  - **Bordowy luksus:** Główny 5D1D2E, Pomocniczy 951233, Akcent 997929, Tło FAF7F2, Tekst 2C3E50
+  - **Leśna zieleń:** Główny 1E5128, Pomocniczy 4E9F3D, Akcent D4A843, Tło FFFFFF, Tekst 191A19
+  - **Własna:** podaj pięć wartości hex (główny, pomocniczy, akcent, tło, tekst)
 
-### Q3: Heading font and body font?
-- Placeholders: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
-- Files: `design-system/typography.md`
-- Type: multiple choice
-- Web-safe only: Arial, Georgia, Verdana, Trebuchet MS, Impact, Tahoma, Times New Roman
-- Default: Arial / Arial
+### Q3: Czcionka nagłówków i czcionka tekstu głównego?
+- Placeholdery: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
+- Pliki: `design-system/typography.md`
+- Typ: wybór wielokrotny
+- Tylko web-safe: Arial, Georgia, Verdana, Trebuchet MS, Impact, Tahoma, Times New Roman
+- Domyślnie: Arial / Arial
 
-### Q4: What kind of source material do you typically work from?
+### Q4: Z jakiego materiału źródłowego zwykle korzystasz?
 - Placeholder: `{{TYPICAL_SOURCES}}`
-- Files: `shared/producer-identity.md`
-- Type: free text
-- Examples: "academic papers and PDFs", "my own lecture notes", "textbook chapters", "mixed -- varies per course"
-- Purpose: Helps the agent know which extraction strategies to default to. Does NOT lock you in -- you can provide anything per course.
+- Pliki: `shared/producer-identity.md`
+- Typ: wolny tekst
+- Przykłady: "artykuły naukowe i PDF-y", "moje własne notatki z wykładów", "rozdziały podręczników", "mieszany -- zależnie od kursu"
+- Cel: Pomaga agentowi wybrać domyślne strategie ekstrakcji. NIE blokuje -- dla każdego kursu możesz podać dowolny materiał.
 
-### Q5: Where do you usually start in the pipeline?
+### Q5: Od którego etapu zwykle zaczynasz w potoku?
 - Placeholder: `{{DEFAULT_START_STAGE}}`
-- Files: `shared/producer-identity.md`
-- Type: selection
-- Options:
-  - **From scratch** -- I bring raw material and need everything (Stage 01)
-  - **From notes** -- I have organized content, skip extraction (Stage 02)
-  - **From a syllabus** -- I already have a curriculum, just need decks (Stage 03)
-- Purpose: Sets the default starting point. You can always override per course.
+- Pliki: `shared/producer-identity.md`
+- Typ: wybór
+- Opcje:
+  - **Od zera** -- mam surowy materiał i potrzebuję wszystkiego (Etap 01)
+  - **Z notatek** -- mam uporządkowaną treść, pomiń ekstrakcję (Etap 02)
+  - **Z sylabusa** -- mam już program kursu, potrzebuję tylko prezentacji (Etap 03)
+- Cel: Ustawia domyślny punkt startowy. Dla każdego kursu możesz go zmienić.
 
 ---
 
-## After Onboarding
+## Po onboardingu
 
-Tell the user:
+Powiedz użytkownikowi:
 
-"You are set up. Here is your production config:
+"Wszystko skonfigurowane. Oto twoja konfiguracja produkcji:
 
-- **Identity:** [producer name]
-- **Design:** [palette name], [heading font] / [body font]
-- **Default start:** Stage [01|02|03]
+- **Tożsamość:** [nazwa producenta]
+- **Design:** [nazwa palety], [czcionka nagłówków] / [czcionka tekstu]
+- **Domyślny start:** Etap [01|02|03]
 
-To start a new course, just say what you want to build and provide your source material. I will collect the course details (name, audience, session count) at the start of each run."
+Aby rozpocząć nowy kurs, po prostu powiedz, co chcesz stworzyć, i podaj materiał źródłowy. Szczegóły kursu (nazwa, odbiorcy, liczba sesji) zbiorę na początku każdego uruchomienia."
 
-Then scan the workspace for any remaining `{{` patterns. If any remain, ask for the missing info.
+Następnie przeskanuj workspace w poszukiwaniu pozostałych wzorców `{{`. Jeśli jakieś zostaną, zapytaj o brakujące informacje.

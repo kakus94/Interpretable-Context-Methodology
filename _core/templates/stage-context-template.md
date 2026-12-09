@@ -1,68 +1,67 @@
-# [Stage Name]
+# [Nazwa etapu]
 
-[One sentence: what this stage does.]
+[Jedno zdanie: co robi ten etap.]
 
 ## Inputs
 
-<!-- List every file the agent needs. Be specific about which sections. -->
+<!-- Wymień każdy plik, którego agent potrzebuje. Bądź konkretny co do sekcji. -->
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Previous stage | `../0N-prev/output/artifact.md` | Full file | The artifact to work from |
-| Reference | `references/example.md` | "Relevant Section" | What it provides |
+| Poprzedni etap | `../0N-prev/output/artifact.md` | Cały plik | Artefakt, od którego zaczynamy |
+| Referencja | `references/example.md` | "Istotna sekcja" | Co zapewnia |
 
 ## Process
 
-<!-- Numbered steps. Each step is one concrete action. Be specific enough that
-     two different agents following these steps would produce structurally similar
-     outputs.
+<!-- Ponumerowane kroki. Każdy krok to jedna konkretna czynność. Bądź na tyle konkretny,
+     by dwóch różnych agentów wykonujących te kroki dało strukturalnie podobne wyniki.
 
-     Too vague: "Write the script"
-     Good: "Write the full script in one pass, then audit against the voice
-            hard constraints and value brief"
+     Zbyt ogólnie: "Napisz scenariusz"
+     Dobrze: "Napisz pełny scenariusz za jednym podejściem, a potem sprawdź go pod kątem
+              twardych ograniczeń głosu i briefu wartości"
 
-     Too vague: "Generate ideas"
-     Good: "Propose 3-5 concept angles, each as a single sentence. Tag each
-            with its value type and format." -->
+     Zbyt ogólnie: "Wygeneruj pomysły"
+     Dobrze: "Zaproponuj 3-5 kątów koncepcji, każdy jednym zdaniem. Oznacz każdy
+              typem wartości i formatem." -->
 
-1. Read the input artifact from the previous stage
-2. [Step two]
-3. [Step three]
-4. Save to output/
+1. Przeczytaj artefakt wejściowy z poprzedniego etapu
+2. [Krok drugi]
+3. [Krok trzeci]
+4. Zapisz do output/
 
 ## Checkpoints
 
-<!-- Points where the agent pauses for human input before continuing.
-     Not every stage needs checkpoints. Linear stages (extract, render, validate)
-     often run straight through. Creative stages (writing, design, ideation)
-     benefit from at least one.
+<!-- Punkty, w których agent zatrzymuje się na dane od człowieka przed kontynuacją.
+     Nie każdy etap potrzebuje checkpointów. Etapy liniowe (ekstrakcja, renderowanie, walidacja)
+     często przebiegają bez przerw. Etapy kreatywne (pisanie, design, ideacja)
+     korzystają z przynajmniej jednego.
 
-     Format: after which process step, what the agent presents, what the human decides.
-     Delete this section if the stage runs straight through. -->
+     Format: po którym kroku procesu, co agent pokazuje, co decyduje człowiek.
+     Usuń tę sekcję, jeśli etap przebiega bez przerw. -->
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| [step #] | [what options/output to show] | [what direction to choose] |
+| [nr kroku] | [jakie opcje/wynik pokazać] | [jaki kierunek wybrać] |
 
 ## Audit
 
-<!-- Quality checks before the output is considered done. The agent runs these
-     after completing the process steps. If any check fails, revise before saving.
+<!-- Kontrole jakości przed uznaniem wyniku za gotowy. Agent wykonuje je
+     po zakończeniu kroków procesu. Jeśli którakolwiek kontrola nie przejdzie, popraw przed zapisem.
 
-     Not every stage needs an audit. Data extraction or file conversion stages
-     may not benefit. Creative and build stages almost always do.
-     Delete this section if no audit applies. -->
+     Nie każdy etap potrzebuje audytu. Etapy ekstrakcji danych lub konwersji plików
+     mogą na tym nie zyskać. Etapy kreatywne i budowy niemal zawsze korzystają.
+     Usuń tę sekcję, jeśli audyt nie ma zastosowania. -->
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| [Check name] | [What "passing" looks like] |
+| [Nazwa kontroli] | [Jak wygląda "zaliczenie"] |
 
 ## Outputs
 
-<!-- What this stage produces and where it goes. -->
+<!-- Co ten etap produkuje i gdzie trafia. -->
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| [Name] | `output/[slug]-[type].md` | [Description of the format] |
+| [Nazwa] | `output/[slug]-[type].md` | [Opis formatu] |
 
-<!-- Target: keep this file under 80 lines. -->
+<!-- Cel: utrzymaj ten plik poniżej 80 linii. -->

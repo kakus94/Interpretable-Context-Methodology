@@ -1,45 +1,45 @@
-# Stage 02: Animation Specification
+# Etap 02: Specyfikacja animacji
 
-Take a finished script and produce a spec that defines visual concepts and timing for each beat. The spec is a contract: it defines WHAT and WHEN, not HOW.
+Weź gotowy scenariusz i stwórz specyfikację, która określa koncepcje wizualne i czasy dla każdego bitu. Specyfikacja jest kontraktem: określa CO i KIEDY, a nie JAK.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Previous stage | `../01-script/output/` | Most recent script file (full) | The script to spec |
-| Reference | `references/spec-format.md` | Full file | Contract format, required sections, rules |
-| Reference | `references/design-system.md` | "Colors" and "Typography" sections | Visual values for color flow |
-| Reference | `references/animation-guide.md` | Full file | Motion principles, visual rhythm |
-| Skill | `../../skills/frontend-design/SKILL.md` | Full file | Design thinking, aesthetics, visual direction |
+| Poprzedni etap | `../01-script/output/` | Najnowszy plik scenariusza (cały) | Scenariusz do przełożenia na specyfikację |
+| Referencja | `references/spec-format.md` | Cały plik | Format kontraktu, wymagane sekcje, zasady |
+| Referencja | `references/design-system.md` | Sekcje "Colors" i "Typography" | Wartości wizualne do przepływu kolorów |
+| Referencja | `references/animation-guide.md` | Cały plik | Zasady ruchu, rytm wizualny |
+| Skill | `../../skills/frontend-design/SKILL.md` | Cały plik | Myślenie o designie, estetyka, kierunek wizualny |
 
 ## Process
 
-1. Read the script from `../01-script/output/`
-2. Identify the core visual metaphor: what single visual idea makes this video work on mute?
-3. Break the script into beats (one concept per beat) with approximate durations
-4. Write the beat map table with narration, approximate timing, and mood
-5. Write the visual philosophy: what a muted viewer should understand, and what visual density this video calls for (3-5 paragraphs)
-6. Identify the 2-3 key moments that MUST land, and explain why each matters
-7. Map audio sync points: specific narration words to visual events
-8. Write the color flow: dominant color and mood per scene
-9. Run the audit checks below. If any fail, revise before saving
-10. Save to output/
+1. Przeczytaj scenariusz z `../01-script/output/`
+2. Zidentyfikuj główną metaforę wizualną: jedna idea wizualna, dzięki której wideo działa bez dźwięku?
+3. Podziel scenariusz na bity (jedno pojęcie na bit) z przybliżonymi czasami trwania
+4. Napisz tabelę mapy bitów z narracją, przybliżonym czasem i nastrojem
+5. Napisz filozofię wizualną: co powinien zrozumieć widz bez dźwięku i jaką gęstość wizualną wymaga to wideo (3-5 akapitów)
+6. Zidentyfikuj 2-3 kluczowe momenty, które MUSZĄ wybrzmieć, i wyjaśnij, dlaczego każdy z nich ma znaczenie
+7. Zmapuj punkty synchronizacji audio: konkretne słowa narracji na zdarzenia wizualne
+8. Napisz przepływ kolorów: dominujący kolor i nastrój dla każdej sceny
+9. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem
+10. Zapisz do output/
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Mute test | Visual concepts create curiosity without audio |
-| One concept per beat | No beat explains two things |
-| Contract purity | Spec contains zero component names, frame numbers, or prop definitions |
-| Key moments | 2-3 non-negotiable animations identified with clear rationale |
-| Audio sync | At least 3 specific narration words mapped to visual events |
-| Color flow | Every scene has a dominant color and mood assigned |
+| Test wyciszenia | Koncepcje wizualne budzą ciekawość bez dźwięku |
+| Jedno pojęcie na bit | Żaden bit nie wyjaśnia dwóch rzeczy |
+| Czystość kontraktu | Specyfikacja nie zawiera nazw komponentów, numerów klatek ani definicji propsów |
+| Kluczowe momenty | Zidentyfikowano 2-3 niepodlegające negocjacji animacje z jasnym uzasadnieniem |
+| Synchronizacja audio | Co najmniej 3 konkretne słowa narracji zmapowane na zdarzenia wizualne |
+| Przepływ kolorów | Każda scena ma przypisany dominujący kolor i nastrój |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Animation spec | `output/[topic-slug]-spec.md` | Contract-format markdown (beat map, visual philosophy, key moments, sync points, color flow) |
+| Specyfikacja animacji | `output/[topic-slug]-spec.md` | Markdown w formacie kontraktu (mapa bitów, filozofia wizualna, kluczowe momenty, punkty synchronizacji, przepływ kolorów) |
 
-The spec file in `output/` is the human edit surface. Adjust timing, change visual concepts, refine the color arc. Stage 03 reads whatever is in that file.
+Plik specyfikacji w `output/` to powierzchnia edycji dla człowieka. Dostosuj czasy, zmień koncepcje wizualne, dopracuj łuk kolorów. Etap 03 czyta to, co jest w tym pliku.

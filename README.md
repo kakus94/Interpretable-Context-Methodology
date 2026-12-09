@@ -1,69 +1,69 @@
 # Interpretable Context Methodology (ICM)
 
-Folder structure as agent architecture.
+Struktura folderów jako architektura agenta.
 
-Full research paper here https://arxiv.org/abs/2603.16021
+Pełny artykuł naukowy: https://arxiv.org/abs/2603.16021
 
-ICM replaces framework-level orchestration with filesystem structure. Numbered folders represent stages. Markdown files carry the prompts and context that tell a single AI agent what role to play at each step. The result is a system where one agent, reading the right files at the right moment, does the work that would otherwise require a multi-agent framework.
+ICM zastępuje orkiestrację na poziomie frameworka strukturą plików. Ponumerowane foldery reprezentują etapy. Pliki Markdown zawierają prompty i kontekst, które mówią jednemu agentowi AI, jaką rolę ma odegrać w każdym kroku. Efekt: jeden agent, czytający właściwe pliki we właściwym momencie, wykonuje pracę, która wymagałaby w przeciwnym razie wieloagentowego frameworka.
 
-**Created by Jake Van Clief**
+**Autor: Jake Van Clief**
 
 ---
 
-## Why This Exists
+## Dlaczego to powstało
 
-There are genuinely good agentic frameworks available today. CrewAI, LangChain, AutoGen, and others handle multi-step orchestration, memory management, tool use, and error recovery. They work. But they work within their own structures, and adjusting those structures requires development work. Changing the order of steps, swapping a prompt, adding or removing a stage: these actions typically mean editing code, understanding abstractions, and redeploying.
+Istnieją dobre frameworki agentowe: CrewAI, LangChain, AutoGen i inne. Obsługują orkiestrację wieloetapową, zarządzanie pamięcią, użycie narzędzi i odzyskiwanie po błędach. Działają, ale w ramach własnych struktur, a zmiana tych struktur wymaga pracy programistycznej. Zmiana kolejności kroków, podmiana promptu, dodanie lub usunięcie etapu zwykle oznaczają edycję kodu, zrozumienie abstrakcji i ponowne wdrożenie.
 
-For practitioners whose workflows are sequential and need human review at each step, the control surface can be much simpler.
+Dla praktyków, których workflow jest sekwencyjny i wymaga przeglądu przez człowieka na każdym etapie, płaszczyzna sterowania może być znacznie prostsza.
 
-ICM is built on an observation that is almost too simple to write down: if the prompts and context for each stage of a workflow already exist as files in a well-organized folder hierarchy, you do not need multiple agents or a coordination framework. You need one agent that reads the right files at the right moment. The folder structure tells it what to do at each step.
+ICM opiera się na obserwacji, która jest niemal za prosta, by ją zapisać: jeśli prompty i kontekst dla każdego etapu workflow już istnieją jako pliki w dobrze zorganizowanej hierarchii folderów, nie potrzebujesz wielu agentów ani warstwy koordynacji. Potrzebujesz jednego agenta, który czyta właściwe pliki we właściwym momencie. Struktura folderów mówi mu, co robić w każdym kroku.
 
-This is going backward before going forward. The principles that made Unix pipelines effective in the 1970s -- programs that do one thing, output of one becomes input of another, plain text as universal interface -- apply directly to AI agent orchestration today.
+To krok wstecz, zanim pójdzie się naprzód. Zasady, dzięki którym potoki Unixa były skuteczne w latach 70., czyli programy robiące jedną rzecz, wyjście jednego staje się wejściem drugiego, zwykły tekst jako uniwersalny interfejs, stosują się wprost do orkiestracji agentów AI dzisiaj.
 
-## Design Principles
+## Zasady projektowe
 
-Five ideas, each borrowed from established practice.
+Pięć idei, każda zapożyczona z ugruntowanej praktyki.
 
-**One stage, one job.** Each stage handles a single step. A stage that researches does not also write. A stage that writes does not also build. This follows the Unix principle and Parnas's information-hiding criterion.
+**Jeden etap, jedno zadanie.** Każdy etap obsługuje jeden krok. Etap badawczy nie pisze, etap piszący nie buduje. Wynika to z zasady Unixa i kryterium ukrywania informacji Parnasa.
 
-**Plain text as the interface.** Stages communicate through markdown files. No binary formats, no database connections, no proprietary serialization. Any tool that can read a text file can participate. Any human who can open a text editor can inspect or modify any artifact.
+**Zwykły tekst jako interfejs.** Etapy komunikują się przez pliki Markdown. Brak formatów binarnych, połączeń z bazą danych i własnościowej serializacji. Każde narzędzie, które czyta plik tekstowy, może uczestniczyć. Każdy człowiek, który potrafi otworzyć edytor tekstu, może sprawdzić lub zmienić dowolny artefakt.
 
-**Layered context loading.** Agents load only the context they need for the current stage. Less irrelevant context means better model performance. This is prevention rather than compression.
+**Warstwowe ładowanie kontekstu.** Agent ładuje tylko kontekst potrzebny do bieżącego etapu. Mniej nieistotnego kontekstu oznacza lepsze wyniki modelu. To zapobieganie, a nie kompresja.
 
-**Every output is an edit surface.** The intermediate output of each stage is a file a human can open, read, edit, and save before the next stage runs. The system picks up whatever the human left there.
+**Każde wyjście to powierzchnia do edycji.** Wynik pośredni każdego etapu to plik, który człowiek może otworzyć, przeczytać, edytować i zapisać, zanim uruchomi się następny etap. System podejmuje to, co człowiek zostawił.
 
-**Configure the factory, not the product.** A workspace is set up once with the user's preferences, brand, style, and structural decisions. After that, each run of the pipeline produces a new deliverable using the same configuration.
+**Konfiguruj fabrykę, nie produkt.** Workspace konfiguruje się raz, z preferencjami użytkownika, marką, stylem i decyzjami strukturalnymi. Potem każde uruchomienie potoku tworzy nowy wynik przy użyciu tej samej konfiguracji.
 
-## How It Works
+## Jak to działa
 
-Agents read down five layers and stop when they have what they need.
+Agenci schodzą w dół przez pięć warstw i zatrzymują się, gdy mają to, czego potrzebują.
 
 ```
-Layer 0: CLAUDE.md           "Where am I?"            Always loaded (~800 tokens)
-Layer 1: CONTEXT.md          "Where do I go?"          Read on entry (~300 tokens)
-Layer 2: Stage CONTEXT.md    "What do I do?"            Read per-task (~200-500 tokens)
-Layer 3: Reference material  "What rules apply?"        Loaded selectively (varies)
-Layer 4: Working artifacts   "What am I working with?"  Loaded selectively (varies)
+Warstwa 0: CLAUDE.md           "Gdzie jestem?"               Zawsze ładowana (~800 tokenów)
+Warstwa 1: CONTEXT.md          "Dokąd idę?"                  Czytana przy wejściu (~300 tokenów)
+Warstwa 2: CONTEXT.md etapu    "Co mam zrobić?"              Czytana dla każdego zadania (~200-500 tokenów)
+Warstwa 3: Materiały referencyjne  "Jakie reguły obowiązują?"  Ładowana selektywnie (zależnie od przypadku)
+Warstwa 4: Artefakty robocze   "Z czym pracuję?"             Ładowana selektywnie (zależnie od przypadku)
 ```
 
-Layers 3 and 4 are both content the agent loads while executing a stage, but they represent different kinds of context. Layer 3 is reference material -- design systems, voice rules, build conventions, domain knowledge. These files are configured once during setup and stay the same across every run. They are the factory. Layer 4 is working artifacts -- previous stage output, user-provided source material, anything specific to this run. These change every time.
+Warstwy 3 i 4 to treści, które agent ładuje podczas wykonywania etapu, ale reprezentują różne rodzaje kontekstu. Warstwa 3 to materiał referencyjny: systemy designu, zasady głosu, konwencje budowania, wiedza domenowa. Te pliki są konfigurowane raz podczas setupu i pozostają takie same przy każdym uruchomieniu. To jest fabryka. Warstwa 4 to artefakty robocze: wyniki poprzedniego etapu, materiał źródłowy dostarczony przez użytkownika, wszystko, co dotyczy tego konkretnego uruchomienia. Zmieniają się za każdym razem.
 
-The distinction matters because these layers require different things from the model. Layer 3 material needs to be internalized as constraints and patterns -- write *like this*, use *these colors*, follow *these conventions*. Layer 4 material needs to be processed as input -- transform *this research* into a script, convert *this script* into a specification.
+Rozróżnienie ma znaczenie, bo te warstwy wymagają od modelu różnych rzeczy. Materiał z warstwy 3 trzeba przyswoić jako ograniczenia i wzorce: pisz *tak*, używaj *tych* kolorów, stosuj *te* konwencje. Materiał z warstwy 4 trzeba przetworzyć jako wejście: przekształć *ten research* w scenariusz, zamień *ten scenariusz* na specyfikację.
 
-A rendering agent might only need Layers 0 through 2. A script-writing agent reads down to Layer 4 to access both voice rules (Layer 3) and source material (Layer 4). No agent reads everything. The total context delivered at any given stage typically ranges from 2,000 to 8,000 tokens -- well within the range where current models perform at their best.
+Agent renderujący może potrzebować tylko warstw 0-2. Agent piszący scenariusz schodzi do warstwy 4, by mieć dostęp zarówno do zasad głosu (warstwa 3), jak i materiału źródłowego (warstwa 4). Żaden agent nie czyta wszystkiego. Łączny kontekst dostarczany na danym etapie zwykle mieści się w przedziale od 2 000 do 8 000 tokenów, czyli dobrze w zakresie, w którym obecne modele działają najlepiej.
 
-Contrast this with a monolithic approach where all stage instructions, all reference files, and all prior outputs are loaded into a single prompt. That approach can easily reach 30,000 to 50,000 tokens, pushing into the range where models start losing track of what matters.
+Dla porównania: podejście monolityczne, w którym wszystkie instrukcje etapów, wszystkie pliki referencyjne i wszystkie poprzednie wyniki ładowane są do jednego promptu, łatwo sięga 30 000-50 000 tokenów, czyli zakresu, w którym modele zaczynają gubić to, co ważne.
 
-A workspace looks like this:
+Workspace wygląda tak:
 
 ```
 workspace/
-  CONTEXT.md               # Layer 1: task routing
+  CONTEXT.md               # Warstwa 1: routing zadań
   stages/
     01-research/
-      CONTEXT.md            # Layer 2: stage contract
-      references/           # Layer 3: reference material for this stage
-      output/               # Layer 4: working artifacts
+      CONTEXT.md            # Warstwa 2: kontrakt etapu
+      references/           # Warstwa 3: materiał referencyjny dla tego etapu
+      output/               # Warstwa 4: artefakty robocze
     02-script/
       CONTEXT.md
       references/
@@ -72,187 +72,187 @@ workspace/
       CONTEXT.md
       references/
       output/
-  _config/                  # Layer 3: brand, voice, design system
-  shared/                   # Layer 3: cross-stage resources
-  skills/                   # Layer 3: bundled domain knowledge
+  _config/                  # Warstwa 3: marka, głos, system designu
+  shared/                   # Warstwa 3: zasoby wspólne dla etapów
+  skills/                   # Warstwa 3: bundlowana wiedza domenowa
   setup/
-    questionnaire.md        # One-time onboarding
+    questionnaire.md        # Jednorazowy onboarding
 ```
 
-The numbering encodes execution order. The folder boundaries enforce separation of concerns. The `output/` directories are the Layer 4 handoff points: the output of stage 01 becomes available as input to stage 02. If a human edits a file in `01-research/output/` before running stage 02, the agent picks up the edited version. The `references/` directories and `_config/` folder hold Layer 3 material -- stable knowledge that persists across runs.
+Numeracja folderów koduje kolejność wykonania. Granice folderów wymuszają rozdzielenie odpowiedzialności. Foldery `output/` to punkty przekazania warstwy 4: wynik etapu 01 staje się dostępnym wejściem dla etapu 02. Jeśli człowiek edytuje plik w `01-research/output/` przed uruchomieniem etapu 02, agent podejmie zmienioną wersję. Foldery `references/` i `_config/` przechowują materiał warstwy 3, czyli stabilną wiedzę, która utrzymuje się między uruchomieniami.
 
-Layer 2 is the control point. Each stage contract includes an Inputs table that specifies exactly which files from Layers 3 and 4 to load, and which sections of those files are relevant. Without this scoping, an agent would either load everything or guess. The Inputs table makes the selection explicit, editable, and auditable.
+Warstwa 2 to punkt kontrolny. Każdy kontrakt etapu zawiera tabelę Inputs, która precyzyjnie określa, które pliki z warstw 3 i 4 wczytać oraz które sekcje tych plików są istotne. Bez tego zawężenia agent albo załadowałby wszystko, albo zgadywał. Tabela Inputs czyni wybór jawnym, edytowalnym i audytowalnym.
 
-The filesystem is doing the work that a framework would otherwise do in code. Stage sequencing is the folder numbering. Context scoping is the folder hierarchy. State management is the files on disk. Coordination between stages is one folder's output being another folder's input.
+System plików wykonuje pracę, którą w przeciwnym razie wykonałby framework w kodzie. Sekwencjonowanie etapów to numeracja folderów. Zakres kontekstu to hierarchia folderów. Zarządzanie stanem to pliki na dysku. Koordynacja między etapami to wyjście jednego folderu będące wejściem drugiego.
 
-## Stage Contracts
+## Kontrakty etapów
 
-Each stage defines a contract in its CONTEXT.md with three parts: what it reads, what it does, and what it writes.
+Każdy etap definiuje kontrakt w swoim CONTEXT.md, złożony z trzech części: co czyta, co robi i co zapisuje.
 
 ```markdown
 ## Inputs
-| Source | File/Location | Section/Scope | Why |
-|--------|--------------|---------------|-----|
-| Previous stage | ../01-research/output/ | Full file | Source material |
-| Style guide | ../../brand-vault/voice-rules.md | Voice Rules section | Tone guidance |
+|| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
+||--------|--------------|---------------|-----|
+|| Poprzedni etap | ../01-research/output/ | Cały plik | Materiał źródłowy |
+|| Przewodnik stylu | ../../brand-vault/voice-rules.md | Sekcja Voice Rules | Wskazówki tonu |
 
 ## Process
-1. Read the research output
-2. Identify the narrative angle
-3. Write the script following voice-rules
-4. Run audit checks
-5. Save to output/
+1. Przeczytaj wynik researchu
+2. Zidentyfikuj kąt narracyjny
+3. Napisz scenariusz zgodnie z voice-rules
+4. Uruchom kontrole audytowe
+5. Zapisz do output/
 
 ## Outputs
-| Artifact | Location | Format |
-|----------|----------|--------|
-| Script | output/[slug]-script.md | Markdown with metadata header |
+|| Artefakt | Lokalizacja | Format |
+||----------|----------|--------|
+|| Scenariusz | output/[slug]-script.md | Markdown z nagłówkiem metadanych |
 ```
 
-Creative stages also include **checkpoints** (where the agent pauses for human steering) and **audits** (quality checklists the agent runs before writing output). Not every stage needs these. Linear stages like extraction or rendering often run straight through. But any stage where the model is making creative decisions benefits from at least one checkpoint and a quality gate.
+Etapy kreatywne zawierają też **checkpointy** (miejsca, w których agent się zatrzymuje, by człowiek mógł nim pokierować) oraz **audyty** (listy kontrolne jakości, które agent wykonuje przed zapisem wyniku). Nie każdy etap ich potrzebuje. Etapy liniowe, jak ekstrakcja czy renderowanie, często przebiegają bez przerw. Ale każdy etap, w którym model podejmuje decyzje twórcze, korzysta z przynajmniej jednego checkpointu i bramki jakości.
 
-## Observability
+## Obserwowalność
 
-The most useful property of this approach may be one that was not designed as a feature. Because every intermediate output is a plain file, the system is observable by default. There is no logging layer to build, no dashboard to configure, no special tooling to inspect pipeline state. You open a folder and read the files.
+Najbardziej użyteczna właściwość tego podejścia może być tą, która nie została zaprojektowana jako funkcja. Ponieważ każdy wynik pośredni to zwykły plik, system jest domyślnie obserwowalny. Nie trzeba budować warstwy logowania, konfigurować dashboardu ani używać specjalnych narzędzi, by sprawdzić stan potoku. Otwierasz folder i czytasz pliki.
 
-This is a glass-box AI workflow. It did not become transparent through the addition of an explanation layer. It was never opaque in the first place, because every artifact is a plain-text file that a human can read.
+To glass-box workflow AI. Nie stał się przejrzysty dzięki dodaniu warstwy wyjaśnień. Nigdy nie był nieprzejrzysty, bo każdy artefakt to zwykły plik tekstowy, który człowiek może przeczytać.
 
-If stage 3 produces bad output, you know exactly where to look. You can read the stage's CONTEXT.md to see what instructions it received. You can read the input files to see what it was working with. You can edit the output and re-run the next stage. The entire system state is visible at all times because the system state is the filesystem.
+Jeśli etap 3 daje słabe wyniki, wiesz dokładnie, gdzie szukać. Możesz przeczytać CONTEXT.md etapu, by zobaczyć, jakie instrukcje otrzymał. Możesz przeczytać pliki wejściowe, by zobaczyć, z czym pracował. Możesz edytować wynik i ponownie uruchomić następny etap. Cały stan systemu jest widoczny przez cały czas, bo stanem systemu jest system plików.
 
-## Portability
+## Przenośność
 
-A workspace is a folder. It can be copied to another machine, committed to Git, emailed as a zip file, or synced through any cloud storage service. It carries its own prompts, its own context structure, its own stage definitions. There is no server to configure, no environment to replicate, no deployment step.
+Workspace to folder. Można go skopiować na inną maszynę, zacommitować do Gita, wysłać jako zip lub zsynchronizować przez dowolną usługę chmurową. Zawiera własne prompty, własną strukturę kontekstu i własne definicje etapów. Nie ma serwera do skonfigurowania, środowiska do odtworzenia ani kroku wdrożenia.
 
-Every change to a prompt, every edit to a stage output, every configuration adjustment is diffable and reversible through standard version control. Stage outputs can be committed after each run, creating a version history of the entire pipeline's behavior over time.
+Każda zmiana promptu, każda edycja wyniku etapu i każda zmiana konfiguracji jest możliwa do porównania i cofnięcia przez standardową kontrolę wersji. Wyniki etapów można commitować po każdym uruchomieniu, tworząc historię wersji zachowania całego potoku w czasie.
 
-If you build a workspace for a client's weekly reporting workflow, handing it over means copying a folder. The client can run it, edit the prompts to match their evolving needs, and adjust stages without involving a developer.
+Jeśli zbudujesz workspace dla cotygodniowego raportowania u klienta, przekazanie go oznacza skopiowanie folderu. Klient może go uruchomić, edytować prompty, by dopasować je do zmieniających się potrzeb, i modyfikować etapy bez udziału dewelopera.
 
-## Where This Works
+## Gdzie to działa
 
-ICM handles sequential multi-step workflows where a human reviews output at each stage. Content production pipelines. Research and analysis workflows. Monitoring and digest systems. Reporting processes. Training material development.
+ICM obsługuje sekwencyjne, wieloetapowe workflow, w których człowiek sprawdza wynik na każdym etapie. Potoki produkcji treści. Workflow researchu i analizy. Systemy monitoringu i digestów. Procesy raportowe. Tworzenie materiałów szkoleniowych.
 
-The common thread: these workflows are sequential (step 2 follows step 1), reviewable (a human should check each step's output), and repeatable (the same pipeline runs regularly with different input).
+Wspólny mianownik: te workflow są sekwencyjne (krok 2 następuje po kroku 1), podlegają przeglądowi (człowiek powinien sprawdzić wynik każdego kroku) i są powtarzalne (ten sam potok uruchamia się regularnie z innym wejściem).
 
-## Where This Does Not Work
+## Gdzie to nie działa
 
-ICM is not a replacement for multi-agent frameworks in every context.
+ICM nie zastępuje wieloagentowych frameworków we wszystkich kontekstach.
 
-**Real-time multi-agent collaboration** -- where agents need to communicate dynamically in tight loops -- requires message-passing infrastructure that frameworks like AutoGen provide. File-based handoffs are too slow for this.
+**Współpraca wielu agentów w czasie rzeczywistym**, gdzie agenci muszą komunikować się dynamicznie w ciasnych pętlach, wymaga infrastruktury przesyłania wiadomości, jaką zapewniają frameworki takie jak AutoGen. Przekazywanie przez pliki jest dla tego zbyt wolne.
 
-**High-concurrency systems** -- where many users hit the same pipeline simultaneously -- need queueing, state isolation, and deployment infrastructure. ICM is local-first by design.
+**Systemy o wysokiej współbieżności**, gdzie wielu użytkowników uderza jednocześnie w ten sam potok, potrzebują kolejkowania, izolacji stanu i infrastruktury wdrożeniowej. ICM z założenia działa lokalnie.
 
-**Complex branching logic** -- where automated decisions mid-pipeline determine the next step -- is awkward in ICM. A human can make branching decisions between stages, but automated branching would require scripting that moves ICM toward being a framework itself.
+**Złożona logika rozgałęzień**, gdzie zautomatyzowane decyzje w trakcie potoku determinują następny krok, jest w ICM niewygodna. Człowiek może podejmować decyzje o rozgałęzieniu między etapami, ale zautomatyzowane rozgałęzienie wymagałoby skryptowania, które przesunęłoby ICM w stronę bycia frameworkiem.
 
-The claim is not that ICM replaces existing tools across the board. The claim is that for a large and common class of workflows, the existing tools provide more complexity than the problem requires, and that complexity has real costs.
+Teza nie brzmi, że ICM zastępuje istniejące narzędzia we wszystkich przypadkach. Teza brzmi, że dla dużej i powszechnej klasy workflow istniejące narzędzia dają więcej złożoności, niż problem wymaga, a ta złożoność ma realne koszty.
 
-## A Note on MCP
+## Uwaga o MCP
 
-It is worth distinguishing ICM from Anthropic's Model Context Protocol (MCP). MCP standardizes how models access external tools and data sources -- the integration problem between AI systems and the services they need to call. ICM addresses a different layer: how to structure and deliver context to an agent across a multi-stage workflow. The two are complementary. An ICM stage might use MCP connections to access external services, while the stage's folder structure determines what context the agent receives when doing so.
+Warto odróżnić ICM od Model Context Protocol (MCP) Anthropic. MCP standaryzuje sposób, w jaki modele uzyskują dostęp do zewnętrznych narzędzi i źródeł danych, czyli problem integracji między systemami AI a usługami, których potrzebują. ICM dotyczy innej warstwy: jak strukturyzować i dostarczać kontekst agentowi w wieloetapowym workflow. Oba podejścia się uzupełniają. Etap ICM może używać połączeń MCP do dostępu do zewnętrznych usług, a struktura folderów etapu określa, jaki kontekst agent otrzymuje w tym czasie.
 
 ---
 
-## Getting Started
+## Jak zacząć
 
-1. Clone this repo
-2. `cd workspaces/script-to-animation` (or any workspace)
-3. Open [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-4. Type `setup`
-5. Answer the onboarding questions -- all at once, one pass
-6. Your answers populate across the workspace files
-7. Start producing -- give the agent a topic and walk through the stages
+1. Sklonuj to repozytorium
+2. `cd workspaces/script-to-animation` (lub dowolny inny workspace)
+3. Otwórz [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+4. Wpisz `setup`
+5. Odpowiedz na pytania onboardingu - wszystkie naraz, jednym przebiegiem
+6. Twoje odpowiedzi wypełnią pliki workspace'u
+7. Zacznij produkcję - podaj agentowi temat i przejdź przez etapy
 
-Each stage produces an output file. You can edit that file before moving on. The next stage reads whatever you left there.
+Każdy etap tworzy plik wyjściowy. Możesz go edytować przed przejściem dalej. Następny etap czyta to, co po sobie zostawiłeś.
 
-## Available Workspaces
+## Dostępne workspace'y
 
-| Workspace | What it does | Stages |
+| Workspace | Co robi | Etapy |
 |-----------|-------------|--------|
-| [script-to-animation](workspaces/script-to-animation/) | Content idea through script writing, animation spec, and Remotion code | 3 |
-| [course-deck-production](workspaces/course-deck-production/) | Unstructured material (PDFs, papers, notes) into polished PowerPoint slide decks | 5 |
-| [workspace-builder](workspaces/workspace-builder/) | Build a new ICM workspace for any domain | 5 |
+| [script-to-animation](workspaces/script-to-animation/) | Pomysł na treść przez pisanie scenariusza, specyfikację animacji i kod Remotion | 3 |
+| [course-deck-production](workspaces/course-deck-production/) | Materiał nieustrukturyzowany (PDF-y, artykuły, notatki) w dopracowane prezentacje PowerPoint | 5 |
+| [workspace-builder](workspaces/workspace-builder/) | Budowa nowego workspace'u ICM dla dowolnej dziedziny | 5 |
 
-## Build Your Own Workspace
+## Zbuduj własny workspace
 
-The workspace-builder is a workspace whose output is a new workspace. It follows ICM conventions to produce workspaces that follow ICM conventions.
+Workspace-builder to workspace, którego wynikiem jest nowy workspace. Stosuje konwencje ICM, by tworzyć workspace'y zgodne z konwencjami ICM.
 
 1. `cd workspaces/workspace-builder`
-2. Type `setup` to describe your domain
-3. Walk through the five stages: discovery, mapping, scaffolding, questionnaire design, and validation
-4. The output is a complete, ready-to-use workspace
+2. Wpisz `setup`, by opisać swoją dziedzinę
+3. Przejdź przez pięć etapów: discovery, mapping, scaffolding, projektowanie kwestionariusza i walidację
+4. Wynikiem jest kompletny, gotowy do użycia workspace
 
-The pattern transfers to any repeatable multi-step workflow: report generation, audit procedures, curriculum development, code documentation, or any process where someone currently does the same sequence of steps with different input material each time.
+Wzorzec przenosi się na dowolny powtarzalny, wieloetapowy workflow: generowanie raportów, procedury audytowe, tworzenie programu nauczania, dokumentowanie kodu lub dowolny proces, w którym ktoś wykonuje tę samą sekwencję kroków z każdym razem innym materiałem wejściowym.
 
-## The Conventions
+## Konwencje
 
-Every workspace follows 15 patterns defined in [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md). These are old ideas -- separation of concerns, one-way dependencies, canonical sources, pipe-and-filter architecture -- applied to the specific problem of structuring context for AI agents.
+Każdy workspace stosuje 15 wzorców zdefiniowanych w [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md). To stare idee: rozdzielenie odpowiedzialności, jednokierunkowe zależności, kanoniczne źródła, architektura pipe-and-filter, zastosowane do konkretnego problemu strukturyzowania kontekstu dla agentów AI.
 
-### Architecture
+### Architektura
 
-- **Stage contracts** -- Every stage CONTEXT.md has Inputs, Process, and Outputs. Simple enough for anyone to read. Structured enough for an agent to follow.
-- **Stage handoffs** -- Output folders connect stages. Edit any output and the next stage picks up your changes.
-- **One-way references** -- If A references B, B does not reference A. Prevents circular dependencies and scales linearly.
-- **Selective section routing** -- CONTEXT.md tables specify which sections of which files to load. Not the whole file. The section you need.
-- **Canonical sources** -- Every piece of information has one home. Other files point there. The moment the same rule exists in two files, they drift.
+- **Kontrakty etapów** - Każdy CONTEXT.md etapu ma Inputs, Process i Outputs. Na tyle proste, że każdy je przeczyta. Na tyle ustrukturyzowane, że agent może je wiernie wykonać.
+- **Przekazania między etapami** - Foldery wyjściowe łączą etapy. Edytujesz dowolne wyjście, a następny etap podejmuje twoje zmiany.
+- **Jednokierunkowe referencje** - Jeśli A odwołuje się do B, B nie odwołuje się do A. Zapobiega to cyklicznym zależnościom i skaluje się liniowo.
+- **Selektywne kierowanie do sekcji** - Tabele Inputs w CONTEXT.md określają, które sekcje których plików wczytać. Nie cały plik. Sekcję, której potrzebujesz.
+- **Kanoniczne źródła** - Każda informacja ma jedno miejsce. Inne pliki wskazują na nie. Gdy ta sama reguła istnieje w dwóch plikach, zaczynają się rozjeżdżać.
 
-### Quality
+### Jakość
 
-- **Specs are contracts** -- Specification stages define WHAT and WHEN. They do not prescribe HOW. The build stage has creative freedom within the quality floor defined by the design system.
-- **Checkpoints** -- Creative stages pause for human steering between steps. The agent completes a unit of work, presents options, and the human redirects before the next unit begins.
-- **Stage audits** -- Quality checklists the agent runs after completing a stage but before writing output. Each check has an unambiguous pass condition.
-- **Value validation** -- Content stages define what types of value their output delivers. The value is locked before drafting begins.
-- **Docs over outputs** -- Reference docs are the authoritative source for how to build. Agents do not read previous outputs to learn patterns. Early outputs are the worst outputs. If future agents learn from them, quality never improves.
+- **Specyfikacje są kontraktami** - Etapy specyfikacji definiują CO i KIEDY. Nie opisują JAK. Etap budowy ma swobodę twórczą w ramach progu jakości zdefiniowanego przez system designu.
+- **Checkpointy** - Etapy kreatywne zatrzymują się, by człowiek mógł nimi kierować. Agent kończy jednostkę pracy, przedstawia opcje, a człowiek koryguje kierunek przed rozpoczęciem następnej.
+- **Audyty etapów** - Listy kontrolne jakości, które agent wykonuje po zakończeniu etapu, ale przed zapisem wyniku. Każde sprawdzenie ma jednoznaczny warunek zaliczenia.
+- **Walidacja wartości** - Etapy treściowe definiują, jakie typy wartości może dostarczyć ich wynik. Typy wartości są ustalane przed rozpoczęciem pracy twórczej.
+- **Dokumentacja ponad wyniki** - Dokumenty referencyjne (system designu, konwencje budowania, reguły skilli) są autorytatywnym źródłem tego, jak budować. Agenci nie czytają poprzednich wyników, by nauczyć się wzorców. Wczesne wyniki są najgorsze. Jeśli przyszli agenci się z nich uczą, jakość nigdy nie rośnie.
 
 ### Onboarding
 
-- **Questionnaire design** -- Flat, all-at-once, system-level only. Configure the factory, not the product. Voice questions extract concrete examples, not descriptions.
-- **Shared constants** -- Code-producing workspaces define shared constant files that all outputs import from. Change a value once, it updates everywhere.
+- **Projektowanie kwestionariusza** - Płaski, jednorazowy, tylko na poziomie systemu. Konfiguruj fabrykę, nie produkt. Pytania o głos wyciągają konkretne przykłady, a nie opisy.
+- **Wspólne stałe** - Workspace'y produkujące kod definiują wspólne pliki stałych, z których importują wszystkie wyniki. Zmień wartość raz, zaktualizuje się wszędzie.
 
-## Contributing
+## Wkład w projekt
 
-**New workspaces are the main contribution.** If you have a repeatable workflow that benefits from staged human-in-the-loop AI automation, it probably belongs here.
+**Nowe workspace'y to główny wkład.** Jeśli masz powtarzalny workflow, który korzysta z etapowej automatyzacji AI z udziałem człowieka, prawdopodobnie pasuje tutaj.
 
-### How to contribute a workspace
+### Jak dodać workspace
 
-1. Fork the repo
-2. Use the workspace-builder to create your workspace:
+1. Zrób fork repozytorium
+2. Użyj workspace-buildera do stworzenia workspace'u:
    ```
    cd workspaces/workspace-builder
-   # Type "setup", describe your domain, walk through all 5 stages
+   # Wpisz "setup", opisz swoją dziedzinę, przejdź przez wszystkie 5 etapów
    ```
-3. The builder outputs a validated workspace to `workspaces/[your-workspace]/`
-4. Test it: run `setup` in your new workspace, then run through the pipeline at least once
-5. Open a PR
+3. Builder wygeneruje zwalidowany workspace w `workspaces/[twój-workspace]/`
+4. Przetestuj: uruchom `setup` w nowym workspace'ie, a potem przejdź potok przynajmniej raz
+5. Otwórz PR
 
-### What makes a good workspace
+### Co czyni dobry workspace
 
-- **Repeatable workflow.** Something you or others will run many times, not a one-off task.
-- **Clear stage boundaries.** Each stage produces a distinct artifact that a human might want to review or edit before proceeding.
-- **System-level setup.** The questionnaire configures the production system (identity, design, preferences), not a specific run.
-- **Follows ICM conventions.** The workspace-builder enforces this automatically. See [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md) for the full spec.
+- **Powtarzalny workflow.** Coś, co ty lub inni uruchomicie wiele razy, a nie jednorazowe zadanie.
+- **Wyraźne granice etapów.** Każdy etap daje odrębny artefakt, który człowiek może chcieć sprawdzić lub edytować przed przejściem dalej.
+- **Konfiguracja na poziomie systemu.** Kwestionariusz konfiguruje system produkcyjny (tożsamość, design, preferencje), a nie konkretne uruchomienie.
+- **Stosuje konwencje ICM.** Workspace-builder wymusza to automatycznie. Pełna specyfikacja w [`_core/CONVENTIONS.md`](_core/CONVENTIONS.md).
 
-### PR checklist
+### Lista kontrolna PR
 
-- [ ] Workspace was built using the workspace-builder (not hand-assembled)
-- [ ] `setup` runs cleanly and all placeholders resolve
-- [ ] At least one end-to-end run completed successfully
-- [ ] No stage outputs committed (output folders should only contain `.gitkeep`)
-- [ ] All CONTEXT.md files are under 80 lines
-- [ ] All reference files are under 200 lines
-- [ ] Creative stages have at least one checkpoint and an audit section
-- [ ] No circular dependencies between stages
+- [ ] Workspace zbudowany przy użyciu workspace-buildera (nie ręcznie składany)
+- [ ] `setup` uruchamia się bez błędów i wszystkie placeholdery są rozwiązane
+- [ ] Przynajmniej jedno pełne uruchomienie od początku do końca zakończyło się sukcesem
+- [ ] Brak zacommitowanych wyników etapów (foldery output zawierają tylko `.gitkeep`)
+- [ ] Wszystkie pliki CONTEXT.md mają mniej niż 80 linii
+- [ ] Wszystkie pliki referencyjne mają mniej niż 200 linii
+- [ ] Etapy kreatywne mają przynajmniej jeden checkpoint i sekcję audytu
+- [ ] Brak cyklicznych zależności między etapami
 
-### Other contributions
+### Inne wkłady
 
-- **Bug fixes** to existing workspaces or conventions
-- **Improvements** to the workspace-builder itself
-- **New patterns** for `_core/CONVENTIONS.md` (propose in an issue first)
+- **Poprawki błędów** w istniejących workspace'ach lub konwencjach
+- **Ulepszenia** samego workspace-buildera
+- **Nowe wzorce** do `_core/CONVENTIONS.md` (najpierw zaproponuj je w issue)
 
-## Origin
+## Pochodzenie
 
-ICM grew out of a [content production system](https://github.com/RinDig/Content-Agent-Routing-Promptbase) that applies separation of concerns to AI context windows instead of code modules. That system runs a full content operation: scripting, animation specs, Remotion builds, brand management. ICM is the general-purpose version -- the structural patterns extracted so anyone can scaffold their own workflows.
+ICM wyrósł z [systemu produkcji treści](https://github.com/RinDig/Content-Agent-Routing-Promptbase), który stosuje rozdzielenie odpowiedzialności do okien kontekstowych AI zamiast do modułów kodu. System ten prowadzi pełną operację contentową: scenariusze, specyfikacje animacji, budowy Remotion, zarządzanie marką. ICM to wersja ogólnego przeznaczenia - wyekstrahowane wzorce strukturalne, dzięki którym każdy może budować własne workflow.
 
-For the academic treatment, see [Model Workspace Protocol: Folder Structure as Agent Architecture](link-to-paper) (Van Clief, 2026).
+Wykład akademicki: [Model Workspace Protocol: Folder Structure as Agent Architecture](link-to-paper) (Van Clief, 2026).
 
-## License
+## Licencja
 
-MIT License. See [LICENSE](LICENSE) for details.
+Licencja MIT. Szczegóły w [LICENSE](LICENSE).

@@ -1,36 +1,36 @@
-# Source Types
+# Typy źródeł
 
-What counts as a primary or reputable secondary source for the research brief.
+Co liczy się jako źródło podstawowe lub renomowane wtórne dla briefu badawczego.
 
-## Primary Sources (Prefer These)
+## Źródła podstawowe (preferuj te)
 
-- Peer-reviewed papers (PubMed, arXiv with peer-review tag, journal sites)
-- Official company case studies (the company's own site or investor materials)
-- Government statistics (BLS, Census, OECD, central bank publications)
-- Standards documents (ISO, IETF RFCs, W3C, IEEE)
-- Direct quotes from named individuals in reputable outlets (FT, WSJ, NYT, Bloomberg, The Atlantic, technical trade press)
-- Official product documentation (vendor docs for claims about that vendor's product)
+- Recenzowane artykuły (PubMed, arXiv z oznaczeniem recenzji, strony czasopism)
+- Oficjalne studia przypadków firm (własna strona firmy lub materiały dla inwestorów)
+- Statystyki rządowe (BLS, Census, OECD, publikacje banków centralnych)
+- Dokumenty standardów (ISO, IETF RFC, W3C, IEEE)
+- Dosłowne cytaty nazwanych osób w renomowanych mediach (FT, WSJ, NYT, Bloomberg, The Atlantic, branżowa prasa techniczna)
+- Oficjalna dokumentacja produktu (dokumentacja dostawcy dla twierdzeń o jego produkcie)
 
-## Reputable Secondary Sources
+## Renomowane źródła wtórne
 
-- Wikipedia for definitional or historical context, with the underlying source verified
-- Industry analyst firms (Gartner, Forrester, McKinsey Global Institute) for trend claims
-- Technical blogs from named engineers at reputable companies, where the claim is in their domain
+- Wikipedia jako kontekst definicyjny lub historyczny, pod warunkiem zweryfikowania źródła, na którym się opiera
+- Firmy analityczne (Gartner, Forrester, McKinsey Global Institute) dla twierdzeń o trendach
+- Blogi techniczne nazwanych inżynierów z renomowanych firm, gdy twierdzenie mieści się w ich dziedzinie
 
-## Sources to Avoid
+## Źródła, których unikaj
 
-- AI-generated content farms (you can usually tell from the prose pattern)
-- Top-N listicles without bylines
-- Press releases dressed up as news
-- Anonymous expert quotes
-- Marketing landing pages making quantitative claims
+- Farmy treści generowanych przez AI (zwykle widać to po wzorcu prozy)
+- Listy top-N bez autorów
+- Komunikaty prasowe przebrane za wiadomości
+- Anonimowe cytaty ekspertów
+- Strony marketingowe z twierdzeniami ilościowymi
 
-## When the Numbers Disagree
+## Gdy liczby się różnią
 
-If two reputable sources publish different numbers for the same fact, both numbers go in the brief. The script writer picks one with the human in the loop, and the disagreement is documented in the brief's Open Questions section.
+Jeśli dwa renomowane źródła podają różne liczby dla tego samego faktu, obie liczby trafiają do briefu. Pisarz scenariusza wybiera jedną w porozumieniu z człowiekiem, a rozbieżność jest udokumentowana w sekcji Open Questions briefu.
 
-If no reputable source has the number you need, the script does not assert that number. Hand-wave abstractions are worse than direct uncertainty.
+Jeśli żadne renomowane źródło nie ma potrzebnej liczby, scenariusz nie podaje tej liczby. Niejasne abstrakcje są gorsze niż jawna niepewność.
 
-## Direct Quotes
+## Cytaty dosłowne
 
-When using a direct quote, copy it verbatim from the source (do not paraphrase and call it a quote). Note the speaker, role, outlet, and date.
+Przy użyciu cytatu dosłownego skopiuj go słowo w słowo ze źródła (nie parafrazuj i nie nazywaj tego cytatem). Podaj mówcę, rolę, wydawcę i datę.

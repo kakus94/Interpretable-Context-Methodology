@@ -1,73 +1,73 @@
 # Voice-Driven Animation
 
-This workspace produces narrated explainer videos where the recorded voiceover is the source of truth. The script is a plan; the audio is the timeline; the transcript drives scene boundaries; Remotion is the assembler.
+Ten workspace produkuje narracyjne wideo wyjaśniające, w których nagrany lektor jest źródłem prawdy. Scenariusz to plan; audio to oś czasu; transkrypt wyznacza granice scen; Remotion to złożenie całości.
 
-## When to Use This Workspace
+## Kiedy używać tego workspace'u
 
-Use this when the deliverable is a 1 to 6 minute animated video with full narration (no on-camera footage), and you want timing locked to the actual recorded VO. Good for explainers, case-study videos, product walkthroughs, advisory pitches. Not for short-form social where on-camera face is the asset, and not for live-action shoots.
+Użyj go, gdy wynikiem jest animowane wideo o długości 1-6 minut z pełną narracją (bez materiału z kamery), a czas ma być zablokowany do faktycznie nagranego lektora. Dobre do wideo wyjaśniających, studiów przypadków, prezentacji produktów, pitchy doradczych. Nie nadaje się do krótkich form social, gdzie atutem jest twarz przed kamerą, ani do zdjęć na żywo.
 
-If your video has no narration, use `script-to-animation` instead.
+Jeśli wideo nie ma narracji, użyj `script-to-animation`.
 
-## Folder Map
+## Mapa folderów
 
 ```
 voice-driven-animation/
-|-- CLAUDE.md              (you are here)
-|-- CONTEXT.md             (start here for task routing)
+|-- CLAUDE.md              (jesteś tutaj)
+|-- CONTEXT.md             (zacznij tutaj, by poznać routing zadań)
 |-- setup/
-|   `-- questionnaire.md   (run with "setup")
+|   `-- questionnaire.md   (uruchom poleceniem "setup")
 |-- brand-vault/
 |   |-- CONTEXT.md
-|   |-- identity.md        (brand, audience, positioning)
-|   `-- voice-rules.md     (tone, hard constraints, examples)
+|   |-- identity.md        (marka, odbiorca, pozycjonowanie)
+|   `-- voice-rules.md     (ton, twarde ograniczenia, przykłady)
 |-- skills/
-|   |-- elevenlabs-narration/   (generate VO from a PASTE-block script)
-|   |-- whisper-beat-finder/    (CPU-safe transcription + beat extraction)
-|   `-- remotion-scene-anatomy/ (gap-fill sequences, beat-local time, end card)
+|   |-- elevenlabs-narration/   (generowanie lektora ze scenariusza w bloku PASTE)
+|   |-- whisper-beat-finder/    (transkrypcja bezpieczna dla CPU + wyodrębnianie bitów)
+|   `-- remotion-scene-anatomy/ (sekwencje wypełniania luk, czas lokalny bitu, zakończenie)
 |-- shared/
-|   |-- pipeline-overview.md   (five-stage diagram)
-|   |-- env-template.md        (.env vars across stages)
-|   `-- platform-specs.md      (resolution, fps, duration per platform)
+|   |-- pipeline-overview.md   (diagram pięciu etapów)
+|   |-- env-template.md        (zmienne .env we wszystkich etapach)
+|   `-- platform-specs.md      (rozdzielczość, fps, czas trwania dla każdej platformy)
 `-- stages/
-    |-- 01-research/   (topic -> verified brief with citations)
-    |-- 02-script/     (brief -> script + PASTE block + beat markers)
-    |-- 03-voice/      (script -> audio.mp3 + transcript + beat-timings)
-    |-- 04-animate/    (beat-timings -> timing.ts + per-beat scenes)
-    `-- 05-render/     (scenes -> rendered mp4)
+    |-- 01-research/   (temat -> zweryfikowany brief z cytowaniami)
+    |-- 02-script/     (brief -> scenariusz + blok PASTE + znaczniki bitów)
+    |-- 03-voice/      (scenariusz -> audio.mp3 + transkrypt + czasy bitów)
+    |-- 04-animate/    (czasy bitów -> timing.ts + sceny per bit)
+    `-- 05-render/     (sceny -> wyrenderowany mp4)
 ```
 
-Each stage has `CONTEXT.md`, `output/`, and `references/`. Outputs are the human edit surface between stages.
+Każdy etap ma `CONTEXT.md`, `output/` i `references/`. Wyniki są powierzchnią edycji dla człowieka między etapami.
 
-## Triggers
+## Wyzwalacze
 
-| Keyword | Action |
+| Słowo kluczowe | Akcja |
 |---------|--------|
-| `setup` | Run the onboarding questionnaire. Configures brand, voice, ElevenLabs voice id, Whisper preference, end-card assets. |
-| `status` | Scan `stages/*/output/`. Show each stage as COMPLETE if its output folder has files other than `.gitkeep`, otherwise PENDING. |
+| `setup` | Uruchom kwestionariusz onboardingu. Konfiguruje markę, głos, ID głosu ElevenLabs, preferencję Whispera, zasoby zakończenia. |
+| `status` | Przeskanuj `stages/*/output/`. Pokaż każdy etap jako ZAKOŃCZONY, jeśli jego folder wyjściowy ma pliki inne niż `.gitkeep`, w przeciwnym razie OCZEKUJE. |
 
 ## Routing
 
-| Task | Go To |
+| Zadanie | Przejdź do |
 |------|-------|
-| Research a topic and produce a brief | `stages/01-research/CONTEXT.md` |
-| Write the script with the PASTE block | `stages/02-script/CONTEXT.md` |
-| Generate VO and find beat boundaries | `stages/03-voice/CONTEXT.md` |
-| Build Remotion scenes | `stages/04-animate/CONTEXT.md` |
-| Render the final mp4 | `stages/05-render/CONTEXT.md` |
-| Configure this workspace | `setup/questionnaire.md` |
+| Zbadaj temat i przygotuj brief | `stages/01-research/CONTEXT.md` |
+| Napisz scenariusz z blokiem PASTE | `stages/02-script/CONTEXT.md` |
+| Wygeneruj lektora i znajdź granice bitów | `stages/03-voice/CONTEXT.md` |
+| Zbuduj sceny Remotion | `stages/04-animate/CONTEXT.md` |
+| Wyrenderuj finalny mp4 | `stages/05-render/CONTEXT.md` |
+| Skonfiguruj ten workspace | `setup/questionnaire.md` |
 
-## What to Load
+## Co wczytywać
 
-| Task | Load These | Do NOT Load |
+| Zadanie | Wczytaj | NIE wczytuj |
 |------|-----------|-------------|
-| Research | `brand-vault/identity.md` (Audience), `stages/01-research/references/*` | voice-rules, skills, later stages |
-| Script | `brand-vault/voice-rules.md` ("Hard Constraints" through "What the Voice Is NOT"), `brand-vault/identity.md` (One-Sentence + Audience), `stages/01-research/output/`, `stages/02-script/references/*` | skills, animate, render |
-| Voice | `stages/02-script/output/`, `stages/03-voice/references/audio-pipeline.md`, `skills/elevenlabs-narration/SKILL.md`, `skills/whisper-beat-finder/SKILL.md` | brand-vault, animate references |
-| Animate | `stages/03-voice/output/`, `stages/04-animate/references/*`, `skills/remotion-scene-anatomy/SKILL.md` | brand-vault, earlier stages |
-| Render | `stages/04-animate/output/`, `stages/05-render/references/render-checklist.md` | everything else |
+| Research | `brand-vault/identity.md` (Odbiorca), `stages/01-research/references/*` | voice-rules, skille, późniejsze etapy |
+| Scenariusz | `brand-vault/voice-rules.md` (od "Twarde ograniczenia" do "Czym głos NIE jest"), `brand-vault/identity.md` (Marka w jednym zdaniu + Odbiorca), `stages/01-research/output/`, `stages/02-script/references/*` | skille, animate, render |
+| Lektor | `stages/02-script/output/`, `stages/03-voice/references/audio-pipeline.md`, `skills/elevenlabs-narration/SKILL.md`, `skills/whisper-beat-finder/SKILL.md` | brand-vault, referencje animate |
+| Animacja | `stages/03-voice/output/`, `stages/04-animate/references/*`, `skills/remotion-scene-anatomy/SKILL.md` | brand-vault, wcześniejsze etapy |
+| Render | `stages/04-animate/output/`, `stages/05-render/references/render-checklist.md` | wszystko inne |
 
-## Stage Handoffs
+## Przekazania między etapami
 
-Each stage writes to its own `output/`. The next stage reads from there. If you edit an output file (rewrite a script line, retime a beat, adjust a scene's `T` constants), the next stage picks up the edit automatically. That is the primary control surface.
+Każdy etap zapisuje do swojego `output/`. Następny etap czyta stamtąd. Jeśli edytujesz plik wyjściowy (przepisujesz linię scenariusza, przesuwasz bit, zmieniasz stałe `T` sceny), następny etap automatycznie podejmie zmianę. To główna powierzchnia sterowania.
 
-The audio file in `stages/03-voice/output/audio.mp3` is the timing truth. If the audio is regenerated, every downstream timing (timing.ts, scene-local T constants) needs to be re-derived from the new transcript. The phrase-match script in `skills/whisper-beat-finder/scripts/` does this.
+Plik audio `stages/03-voice/output/audio.mp3` jest prawdą o czasie. Jeśli audio zostanie wygenerowane ponownie, wszystkie zależne czasy (timing.ts, stałe `T` lokalne dla sceny) trzeba wyprowadzić na nowo z nowego transkryptu. Robi to skrypt dopasowania fraz w `skills/whisper-beat-finder/scripts/`.

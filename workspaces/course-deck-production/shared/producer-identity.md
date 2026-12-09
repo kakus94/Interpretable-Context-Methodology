@@ -1,7 +1,7 @@
-# Producer Identity
+# Tożsamość producenta
 
-Permanent config for whoever is producing these decks. Set during onboarding, reused across all courses.
+Stała konfiguracja dla osoby, która produkuje te prezentacje. Ustawiana podczas onboardingu i używana we wszystkich kursach.
 
-- **Name/organization:** {{PRODUCER_NAME}}
-- **Typical source material:** {{TYPICAL_SOURCES}}
-- **Default starting stage:** {{DEFAULT_START_STAGE}}
+- **Imię/organizacja:** {{PRODUCER_NAME}}
+- **Typowy materiał źródłowy:** {{TYPICAL_SOURCES}}
+- **Domyślny etap startowy:** {{DEFAULT_START_STAGE}}

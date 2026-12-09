@@ -1,49 +1,49 @@
-# PASTE Block Format
+# Format bloku PASTE
 
-The script file must contain a `PASTE THIS into ElevenLabs` heading followed by the narration between two `---` horizontal rules. The extractor finds the heading (case-insensitive, ignoring `► `, `▶ `, or `> ` prefixes), then takes everything between the first and second `---` rules below it.
+Plik scenariusza musi zawierać nagłówek `PASTE THIS into ElevenLabs`, a po nim narrację między dwiema liniami poziomymi `---`. Ekstraktor znajduje nagłówek (bez rozróżniania wielkości liter, ignorując prefiksy `► `, `▶ ` lub `> `), a następnie bierze wszystko między pierwszą a drugą linią `---` poniżej.
 
-## Required Layout
+## Wymagany układ
 
 ```markdown
-# Script -- Working Title
+# Scenariusz -- Roboczy tytuł
 
-[some setup / notes here -- ignored by the extractor]
+[ustawienia / notatki tutaj -- ignorowane przez ekstraktor]
 
 ## ► PASTE THIS into ElevenLabs
 
-> Copy everything between the two horizontal rules below. Tone tags in `[brackets]` are intentional, keep them.
+> Skopiuj wszystko między dwiema poziomymi liniami poniżej. Znaczniki tonu w `[nawiasach]` są celowe, zostaw je.
 
 ---
 
-[matter-of-fact] First sentence of narration. Second sentence.
+[matter-of-fact] Pierwsze zdanie narracji. Drugie zdanie.
 
-[shift] New paragraph picks up on a tone change.
+[shift] Nowy akapit podejmuje zmianę tonu.
 
 ---
 
-## Beat-annotated reference (for the human)
+## Wersja z oznaczonymi bitami (dla człowieka)
 
-[Anything below the second `---` is ignored by the extractor. Put beat
-markers, scene notes, change history, etc.]
+[Wszystko poniżej drugiej linii `---` jest ignorowane przez ekstraktor. Umieść tu znaczniki
+bitów, notatki scen, historię zmian itd.]
 ```
 
-## What Gets Sent
+## Co jest wysyłane
 
-Only the lines between the two `---` rules. Lines beginning with `>` are stripped (those are author notes to the human, not narration).
+Tylko linie między dwiema liniami `---`. Linie zaczynające się od `>` są usuwane (to notatki autora dla człowieka, a nie narracja).
 
-Empty lines between paragraphs become natural pauses in delivery. ElevenLabs interprets paragraph breaks as breath beats.
+Puste linie między akapitami stają się naturalnymi pauzami w mowie. ElevenLabs interpretuje podziały akapitów jako oddechy.
 
-## What Does NOT Get Sent
+## Czego NIE jest wysyłane
 
-- The H1 title (`# Script -- ...`)
-- The blockquote `>` instruction line
-- The `## ► PASTE THIS` heading itself
-- Anything below the closing `---` (beat reference, change log, voice notes)
+- Tytuł H1 (`# Scenariusz -- ...`)
+- Linia instrukcji w blockquote `>`
+- Sam nagłówek `## ► PASTE THIS`
+- Wszystko poniżej zamykającej linii `---` (wersja z bitami, dziennik zmian, notatki o głosie)
 
-## One Heading per File
+## Jeden nagłówek na plik
 
-The extractor finds the first match. Do not have multiple `PASTE THIS` sections in one file. For a series, use one file per video (`script-video1.md`, `script-video2.md`, etc.).
+Ekstraktor znajduje pierwsze dopasowanie. Nie umieszczaj wielu sekcji `PASTE THIS` w jednym pliku. Dla serii użyj jednego pliku na wideo (`script-video1.md`, `script-video2.md` itd.).
 
-## Verifying Before You Spend Tokens
+## Weryfikacja przed wydaniem tokenów
 
-Run the extractor in `--dry-run` mode first. It prints the extracted text without calling the API. If the dry-run looks wrong, fix the rules placement before running it for real.
+Najpierw uruchom ekstraktor w trybie `--dry-run`. Wypisuje wyodrębniony tekst bez wywoływania API. Jeśli wynik dry-run wygląda źle, popraw umieszczenie linii reguł, zanim uruchomisz go naprawdę.

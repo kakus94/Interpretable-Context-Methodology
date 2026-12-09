@@ -1,50 +1,38 @@
-# Stage 05: Validation
+# Etap 05: Walidacja
 
-Verify the generated workspace against MWP conventions and fix any issues before the workspace ships.
+Sprawdź wygenerowany workspace pod kątem konwencji MWP i napraw problemy, zanim workspace zostanie wydany.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Scaffolding output | `../03-scaffolding/output/` | Entire generated workspace | The workspace to validate |
-| Questionnaire output | `../04-questionnaire-design/output/questionnaire.md` | Full file | Verify placeholder coverage |
-| Core conventions | `/_core/CONVENTIONS.md` | Full file | The rules to validate against |
-| Placeholder syntax | `/_core/placeholder-syntax.md` | Full file | Conditional section rules |
+| Wynik scaffoldingu | `../03-scaffolding/output/` | Cały wygenerowany workspace | Workspace do walidacji |
+| Wynik kwestionariusza | `../04-questionnaire-design/output/questionnaire.md` | Cały plik | Sprawdzenie pokrycia placeholderów |
+| Konwencje bazowe | `/_core/CONVENTIONS.md` | Cały plik | Reguły, względem których walidujemy |
+| Składnia placeholderów | `/_core/placeholder-syntax.md` | Cały plik | Reguły sekcji warunkowych |
 
 ## Process
 
-Run each check below. Record pass/fail and any issues found.
+Wykonaj każdą kontrolę poniżej. Zapisz wynik zaliczenia lub niezaliczenia i znalezione problemy.
 
-1. **Cross-reference integrity.** Every file path mentioned in any CONTEXT.md Inputs table must point to a real file in the generated workspace. List any broken references.
+1. **Spójność odwołań.** Każda ścieżka pliku wymieniona w tabeli Inputs dowolnego CONTEXT.md musi wskazywać na istniejący plik w wygenerowanym workspace'ie. Wypisz zepsute odwołania.
+2. **Brak cyklicznych zależności.** Prześledź graf referencji. Jeśli etap A odwołuje się do etapu B, etap B nie może odwoływać się do etapu A (bezpośrednio ani przez inne etapy). Narysuj graf zależności i potwierdź, że jest skierowanym grafem acyklicznym.
+3. **Pokrycie placeholderów.** Przeskanuj wszystkie pliki markdown w poszukiwaniu wzorców `{{PLACEHOLDER}}`. Każdy znaleziony placeholder musi mieć odpowiadające pytanie w kwestionariuszu. Każde pytanie musi odwoływać się do co najmniej jednego pliku zawierającego jego placeholder. Wypisz osierocone placeholdery lub osierocone pytania.
+4. **Poprawność sekcji warunkowych.** Każdy blok `{{?SECTION}}...{{/SECTION}}` musi obejmować całą sekcję (nagłówek i całą treść pod nim). Brak warunkowych wstawek w linii. Oznacz naruszenia.
+5. **Ciąg przekazań między etapami.** Sprawdź, czy ciąg jest nieprzerwany: lokalizacja wyjścia etapu N musi odpowiadać temu, do czego odwołuje się tabela Inputs etapu N+1. Wypisz ciąg i oznacz luki.
+6. **Czystość CONTEXT.md.** Sprawdź, czy żaden plik CONTEXT.md nie zawiera właściwej treści referencyjnej (definicji, rozbudowanych reguł, przykładów, wytycznych). Powinny zawierać tylko: tytuł, opis, tabelę Inputs, kroki Process, tabelę Checkpoints (opcjonalnie), tabelę Audit (opcjonalnie) i tabelę Outputs.
+7. **Checkpointy w etapach kreatywnych.** Sprawdź, czy etapy wykonujące pracę kreatywną (pisanie, design, ideacja) mają przynajmniej jeden checkpoint. Sprawdź, czy tabele checkpointów odwołują się do istniejących numerów kroków procesu. Etapy liniowe (ekstrakcja, renderowanie, walidacja) mogą pominąć checkpointy.
+8. **Audyty w etapach kreatywnych i budowy.** Sprawdź, czy etapy wykonujące pracę kreatywną lub budowę mają sekcję Audit z konkretnymi, jednoznacznymi warunkami zaliczenia. Sprawdź, czy audyt uruchamia się po krokach procesu i przed zapisem wyniku.
+9. **Czystość kontraktu w etapach specyfikacji.** Jeśli workspace ma etap specyfikacji, sprawdź, czy jego format wyjściowy definiuje CO i KIEDY, a nie JAK. Sprawdź pliki referencyjne specyfikacji pod kątem nazw komponentów, numerów klatek, definicji propsów lub konfiguracji spring. To szczegóły implementacyjne, które należą do etapu budowy.
+10. **Kontrola liczby linii.** Oznacz każdy CONTEXT.md powyżej 80 linii. Oznacz każdy plik referencyjny powyżej 200 linii.
+11. **Konwencje nazw.** Wszystkie nazwy folderów i plików to małe litery z myślnikami. Foldery etapów używają numerów z zerami wiodącymi (01-, 02-). Puste foldery output/ mają pliki .gitkeep.
+12. **Wymagania narzędziowe.** Jeśli workspace ma folder prerequisites/ lub przewodniki instalacji narzędzi: sprawdź, czy prerequisites/CONTEXT.md wymienia każde narzędzie, czy każde wymienione narzędzie ma przewodnik, czy przewodniki zawierają kroki instalacji i polecenia weryfikacyjne oraz czy kwestionariusz pyta, czy potrzebne są opcjonalne narzędzia (żeby można było usunąć etapy warunkowe).
+13. **Skan jakości.** Sprawdź myślniki długie (zastąp -- ), żargon bez wyjaśnienia i problemy z formatowaniem markdown.
 
-2. **No circular dependencies.** Trace the reference graph. If Stage A references Stage B, Stage B must not reference Stage A (directly or through other stages). Draw the dependency graph and confirm it is a directed acyclic graph.
-
-3. **Placeholder coverage.** Scan all markdown files for `{{PLACEHOLDER}}` patterns. Every placeholder found must have a corresponding question in the questionnaire. Every question must map to at least one file that contains its placeholder. List any orphaned placeholders or orphaned questions.
-
-4. **Conditional section validity.** Every `{{?SECTION}}...{{/SECTION}}` block must wrap a complete section (a heading and all content below it). No inline conditional wrapping. Flag any violations.
-
-5. **Stage handoff chain.** Verify the chain is unbroken: Stage N's output location must match what Stage N+1's Inputs table references. List the chain and flag any gaps.
-
-6. **CONTEXT.md purity.** Verify no CONTEXT.md file contains actual reference content (definitions, extended rules, examples, guidelines). They should contain only: title, description, Inputs table, Process steps, Checkpoints table (optional), Audit table (optional), Outputs table.
-
-7. **Checkpoints in creative stages.** Verify that stages doing creative work (writing, design, ideation) have at least one checkpoint. Verify checkpoint tables reference valid process step numbers. Linear stages (extract, render, validate) may skip checkpoints.
-
-8. **Audits in creative/build stages.** Verify that stages doing creative or build work have an Audit section with specific, unambiguous pass conditions. Verify the audit runs after the process steps and before output is written.
-
-9. **Contract purity in spec stages.** If the workspace has a specification stage, verify its output format defines WHAT and WHEN, not HOW. Check for component names, frame numbers, prop definitions, or spring configs in spec reference files. These are implementation details that belong to the build stage.
-
-10. **Line count check.** Flag any CONTEXT.md over 80 lines. Flag any reference file over 200 lines.
-
-11. **Naming conventions.** All folder and file names are lowercase-with-hyphens. Stage folders use zero-padded numbers (01-, 02-). Empty output/ folders have .gitkeep files.
-
-12. **Tool prerequisites.** If the workspace has a prerequisites/ folder or tool setup guides: verify prerequisites/CONTEXT.md lists every tool, verify each listed tool has a setup guide, verify setup guides include install steps and verification commands, and verify the questionnaire asks whether optional tools are needed (so conditional stages can be removed).
-
-13. **Quality scan.** Check for em dashes (replace with --), jargon without explanation, and markdown formatting issues.
-
-If issues are found, fix them in the scaffolded workspace files, then re-run the failed checks to confirm the fix.
+Jeśli znajdziesz problemy, napraw je w plikach wygenerowanego workspace'u, a następnie ponownie uruchom nieudane kontrole, by potwierdzić poprawkę.
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Validation report | `output/validation-report.md` | Checklist with pass/fail per check, issues found, fixes applied |
+| Raport walidacji | `output/validation-report.md` | Lista kontrolna z wynikiem dla każdej kontroli, znalezionymi problemami i zastosowanymi poprawkami |

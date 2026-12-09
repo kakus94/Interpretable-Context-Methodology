@@ -1,86 +1,86 @@
-# Audio Pipeline Walkthrough
+# Przewodnik po potoku audio
 
-The end-to-end process for Stage 03, plus the failure modes we have hit and how to recover from each.
+Pełny proces dla etapu 03 wraz z trybami awarii, na jakie natrafiliśmy, i sposobami odzyskania po każdej z nich.
 
-## Prereqs
+## Wymagania wstępne
 
 ```bash
 pip install elevenlabs python-dotenv openai-whisper
 ```
 
-For `openai-whisper` you also need `ffmpeg` on the PATH:
-- Windows: `winget install ffmpeg` or download from gyan.dev
+Dla `openai-whisper` potrzebujesz też `ffmpeg` w PATH:
+- Windows: `winget install ffmpeg` lub pobierz z gyan.dev
 - macOS: `brew install ffmpeg`
 - Linux: `apt install ffmpeg`
 
-## `.env` Check
+## Sprawdzenie `.env`
 
-Confirm `.env` is in `.gitignore`. Confirm it has values for `ELEVEN_API_KEY` and `ELEVEN_VOICE_ID`. Do **not** print these to the terminal during normal operation.
+Potwierdź, że `.env` jest w `.gitignore`. Potwierdź, że ma wartości `ELEVEN_API_KEY` i `ELEVEN_VOICE_ID`. **Nie** wypisuj ich w terminalu podczas normalnej pracy.
 
-## Step 1 -- Dry-run the PASTE extraction
+## Krok 1 -- Dry-run wyodrębnienia bloku PASTE
 
 ```bash
 python generate-audio.py video1 --dry-run
 ```
 
-Read the output. It should be exactly the narration you want spoken. If you see beat markers, change-note headers, or stray blockquote lines (`>`), the script's PASTE block is misformatted. Fix the script and re-run.
+Przeczytaj wynik. Powinna to być dokładnie narracja, którą chcesz usłyszeć. Jeśli widzisz znaczniki bitów, nagłówki notatek o zmianach lub przypadkowe linie blockquote (`>`), blok PASTE w skrypcie jest źle sformatowany. Popraw skrypt i uruchom ponownie.
 
-## Step 2 -- Generate audio
+## Krok 2 -- Wygeneruj audio
 
 ```bash
 python generate-audio.py video1
 ```
 
-This writes `audio/video1.mp3` (master) and copies to `remotion/public/audio/video1.mp3` (runtime).
+Zapisuje `audio/video1.mp3` (master) i kopiuje do `remotion/public/audio/video1.mp3` (runtime).
 
-Typical cost: ~$0.05 to $0.20 per minute of output depending on plan tier. Generate from the cleanest dry-run text you can, since regeneration costs credits.
+Typowy koszt: ~0,05-0,20 USD za minutę wyjścia, zależnie od poziomu planu. Generuj z możliwie najczystszego tekstu dry-run, bo ponowne generowanie kosztuje kredyty.
 
-If ElevenLabs returns an error, the most likely causes:
-- `401 Unauthorized` -- `ELEVEN_API_KEY` is missing or wrong
-- `404 voice not found` -- `ELEVEN_VOICE_ID` is wrong
-- `429 rate limited` -- wait and retry; this rarely happens on the standard plans for a single video
-- Empty body returned -- the PASTE text was empty or all whitespace
+Jeśli ElevenLabs zwróci błąd, najbardziej prawdopodobne przyczyny:
+- `401 Unauthorized` -- `ELEVEN_API_KEY` jest brakujący lub błędny
+- `404 voice not found` -- `ELEVEN_VOICE_ID` jest błędny
+- `429 rate limited` -- poczekaj i spróbuj ponownie; rzadko zdarza się to na standardowych planach dla jednego wideo
+- Pusta odpowiedź -- tekst PASTE był pusty lub składał się z samych białych znaków
 
-## Step 3 -- Transcribe
+## Krok 3 -- Transkrypcja
 
-Default CPU run:
+Domyślne uruchomienie na CPU:
 
 ```bash
 python transcribe.py audio/video1.mp3 transcripts/video1.json
 ```
 
-Takes about as long as the audio itself on a modern laptop. The first run downloads the model (~2.5 GB for `medium.en`); subsequent runs use the cached model.
+Trwa tyle co samo audio na nowoczesnym laptopie. Pierwsze uruchomienie pobiera model (~2,5 GB dla `medium.en`); kolejne używają modelu z pamięci podręcznej.
 
-For GPU (optional, faster):
+Dla GPU (opcjonalnie, szybciej):
 
 ```bash
 python transcribe.py audio/video1.mp3 transcripts/video1.json \
   --model large-v3 --device cuda
 ```
 
-If the GPU run crashes (segfault, illegal memory, hang), fall back to CPU `medium.en`. See `../../skills/whisper-beat-finder/rules/cpu-fallback.md`.
+Jeśli uruchomienie na GPU się wysypie (segfault, nielegalny dostęp do pamięci, zawieszenie), wróć do CPU `medium.en`. Zobacz `../../skills/whisper-beat-finder/rules/cpu-fallback.md`.
 
-## Step 4 -- Extract beat timings
+## Krok 4 -- Wyodrębnij czasy bitów
 
-Edit `find-beats.py` so the `BEATS` list matches the beat markers in your script. Each entry's `phrase` is the first 3-5 words of that beat's narration.
+Edytuj `find-beats.py`, tak by lista `BEATS` odpowiadała znacznikom bitów w scenariuszu. Pole `phrase` każdego wpisu to pierwsze 3-5 słów narracji tego bitu.
 
 ```bash
 python find-beats.py transcripts/video1.json > stages/03-voice/output/beat-timings.md
 ```
 
-Open the resulting markdown. If any row says `NOT FOUND`, edit the phrase for that beat and re-run. Common fixes:
-- Whisper transcribed a slightly different opening; shorten the phrase to the first 2-3 unique words
-- Two beats share the same opening; use a more distinctive phrase from the same beat
+Otwórz wynikowy markdown. Jeśli jakiś wiersz mówi `NOT FOUND`, popraw frazę dla tego bitu i uruchom ponownie. Typowe poprawki:
+- Whisper przepisał nieco inne otwarcie; skróć frazę do pierwszych 2-3 unikalnych słów
+- Dwa bity mają to samo otwarcie; użyj bardziej charakterystycznej frazy z tego samego bitu
 
-## Step 5 -- Sanity check
+## Krok 5 -- Kontrola poprawności
 
-Open `beat-timings.md`. Confirm:
-- Beat 1 starts at or very near 0.0
-- Each beat's start is strictly after the previous one
-- The last beat's `end` matches the audio duration (Whisper's last word `end` time), or the silent end-card start, depending on your structure
+Otwórz `beat-timings.md`. Potwierdź:
+- Bit 1 startuje w 0,0 lub bardzo blisko
+- Start każdego bitu jest ściśle późniejszy niż poprzedniego
+- Koniec ostatniego bitu odpowiada długości audio (czas `end` ostatniego słowa Whispera) albo startowi cichej karty zakończenia, zależnie od struktury
 
-If anything looks wrong, the rest of the pipeline will inherit the error. Fix it here.
+Jeśli coś wygląda źle, reszta potoku odziedziczy błąd. Napraw to tutaj.
 
-## When the Script Changes
+## Gdy scenariusz się zmienia
 
-Any edit to the PASTE block requires re-running Steps 2-4. Stage 04 then re-derives its `T` constants. There is no shortcut: audio = timeline.
+Każda edycja bloku PASTE wymaga ponownego uruchomienia kroków 2-4. Etap 04 wtedy wyprowadza na nowo swoje stałe `T`. Nie ma skrótu: audio = oś czasu.

@@ -1,75 +1,75 @@
 # Script-to-Animation
 
-This workspace guides you from a content idea through script writing, animation specification, and build -- one stage at a time.
+Ten workspace prowadzi cię od pomysłu na treść przez pisanie scenariusza, specyfikację animacji i budowę -- jeden etap na raz.
 
-## Folder Map
+## Mapa folderów
 
 ```
 script-to-animation/
-├── CLAUDE.md              (you are here)
-├── CONTEXT.md             (start here for task routing)
+├── CLAUDE.md              (jesteś tutaj)
+├── CONTEXT.md             (zacznij tutaj, by poznać routing zadań)
 ├── setup/
-│   └── questionnaire.md   (onboarding -- run with "setup")
-├── skills/                (bundled Claude skills for build and design)
-│   ├── remotion-best-practices/  (full Remotion skill: SKILL.md + 35 rule files)
-│   └── frontend-design/   (design philosophy and aesthetics: SKILL.md)
+│   └── questionnaire.md   (onboarding -- uruchom poleceniem "setup")
+├── skills/                (dołączone skille Claude do budowy i designu)
+│   ├── remotion-best-practices/  (pełny skill Remotion: SKILL.md + 35 plików reguł)
+│   └── frontend-design/   (filozofia designu i estetyka: SKILL.md)
 ├── brand-vault/
-│   ├── CONTEXT.md         (routes to voice and identity files)
-│   ├── voice-rules.md     (writing voice and tone)
-│   └── identity.md        (brand name, audience, positioning)
+│   ├── CONTEXT.md         (kieruje do plików głosu i tożsamości)
+│   ├── voice-rules.md     (styl i ton pisania)
+│   └── identity.md        (nazwa marki, odbiorca, pozycjonowanie)
 ├── stages/
-│   ├── 01-script/         (topic -> finished script)
+│   ├── 01-script/         (temat -> gotowy scenariusz)
 │   │   ├── CONTEXT.md
 │   │   ├── output/
-│   │   └── references/    (hook system, templates, pillars)
-│   ├── 02-spec/           (script -> animation spec)
+│   │   └── references/    (system haczyków, szablony, filary)
+│   ├── 02-spec/           (scenariusz -> specyfikacja animacji)
 │   │   ├── CONTEXT.md
 │   │   ├── output/
-│   │   └── references/    (spec format, components, design system)
-│   └── 03-build/          (spec -> Remotion code)
+│   │   └── references/    (format specyfikacji, komponenty, system designu)
+│   └── 03-build/          (specyfikacja -> kod Remotion)
 │       ├── CONTEXT.md
 │       ├── output/
-│       └── references/    (build conventions)
+│       └── references/    (konwencje budowy)
 └── shared/
-    └── platform-specs.md  (resolution, duration, format per platform)
+    └── platform-specs.md  (rozdzielczość, czas trwania, format dla każdej platformy)
 ```
 
-## Triggers
+## Wyzwalacze
 
-| Keyword | Action |
+| Słowo kluczowe | Akcja |
 |---------|--------|
-| `setup` | Run onboarding questionnaire -- configures brand, voice, audience, platform |
-| `status` | Show pipeline completion for all three stages |
+| `setup` | Uruchom kwestionariusz onboardingu -- konfiguruje markę, głos, odbiorcę, platformę |
+| `status` | Pokaż postęp potoku dla wszystkich trzech etapów |
 
-### How `status` works
+### Jak działa `status`
 
-Scan `stages/*/output/` folders. For each stage, if the output folder contains files (other than .gitkeep), the stage is COMPLETE. Otherwise it is PENDING. Render:
+Przeskanuj foldery `stages/*/output/`. Dla każdego etapu, jeśli folder wyjściowy zawiera pliki (inne niż .gitkeep), etap jest ZAKOŃCZONY. W przeciwnym razie OCZEKUJE. Wyrenderuj:
 
 ```
-Pipeline Status: script-to-animation
+Status potoku: script-to-animation
 
   [01-script]  ------>  [02-spec]  ------>  [03-build]
      STATUS               STATUS              STATUS
-  (files...)            (files...)           (files...)
+  (pliki...)            (pliki...)           (pliki...)
 ```
 
 ## Routing
 
-| Task | Go To |
+| Zadanie | Przejdź do |
 |------|-------|
-| Write a script | `stages/01-script/CONTEXT.md` |
-| Create an animation spec | `stages/02-spec/CONTEXT.md` |
-| Build Remotion code | `stages/03-build/CONTEXT.md` |
-| Configure this workspace | `setup/questionnaire.md` |
+| Napisz scenariusz | `stages/01-script/CONTEXT.md` |
+| Stwórz specyfikację animacji | `stages/02-spec/CONTEXT.md` |
+| Zbuduj kod Remotion | `stages/03-build/CONTEXT.md` |
+| Skonfiguruj ten workspace | `setup/questionnaire.md` |
 
-## What to Load
+## Co wczytywać
 
-| Task | Load These | Do NOT Load |
+| Zadanie | Wczytaj | NIE wczytuj |
 |------|-----------|-------------|
-| Write a script | `brand-vault/voice-rules.md`, `brand-vault/identity.md`, `stages/01-script/references/*`, `shared/platform-specs.md` | `skills/remotion-best-practices/`, `stages/02-spec/references/`, `stages/03-build/references/` |
-| Create animation spec | `stages/01-script/output/`, `stages/02-spec/references/*`, `skills/frontend-design/SKILL.md` | `brand-vault/`, `stages/01-script/references/`, `stages/03-build/references/`, `skills/remotion-best-practices/` |
-| Build Remotion code | `stages/02-spec/output/`, `stages/03-build/references/*`, `skills/remotion-best-practices/SKILL.md`, `stages/02-spec/references/design-system.md` | `brand-vault/`, `stages/01-script/`, `stages/02-spec/references/spec-format.md`, `stages/02-spec/references/animation-guide.md` |
+| Napisz scenariusz | `brand-vault/voice-rules.md`, `brand-vault/identity.md`, `stages/01-script/references/*`, `shared/platform-specs.md` | `skills/remotion-best-practices/`, `stages/02-spec/references/`, `stages/03-build/references/` |
+| Stwórz specyfikację animacji | `stages/01-script/output/`, `stages/02-spec/references/*`, `skills/frontend-design/SKILL.md` | `brand-vault/`, `stages/01-script/references/`, `stages/03-build/references/`, `skills/remotion-best-practices/` |
+| Zbuduj kod Remotion | `stages/02-spec/output/`, `stages/03-build/references/*`, `skills/remotion-best-practices/SKILL.md`, `stages/02-spec/references/design-system.md` | `brand-vault/`, `stages/01-script/`, `stages/02-spec/references/spec-format.md`, `stages/02-spec/references/animation-guide.md` |
 
-## Stage Handoffs
+## Przekazania między etapami
 
-Each stage writes its output to its own `output/` folder. The next stage reads from there. If you edit an output file between stages, the next stage picks up your edits. This is the primary way to steer the pipeline.
+Każdy etap zapisuje wynik w swoim folderze `output/`. Następny etap czyta stamtąd. Jeśli edytujesz plik wyjściowy między etapami, następny etap podejmie twoje zmiany. To główny sposób sterowania potokiem.

@@ -1,25 +1,25 @@
-# Voice-Driven Animation Workspace
+# Workspace Voice-Driven Animation
 
-Produce a fully narrated animated video. The recorded voiceover defines the timeline. Remotion assembles the scenes around it.
+Stwórz w pełni narracyjne animowane wideo. Nagrany lektor wyznacza oś czasu. Remotion składa sceny wokół niego.
 
-## Task Routing
+## Routing zadań
 
-| Task Type | Go To | Description |
+| Typ zadania | Przejdź do | Opis |
 |-----------|-------|-------------|
-| Research a topic | `stages/01-research/CONTEXT.md` | Verified sources and a content brief |
-| Write the script | `stages/02-script/CONTEXT.md` | Script with the PASTE-into-ElevenLabs block and beat markers |
-| Generate voice and beat timings | `stages/03-voice/CONTEXT.md` | Call ElevenLabs, transcribe with Whisper, extract beat boundaries |
-| Build animation scenes | `stages/04-animate/CONTEXT.md` | timing.ts and per-beat Remotion scenes |
-| Render the final mp4 | `stages/05-render/CONTEXT.md` | Production render, validation, export |
+| Zbadaj temat | `stages/01-research/CONTEXT.md` | Zweryfikowane źródła i brief treści |
+| Napisz scenariusz | `stages/02-script/CONTEXT.md` | Scenariusz z blokiem do wklejenia w ElevenLabs i znacznikami bitów |
+| Wygeneruj lektor i czasy bitów | `stages/03-voice/CONTEXT.md` | Wywołaj ElevenLabs, transkrybuj Whisperem, wyodrębnij granice bitów |
+| Zbuduj sceny animacji | `stages/04-animate/CONTEXT.md` | timing.ts i sceny Remotion per bit |
+| Wyrenderuj finalny mp4 | `stages/05-render/CONTEXT.md` | Produkcyjny render, walidacja, eksport |
 
-## Shared Resources
+## Zasoby wspólne
 
-| Resource | Location | Contains |
+| Zasób | Lokalizacja | Zawiera |
 |----------|----------|----------|
-| Pipeline overview | `shared/pipeline-overview.md` | The five-stage flow at a glance |
-| Environment template | `shared/env-template.md` | `.env` variables (ElevenLabs, paths) -- placeholders only, never real keys |
-| Platform specs | `shared/platform-specs.md` | Resolution, fps, duration per platform |
-| Brand context | `brand-vault/CONTEXT.md` | Routes to identity and voice rules |
-| ElevenLabs narration skill | `skills/elevenlabs-narration/SKILL.md` | How to call ElevenLabs to render a script to mp3 |
-| Whisper beat finder skill | `skills/whisper-beat-finder/SKILL.md` | CPU-safe transcription and phrase-match beat extraction |
-| Remotion scene anatomy skill | `skills/remotion-scene-anatomy/SKILL.md` | Scene structure, gap-fill sequences, end-card pattern |
+| Przegląd potoku | `shared/pipeline-overview.md` | Przepływ pięciu etapów w skrócie |
+| Szablon środowiska | `shared/env-template.md` | Zmienne `.env` (ElevenLabs, ścieżki) -- tylko placeholdery, nigdy prawdziwe klucze |
+| Specyfikacje platform | `shared/platform-specs.md` | Rozdzielczość, fps, czas trwania dla każdej platformy |
+| Kontekst marki | `brand-vault/CONTEXT.md` | Kieruje do tożsamości i zasad głosu |
+| Skill narracji ElevenLabs | `skills/elevenlabs-narration/SKILL.md` | Jak wywołać ElevenLabs, by zamienić scenariusz w mp3 |
+| Skill Whisper beat finder | `skills/whisper-beat-finder/SKILL.md` | Transkrypcja bezpieczna dla CPU i wyodrębnianie bitów przez dopasowanie fraz |
+| Skill anatomii scen Remotion | `skills/remotion-scene-anatomy/SKILL.md` | Struktura scen, sekwencje wypełniania luk, wzorzec zakończenia |

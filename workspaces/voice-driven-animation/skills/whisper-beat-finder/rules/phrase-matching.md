@@ -1,20 +1,20 @@
-# Phrase Matching
+# Dopasowywanie fraz
 
-Given Whisper's word-timestamped transcript, find a phrase from the script and return its absolute start time. This is how beat boundaries get derived from the audio.
+Mając transkrypt Whispera ze znacznikami czasu na poziomie słów, znajdź frazę ze scenariusza i zwróć jej bezwzględny czas startu. W ten sposób granice bitów są wyprowadzane z audio.
 
-## Why Phrase Matching (Not Sentence Diffing)
+## Dlaczego dopasowanie fraz (a nie diff zdań)
 
-Whisper occasionally drops or re-spells a word. ElevenLabs occasionally elides a contraction. A direct diff against the script breaks. A substring match across a short window of words is robust to both.
+Whisper czasem gubi lub inaczej zapisuje słowo. ElevenLabs czasem opuszcza skrócenie. Bezpośredni diff ze scenariuszem się psuje. Dopasowanie podciągu w krótkim oknie słów jest odporne na oba przypadki.
 
-## Matching Contract
+## Kontrakt dopasowania
 
 ```python
 def find(words, phrase, after_seconds=0.0):
-    """Return the absolute start time of the first occurrence of `phrase`,
-    or None if not found. `words` is the list of {word, start, end} objects
-    from `transcript.json` (flattened across segments). `after_seconds`
-    skips matches before that time -- useful when a phrase appears more
-    than once and you want the second instance.
+    """Zwróć bezwzględny czas startu pierwszego wystąpienia `phrase`
+    lub None, jeśli nie znaleziono. `words` to lista obiektów {word, start, end}
+    z `transcript.json` (spłaszczona po segmentach). `after_seconds`
+    pomija dopasowania wcześniej niż ten czas -- przydatne, gdy fraza
+    występuje więcej niż raz i chcesz drugie wystąpienie.
     """
     needle = phrase.lower().split()
     n = len(needle)
@@ -28,29 +28,29 @@ def find(words, phrase, after_seconds=0.0):
     return None
 ```
 
-Three things to notice:
+Trzy rzeczy warte zauważenia:
 
-- `needle[j] in cleaned[i+j][1]` is a substring check, not equality. That handles trailing punctuation Whisper sometimes attaches.
-- `.rstrip(".,!?'")` strips trailing punctuation Whisper occasionally embeds in a word token.
-- `after_seconds` lets you find later occurrences of a repeated phrase.
+- `needle[j] in cleaned[i+j][1]` to sprawdzenie podciągu, a nie równość. Obsługuje końcową interpunkcję, którą Whisper czasem dokleja.
+- `.rstrip(".,!?'")` usuwa końcową interpunkcję, którą Whisper czasem osadza w tokenie słowa.
+- `after_seconds` pozwala znaleźć późniejsze wystąpienia powtarzającej się frazy.
 
-## Choosing Phrases
+## Wybór fraz
 
-For each beat, pick the first 3-5 words that are distinctive within the script. Avoid generic openers ("So we"), since they may appear in multiple beats.
+Dla każdego bitu wybierz pierwsze 3-5 słów, które są charakterystyczne w obrębie scenariusza. Unikaj ogólnych otwarć ("Więc my"), bo mogą pojawić się w kilku bitach.
 
-Good: `"There's a bot at an insurance"`, `"Here's what that bot was"`, `"about one in five"`
-Bad: `"And then"`, `"But here"`, `"So we"`
+Dobre: `"Jest bot, który w ubezpieczeniach"`, `"Oto, czym był ten bot"`, `"około jeden na pięć"`
+Złe: `"A potem"`, `"Ale tutaj"`, `"Więc my"`
 
-## Sub-Callouts
+## Podpisy (sub-callouts)
 
-Within a beat, you may want a second match for a moment that drives an animation reveal. Same function, same contract. Record the absolute time, then convert to beat-local in Stage 04 (`local = abs - beat.start`).
+W obrębie bitu możesz chcieć drugiego dopasowania dla momentu, który napędza odsłonięcie animacji. Ta sama funkcja, ten sam kontrakt. Zapisz bezwzględny czas, a potem przelicz na czas lokalny bitu w etapie 04 (`local = abs - beat.start`).
 
-## When a Phrase Does Not Match
+## Gdy fraza się nie dopasuje
 
-The transcript spelled it differently. Options in order of preference:
+Transkrypt zapisał ją inaczej. Opcje w kolejności preferencji:
 
-1. Look at `transcript.json` around the expected time. Pick a shorter or different distinctive phrase from the script and try again.
-2. If Whisper mangled the audio (rare), the script needs adjusting before the next render.
-3. Last resort: scrub the audio file in an editor, read the timestamp directly, hand-enter it.
+1. Spójrz na `transcript.json` wokół oczekiwanego czasu. Wybierz krótszą lub inną charakterystyczną frazę ze scenariusza i spróbuj ponownie.
+2. Jeśli Whisper zniekształcił audio (rzadko), scenariusz wymaga poprawki przed następnym renderem.
+3. Ostateczność: przewiń plik audio w edytorze, odczytaj znacznik czasu i wpisz go ręcznie.
 
-Never proceed with a missing beat boundary. Stage 04 cannot place a scene without a start time.
+Nigdy nie kontynuuj z brakującą granicą bitu. Etap 04 nie może umieścić sceny bez czasu startu.

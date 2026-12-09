@@ -1,19 +1,19 @@
-# [Workspace Name]
+# [Nazwa workspace'u]
 
-[One sentence: what this workspace covers.]
+[Jedno zdanie: czym zajmuje się ten workspace.]
 
-## Task Routing
+## Routing zadań
 
-| Task Type | Go To | Description |
+| Typ zadania | Przejdź do | Opis |
 |-----------|-------|-------------|
-| [Task 1] | `stages/01-[name]/CONTEXT.md` | [What this stage does] |
-| [Task 2] | `stages/02-[name]/CONTEXT.md` | [What this stage does] |
-| [Task 3] | `stages/03-[name]/CONTEXT.md` | [What this stage does] |
+| [Zadanie 1] | `stages/01-[nazwa]/CONTEXT.md` | [Co robi ten etap] |
+| [Zadanie 2] | `stages/02-[nazwa]/CONTEXT.md` | [Co robi ten etap] |
+| [Zadanie 3] | `stages/03-[nazwa]/CONTEXT.md` | [Co robi ten etap] |
 
-## Shared Resources
+## Zasoby wspólne
 
-| Resource | Location | Contains |
+| Zasób | Lokalizacja | Zawiera |
 |----------|----------|----------|
-| [Context folder] | `[folder]/CONTEXT.md` | [What it routes to] |
-| [Shared files] | `shared/` | [What cross-stage files live here] |
-| [Skill name] | `skills/[name]/SKILL.md` | [What domain knowledge this skill provides] |
+| [Folder kontekstu] | `[folder]/CONTEXT.md` | [Dokąd kieruje] |
+| [Pliki wspólne] | `shared/` | [Jakie pliki wspólne dla etapów tu leżą] |
+| [Nazwa skilla] | `skills/[nazwa]/SKILL.md` | [Jaką wiedzę domenową daje ten skill] |

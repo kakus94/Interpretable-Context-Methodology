@@ -1,53 +1,53 @@
-# Beat Markers
+# Znaczniki bitów
 
-Beat markers tell Stage 03 where one beat ends and the next begins. They live in the "Beat-annotated reference" section as HTML comments. The PASTE block has no markers (ElevenLabs would ignore them anyway).
+Znaczniki bitów mówią etapowi 03, gdzie kończy się jeden bit, a zaczyna następny. Znajdują się w sekcji "Wersja z oznaczonymi bitami" jako komentarze HTML. Blok PASTE nie ma znaczników (ElevenLabs i tak by je zignorował).
 
 ## Format
 
 ```
-<!-- BEAT 1 -- Cold open: name the topic (~20s) -->
+<!-- BEAT 1 -- Otwarcie: nazwij temat (~20s) -->
 
-[matter-of-fact] First sentence of beat 1. Second sentence.
+[matter-of-fact] Pierwsze zdanie bitu 1. Drugie zdanie.
 
-<!-- BEAT 2 -- The problem (~26s) -->
+<!-- BEAT 2 -- Problem (~26s) -->
 
-[shift] First sentence of beat 2.
+[shift] Pierwsze zdanie bitu 2.
 ```
 
-The marker contains:
-- The keyword `BEAT`
-- The beat number
-- A short description after `--`
-- An approximate runtime estimate in parentheses
+Znacznik zawiera:
+- Słowo kluczowe `BEAT`
+- Numer bitu
+- Krótki opis po `--`
+- Przybliżony szacunek czasu trwania w nawiasie
 
-The first 3-5 words of the prose following the marker are the **anchor phrase** Stage 03 will search for in the transcript.
+Pierwsze 3-5 słów prozy po znaczniku to **fraza kotwicząca**, której etap 03 szuka w transkrypcie.
 
-## Choosing Anchor Phrases
+## Wybór fraz kotwiczących
 
-The first 3-5 words of each beat need to be distinctive enough that they appear nowhere else in the script. The phrase-matcher uses substring matching across consecutive transcript words.
+Pierwsze 3-5 słów każdego bitu musi być na tyle charakterystyczne, by nie pojawiało się nigdzie indziej w scenariuszu. Dopasowywacz fraz używa dopasowania podciągów w kolejnych słowach transkryptu.
 
-Good first lines: `"There's a bot at an"`, `"Here's what that bot was"`, `"Most companies that buy"`
-Bad first lines: `"And then"`, `"So we"`, `"But this is where"` -- these probably repeat across beats.
+Dobre pierwsze linie: `"Jest bot, który"`, `"Oto, co ten bot"`, `"Większość firm, które kupują"`
+Złe pierwsze linie: `"A potem"`, `"Więc my"`, `"Ale tutaj"` -- prawdopodobnie powtarzają się w bitach.
 
-If two beats start with similar openers, change one. Edit the script; do not work around it in Stage 03.
+Jeśli dwa bity zaczynają się podobnie, zmień jeden. Edytuj scenariusz; nie obchodź tego w etapie 03.
 
-## Sub-Callout Markers (Optional)
+## Znaczniki podpowiedzi w bicie (opcjonalne)
 
-For mid-beat moments worth animating against (a stat reveal, a name drop, a turn within the beat), add lightweight in-line markers:
-
-```
-[matter-of-fact] The operations team was buried. <!-- callout: ops buried -->
-They were paying providers months late. <!-- callout: months late -->
-```
-
-Stage 03 picks these up by searching for the labeled phrase. They are not required; only add them where Stage 04 needs a specific animation cue.
-
-## End-Card Beat
-
-The final beat has a marker but no prose:
+Dla chwil w środku bitu, które warto animować (odsłonięcie statystyki, wymienienie nazwy, zwrot w bicie), dodaj lekkie znaczniki w linii:
 
 ```
-<!-- BEAT N -- End card (silent): lockup + nlplogix.com (~5s) -->
+[matter-of-fact] Zespół operacyjny był przytłoczony. <!-- callout: ops buried -->
+Płacili dostawcom z kilkumiesięcznym opóźnieniem. <!-- callout: months late -->
 ```
 
-The PASTE block has no text after the last narration beat; the silence is the end card.
+Etap 03 wyłapuje je, szukając oznaczonej frazy. Nie są wymagane; dodawaj je tylko tam, gdzie etap 04 potrzebuje konkretnego sygnału animacji.
+
+## Bit zakończenia
+
+Ostatni bit ma znacznik, ale bez prozy:
+
+```
+<!-- BEAT N -- Zakończenie (ciche): logo + nlplogix.com (~5s) -->
+```
+
+Blok PASTE nie ma tekstu po ostatnim bicie narracji; cisza to zakończenie.

@@ -1,28 +1,28 @@
-# Beat-Local Time
+# Czas lokalny bitu
 
-Each scene reads `useCurrentFrame()` inside its `<Sequence>`. Remotion returns a frame counted from the sequence start, not the composition start. So `t = frame / fps` is **beat-local** seconds. All `T` constants in a scene file are beat-local.
+Każda scena czyta `useCurrentFrame()` wewnątrz swojego `<Sequence>`. Remotion zwraca klatkę liczoną od startu sekwencji, a nie od startu kompozycji. Więc `t = frame / fps` to sekundy **lokalne bitu**. Wszystkie stałe `T` w pliku sceny są lokalne bitu.
 
-## Why This Matters
+## Dlaczego to ważne
 
-If you wrote `T.callout1 = 9.16` thinking it was the absolute time, the callout would fire 9.16 seconds into the beat, which is 9.16 seconds after the beat's `start`, which is at absolute time `start + 9.16`. That is rarely what you wanted.
+Jeśli zapisałeś `T.callout1 = 9.16`, myśląc, że to czas bezwzględny, podpis odpali się 9,16 sekundy od startu bitu, czyli w czasie bezwzględnym `start + 9.16`. Zwykle nie o to chodziło.
 
-Deriving `T` correctly:
+Poprawne wyliczenie `T`:
 
 ```
-T.callout = (absolute time of sub-callout) - (beat.start)
+T.callout = (czas bezwzględny podpisu) - (beat.start)
 ```
 
-The transcript gives absolute times. The beat starts at `beat.start`. Subtract.
+Transkrypt podaje czasy bezwzględne. Bit startuje w `beat.start`. Odejmij.
 
-## Example
+## Przykład
 
-Beat 5 runs from absolute 101.86 to 136.12. Sub-callout "at machine speed" is at absolute 113.94. Beat-local:
+Bit 5 trwa od bezwzględnie 101,86 do 136,12. Podpis "at machine speed" jest w bezwzględnym 113,94. Czas lokalny bitu:
 
 ```
 T.machineSpeed = 113.94 - 101.86 = 12.08
 ```
 
-In the scene file:
+W pliku sceny:
 
 ```ts
 const T = {
@@ -31,30 +31,30 @@ const T = {
 };
 ```
 
-The scene reveals fire when `t >= T.machineSpeed`.
+Odsłonięcie uruchamia się, gdy `t >= T.machineSpeed`.
 
-## When Audio Changes
+## Gdy audio się zmienia
 
-The transcript regenerates with new word timestamps. The beat may now start at 102.45 and "at machine speed" may now land at 114.20. New beat-local:
+Transkrypt regeneruje się z nowymi znacznikami czasu słów. Bit może teraz startować w 102,45, a "at machine speed" może wypaść w 114,20. Nowy czas lokalny:
 
 ```
 T.machineSpeed = 114.20 - 102.45 = 11.75
 ```
 
-Update the scene file. Never adjust by feel.
+Zaktualizuj plik sceny. Nigdy nie dopasowuj "na czuja".
 
-## Header Comment
+## Komentarz nagłówkowy
 
-Every scene file documents both timings in the top comment so the conversion is explicit:
+Każdy plik sceny dokumentuje oba czasy w komentarzu na górze, żeby konwersja była jawna:
 
 ```
-// Beat 5 -- AI inherits everything (abs 101.86 to 136.12s)
-// Sub-callouts (beat-local):
+// Bit 5 -- AI dziedziczy wszystko (bezwzględnie 101,86 do 136,12 s)
+// Podpisy (czas lokalny bitu):
 //   machineSpeed 12.08, ifRules 14.28, truthSerum 27.66, faster 32.12
 ```
 
-## Reveal Pattern
+## Wzorzec odsłonięcia
 
-Use a `<Reveal at={T.callout}>` wrapper for spring-based slide-and-fade reveals, or compute opacity from `interpolate(t, [T.x - 0.1, T.x + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})` for inline reveals.
+Użyj opakowania `<Reveal at={T.callout}>` dla odsłonięć z wsunięciem i zanikaniem opartych na sprężynie, albo oblicz krycie z `interpolate(t, [T.x - 0.1, T.x + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})` dla odsłonięć wbudowanych.
 
-Either way, the `T` value is beat-local seconds.
+W obu przypadkach wartość `T` to sekundy lokalne bitu.

@@ -1,79 +1,79 @@
-# Slide Patterns
+# Wzorce slajdów
 
-Common slide types for course decks. Use these as building blocks when outlining sessions.
+Typowe typy slajdów do prezentacji kursowych. Używaj ich jako klocków przy tworzeniu konspektu sesji.
 
-## Pattern Library
+## Biblioteka wzorców
 
 ### title-slide
-**When:** First slide of every session.
-**Layout:** Centered content, full-slide background (primary color or gradient PNG).
-**Content:** Course name (14pt), session title (32-36pt bold), session number, instructor name (14pt).
+**Kiedy:** Pierwszy slajd każdej sesji.
+**Układ:** Wyśrodkowana treść, pełne tło slajdu (kolor główny lub gradient PNG).
+**Treść:** Nazwa kursu (14 pt), tytuł sesji (32-36 pt pogrubiony), numer sesji, imię prowadzącego (14 pt).
 
 ### section-divider
-**When:** Transitioning between major topics within a session.
-**Layout:** Full-slide color block, centered title.
-**Content:** Section name only. No bullets.
+**Kiedy:** Przejście między głównymi tematami w sesji.
+**Układ:** Pełnoekranowy blok koloru, wyśrodkowany tytuł.
+**Treść:** Tylko nazwa sekcji. Bez punktów.
 
 ### content-bullets
-**When:** Teaching concepts, listing items, explaining steps.
-**Layout:** Header bar (primary color, white text) + bullet list below.
-**Content:** Title in header, 4-6 bullet points maximum. Each bullet one line.
+**Kiedy:** Nauczanie pojęć, wyliczanie elementów, objaśnianie kroków.
+**Układ:** Pasek nagłówka (kolor główny, biały tekst) + lista punktów poniżej.
+**Treść:** Tytuł w nagłówku, maksymalnie 4-6 punktów. Każdy punkt w jednej linii.
 
 ### content-two-column
-**When:** Comparing two things, or pairing text with an image/chart.
-**Layout:** Header bar + two columns (40/60 or 60/40 split).
-**Content:** Title in header, left column for text, right column for visual.
+**Kiedy:** Porównanie dwóch rzeczy lub połączenie tekstu z obrazem/wykresem.
+**Układ:** Pasek nagłówka + dwie kolumny (podział 40/60 lub 60/40).
+**Treść:** Tytuł w nagłówku, lewa kolumna na tekst, prawa na wizualizację.
 
 ### key-metric
-**When:** Highlighting a single important number or statistic.
-**Layout:** Oversized number centered (48-72pt bold), brief label below (16pt).
-**Content:** One number, one label, optional source citation.
+**Kiedy:** Wyróżnienie jednej ważnej liczby lub statystyki.
+**Układ:** Duża liczba wyśrodkowana (48-72 pt pogrubiona), krótka etykieta pod spodem (16 pt).
+**Treść:** Jedna liczba, jedna etykieta, opcjonalnie źródło.
 
 ### definition
-**When:** Introducing a key term.
-**Layout:** Term in large text (28pt bold), definition below (16pt), optional example.
-**Content:** Keep to one term per slide. Include a concrete example if possible.
+**Kiedy:** Wprowadzenie kluczowego terminu.
+**Układ:** Termin dużym tekstem (28 pt pogrubiony), definicja pod spodem (16 pt), opcjonalnie przykład.
+**Treść:** Jeden termin na slajd. Jeśli to możliwe, dodaj konkretny przykład.
 
 ### example-walkthrough
-**When:** Walking through a concrete example step by step.
-**Layout:** Header bar + numbered steps or sequential content.
-**Content:** Title, 3-5 numbered steps with brief explanations.
+**Kiedy:** Krok po kroku przechodzenie przez konkretny przykład.
+**Układ:** Pasek nagłówka + ponumerowane kroki lub treść sekwencyjna.
+**Treść:** Tytuł, 3-5 ponumerowanych kroków z krótkimi wyjaśnieniami.
 
 ### chart-slide
-**When:** Showing data, trends, comparisons.
-**Layout:** Full-slide chart or two-column (text left, chart right).
-**Content:** Title, chart placeholder, brief interpretation below or beside chart.
-**Note:** Mark the chart area as `class="placeholder"` in Stage 04.
+**Kiedy:** Pokazanie danych, trendów, porównań.
+**Układ:** Wykres na cały slajd lub dwie kolumny (tekst po lewej, wykres po prawej).
+**Treść:** Tytuł, miejsce na wykres, krótka interpretacja pod wykresem lub obok.
+**Uwaga:** Oznacz obszar wykresu jako `class="placeholder"` w etapie 04.
 
 ### table-slide
-**When:** Showing structured comparisons, feature matrices.
-**Layout:** Full-slide table or two-column.
-**Content:** Title, table placeholder.
-**Note:** Mark the table area as `class="placeholder"` in Stage 04.
+**Kiedy:** Pokazanie uporządkowanych porównań, macierzy cech.
+**Układ:** Tabela na cały slajd lub dwie kolumny.
+**Treść:** Tytuł, miejsce na tabelę.
+**Uwaga:** Oznacz obszar tabeli jako `class="placeholder"` w etapie 04.
 
 ### image-slide
-**When:** Showing a diagram, screenshot, or illustration.
-**Layout:** Full-slide image with text overlay, or two-column.
-**Content:** Title, image reference, brief caption.
+**Kiedy:** Pokazanie diagramu, zrzutu ekranu lub ilustracji.
+**Układ:** Obraz na cały slajd z nakładką tekstu lub dwie kolumny.
+**Treść:** Tytuł, odniesienie do obrazu, krótki podpis.
 
 ### summary-slide
-**When:** Last content slide of each session. Recap key takeaways.
-**Layout:** Header bar + bullet list of 3-5 key points.
-**Content:** "Key Takeaways" header, concise recap bullets matching learning objectives.
+**Kiedy:** Ostatni slajd z treścią w każdej sesji. Podsumowanie kluczowych wniosków.
+**Układ:** Pasek nagłówka + lista 3-5 kluczowych punktów.
+**Treść:** Nagłówek "Kluczowe wnioski", zwięzłe punkty podsumowania odpowiadające celom nauczania.
 
 ### end-slide
-**When:** Final slide of every session.
-**Layout:** Centered, minimal. Course name, session title, "Questions?" or call to action.
+**Kiedy:** Ostatni slajd każdej sesji.
+**Układ:** Wyśrodkowany, minimalistyczny. Nazwa kursu, tytuł sesji, "Pytania?" lub wezwanie do działania.
 
-## Outline Format
+## Format konspektu
 
-Use this format for each slide in the outline:
+Używaj tego formatu dla każdego slajdu w konspekcie:
 
 ```markdown
-### Slide [N]: [Slide title]
-- **Pattern:** [pattern-name from above]
-- **Content:**
-  - [Bullet or text content for this slide]
-- **Speaker notes:** [What the presenter says -- 2-4 sentences]
-- **Visual:** [Color, layout variant, chart/image flag if needed]
+### Slajd [N]: [Tytuł slajdu]
+- **Wzorzec:** [nazwa-wzorca z listy powyżej]
+- **Treść:**
+  - [Punkt lub tekst dla tego slajdu]
+- **Notatki dla prezentera:** [Co mówi prezenter -- 2-4 zdania]
+- **Wizualizacja:** [Kolor, wariant układu, flaga wykresu/obrazu jeśli potrzebna]
 ```

@@ -1,81 +1,81 @@
 # Course Deck Production
 
-A production system for turning unstructured source material (PDFs, papers, notes, scripts) into polished PowerPoint slide decks. Run `setup` once to configure your identity and design. Then start a new course anytime -- just provide source material and a topic.
+System produkcyjny do zamiany nieustrukturyzowanego materiału źródłowego (PDF-y, artykuły, notatki, skrypty) w dopracowane prezentacje PowerPoint. Uruchom `setup` raz, aby skonfigurować swoją tożsamość i design. Potem możesz rozpocząć nowy kurs w dowolnym momencie -- wystarczy podać materiał źródłowy i temat.
 
-## Folder Map
+## Mapa folderów
 
 ```
 course-deck-production/
-├── CLAUDE.md              (you are here)
-├── CONTEXT.md             (start here for task routing)
+├── CLAUDE.md              (jesteś tutaj)
+├── CONTEXT.md             (zacznij tutaj, by poznać routing zadań)
 ├── setup/
-│   └── questionnaire.md   (one-time onboarding -- identity and design)
-├── skills/                (bundled Claude skills for generation and design)
-│   ├── pptx/              (full pptx skill: SKILL.md, html2pptx.md, ooxml.md, scripts/)
-│   └── frontend-design/   (design philosophy and aesthetics: SKILL.md)
-├── design-system/         (colors and typography for your brand)
+│   └── questionnaire.md   (jednorazowy onboarding -- tożsamość i design)
+├── skills/                (dołączone skille Claude do generowania i designu)
+│   ├── pptx/              (pełny skill pptx: SKILL.md, html2pptx.md, ooxml.md, scripts/)
+│   └── frontend-design/   (filozofia designu i estetyka: SKILL.md)
+├── design-system/         (kolory i typografia dla twojej marki)
 │   ├── CONTEXT.md
 │   ├── palette.md
 │   └── typography.md
 ├── shared/
-│   ├── producer-identity.md  (who you are -- set during setup)
-│   └── course-meta.md        (template for per-course metadata)
+│   ├── producer-identity.md  (kim jesteś -- ustawiane podczas setupu)
+│   └── course-meta.md        (szablon metadanych każdego kursu)
 ├── stages/
-│   ├── 01-extraction/     (source material to structured content)
-│   ├── 02-curriculum/     (structured content to course plan)
-│   ├── 03-outline/        (course plan to slide-by-slide outlines)
-│   ├── 04-generation/     (outlines to .pptx via html2pptx)
-│   └── 05-qa-delivery/    (visual QA, fix, deliver)
+│   ├── 01-extraction/     (materiał źródłowy -> ustrukturyzowana treść)
+│   ├── 02-curriculum/     (ustrukturyzowana treść -> plan kursu)
+│   ├── 03-outline/        (plan kursu -> konspekty slajdów)
+│   ├── 04-generation/     (konspekty -> .pptx przez html2pptx)
+│   └── 05-qa-delivery/    (kontrola wizualna, poprawki, dostarczenie)
 ```
 
-## Triggers
+## Wyzwalacze
 
-| Keyword | Action |
+| Słowo kluczowe | Akcja |
 |---------|--------|
-| `setup` | Run one-time onboarding -- configures identity, design system, default workflow |
-| `status` | Show pipeline completion for all five stages |
+| `setup` | Uruchom jednorazowy onboarding -- konfiguruje tożsamość, system designu i domyślny workflow |
+| `status` | Pokaż postęp potoku dla wszystkich pięciu etapów |
 
-### How `status` works
+### Jak działa `status`
 
-Scan `stages/*/output/` folders. For each stage, if the output folder contains files (other than .gitkeep), the stage is COMPLETE. Otherwise PENDING. Render:
+Przeskanuj foldery `stages/*/output/`. Dla każdego etapu, jeśli folder wyjściowy zawiera pliki (inne niż .gitkeep), etap jest ZAKOŃCZONY. W przeciwnym razie OCZEKUJE. Wyrenderuj:
 
 ```
-Pipeline Status: course-deck-production
+Status potoku: course-deck-production
 
   [01-extraction]  -->  [02-curriculum]  -->  [03-outline]  -->  [04-generation]  -->  [05-qa-delivery]
       STATUS               STATUS               STATUS              STATUS               STATUS
 ```
 
-## Starting a New Course
+## Rozpoczynanie nowego kursu
 
-Each course is a new run through the pipeline. Provide source material and a topic. The agent collects course details (name, audience, session count) conversationally at the start of whichever stage you enter, and writes a `[course-slug]-meta.md` to that stage's output. This metadata travels forward through the pipeline.
+Każdy kurs to nowe uruchomienie potoku. Podaj materiał źródłowy i temat. Agent zbiera szczegóły kursu (nazwa, odbiorcy, liczba sesji) rozmownie na początku etapu, do którego wchodzisz, i zapisuje `[course-slug]-meta.md` w wyjściu tego etapu. Te metadane podróżują dalej przez cały potok.
 
-Your default starting stage is set during setup (see `shared/producer-identity.md`). You can always override per course.
+Domyślny etap startowy ustawiasz podczas setupu (zobacz `shared/producer-identity.md`). Możesz go zawsze zmienić dla konkretnego kursu.
 
-To start a fresh run, clear the output folders from the previous course.
+Aby rozpocząć czyste uruchomienie, wyczyść foldery wyjściowe z poprzedniego kursu.
 
 ## Routing
 
-| Task | Go To |
+| Zadanie | Przejdź do |
 |------|-------|
-| Extract content from source material | `stages/01-extraction/CONTEXT.md` |
-| Design the course curriculum | `stages/02-curriculum/CONTEXT.md` |
-| Create slide outlines for sessions | `stages/03-outline/CONTEXT.md` |
-| Generate PowerPoint decks | `stages/04-generation/CONTEXT.md` |
-| Run visual QA and deliver | `stages/05-qa-delivery/CONTEXT.md` |
+| Wyciągnij treść z materiału źródłowego | `stages/01-extraction/CONTEXT.md` |
+| Zaprojektuj plan kursu | `stages/02-curriculum/CONTEXT.md` |
+| Stwórz konspekty slajdów dla sesji | `stages/03-outline/CONTEXT.md` |
+| Wygeneruj prezentacje PowerPoint | `stages/04-generation/CONTEXT.md` |
+| Wykonaj kontrolę wizualną i dostarcz | `stages/05-qa-delivery/CONTEXT.md` |
 
-## What to Load
+## Co wczytywać
 
-| Task | Load These | Do NOT Load |
+| Zadanie | Wczytaj | NIE wczytuj |
 |------|-----------|-------------|
-| Extract content | `stages/01-extraction/references/*`, `shared/producer-identity.md`, `shared/course-meta.md` | `design-system/`, `skills/pptx/`, `stages/03-outline/` through `stages/05-qa-delivery/` |
-| Design curriculum | `stages/01-extraction/output/`, `stages/02-curriculum/references/*` | `design-system/`, `skills/pptx/`, `stages/03-outline/` through `stages/05-qa-delivery/` |
-| Create slide outlines | `stages/02-curriculum/output/`, `stages/03-outline/references/*`, `design-system/palette.md`, `design-system/typography.md` | `skills/pptx/`, `stages/01-extraction/`, `stages/04-generation/`, `stages/05-qa-delivery/` |
-| Generate PowerPoint | `stages/03-outline/output/`, `stages/04-generation/references/*`, `design-system/*`, `skills/pptx/SKILL.md` | `stages/01-extraction/`, `stages/02-curriculum/` |
-| Run QA and deliver | `stages/04-generation/output/`, `stages/05-qa-delivery/references/*`, `design-system/*` | `stages/01-extraction/`, `stages/02-curriculum/`, `stages/03-outline/` |
+| Wyciągnij treść | `stages/01-extraction/references/*`, `shared/producer-identity.md`, `shared/course-meta.md` | `design-system/`, `skills/pptx/`, `stages/03-outline/` do `stages/05-qa-delivery/` |
+| Zaprojektuj plan | `stages/01-extraction/output/`, `stages/02-curriculum/references/*` | `design-system/`, `skills/pptx/`, `stages/03-outline/` do `stages/05-qa-delivery/` |
+| Stwórz konspekty slajdów | `stages/02-curriculum/output/`, `stages/03-outline/references/*`, `design-system/palette.md`, `design-system/typography.md` | `skills/pptx/`, `stages/01-extraction/`, `stages/04-generation/`, `stages/05-qa-delivery/` |
+| Wygeneruj PowerPoint | `stages/03-outline/output/`, `stages/04-generation/references/*`, `design-system/*`, `skills/pptx/SKILL.md` | `stages/01-extraction/`, `stages/02-curriculum/` |
+| Wykonaj QA i dostarcz | `stages/04-generation/output/`, `stages/05-qa-delivery/references/*`, `design-system/*` | `stages/01-extraction/`, `stages/02-curriculum/`, `stages/03-outline/` |
 
-## Stage Handoffs
+## Przekazania między etapami
 
-Each stage writes its output to its own `output/` folder. The next stage reads from there. If you edit an output file between stages, the next stage picks up your edits.
+Każdy etap zapisuje wynik w swoim folderze `output/`. Następny etap czyta stamtąd. Jeśli edytujesz plik wyjściowy między etapami, następny etap podejmie twoje zmiany.
 
-The typical flow is sequential (01 through 05). Users can enter at any stage depending on what they already have.
+Typowy przebieg jest sekwencyjny (01 do 05). Użytkownik może wejść na dowolnym etapie, zależnie od tego, co już ma.

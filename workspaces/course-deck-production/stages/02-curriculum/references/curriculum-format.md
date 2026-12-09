@@ -1,46 +1,46 @@
-# Curriculum Format
+# Format programu kursu
 
-What a well-formed curriculum document looks like.
+Jak wygląda dobrze zbudowany dokument programu kursu.
 
-## Structure
+## Struktura
 
 ```markdown
-# [Course Name] -- Curriculum
+# [Nazwa kursu] -- Program
 
-## Module 1: [Module Title]
+## Moduł 1: [Tytuł modułu]
 
-### Session 1.1: [Session Title]
-- **Duration:** [X] minutes
-- **Learning objectives:**
-  1. [Learner will be able to...]
-  2. [Learner will be able to...]
-- **Content:**
-  - [Chunk reference or summary]
-  - [Chunk reference or summary]
-- **Key takeaway:** [One sentence the learner should remember]
+### Sesja 1.1: [Tytuł sesji]
+- **Czas trwania:** [X] minut
+- **Cele nauczania:**
+  1. [Uczeń będzie potrafił...]
+  2. [Uczeń będzie potrafił...]
+- **Treść:**
+  - [Odwołanie do fragmentu lub streszczenie]
+  - [Odwołanie do fragmentu lub streszczenie]
+- **Kluczowy wniosek:** [Jedno zdanie, które uczeń powinien zapamiętać]
 
-### Session 1.2: [Session Title]
+### Sesja 1.2: [Tytuł sesji]
 ...
 
-## Module 2: [Module Title]
+## Moduł 2: [Tytuł modułu]
 ...
 ```
 
-## Rules
+## Zasady
 
-1. Each session should cover 3-7 content chunks (not more)
-2. Each session needs at least 2 learning objectives
-3. Learning objectives start with action verbs: explain, identify, compare, apply, build, evaluate
-4. Sessions within a module build on each other -- order matters
-5. The first session of each module should be accessible without the previous module (for flexible delivery)
-6. Flag any session that requires charts, data visualization, or images -- this informs Stage 03 outline
+1. Każda sesja powinna obejmować 3-7 fragmentów treści (nie więcej)
+2. Każda sesja potrzebuje co najmniej 2 cele nauczania
+3. Cele nauczania zaczynają się od czasowników czynnościowych: wyjaśnij, zidentyfikuj, porównaj, zastosuj, zbuduj, oceń
+4. Sesje w module budują jedna na drugiej -- kolejność ma znaczenie
+5. Pierwsza sesja każdego modułu powinna być zrozumiała bez poprzedniego modułu (dla elastycznej realizacji)
+6. Oznacz każdą sesję wymagającą wykresów, wizualizacji danych lub obrazów -- to wpływa na konspekt w etapie 03
 
-## Session Sizing
+## Dobór wielkości sesji
 
-| Deck Length | Content Density | Recommended For |
+| Długość prezentacji | Gęstość treści | Zalecane dla |
 |-------------|----------------|-----------------|
-| 10-15 slides | Light -- overview or intro | Short sessions, kickoffs |
-| 15-25 slides | Standard -- most sessions | Core teaching content |
-| 25-35 slides | Dense -- deep dives | Technical or data-heavy sessions |
+| 10-15 slajdów | Lekka -- przegląd lub wprowadzenie | Krótkie sesje, spotkania startowe |
+| 15-25 slajdów | Standardowa -- większość sesji | Podstawowa treść dydaktyczna |
+| 25-35 slajdów | Gęsta -- pogłębione omówienia | Sesje techniczne lub oparte na danych |
 
-Target the standard range unless the content clearly demands otherwise.
+Celuj w standardowy zakres, chyba że treść wyraźnie wymaga czego innego.

@@ -1,15 +1,15 @@
-# Design System
+# System designu
 
-Visual identity for this course's slide decks. All sessions share these settings.
+Wizualna tożsamość slajdów tego kursu. Wszystkie sesje korzystają z tych samych ustawień.
 
-| File | Section to Load | Why |
+| Plik | Sekcja do wczytania | Dlaczego |
 |------|----------------|-----|
-| `palette.md` | Full file | Color values for backgrounds, text, accents |
-| `typography.md` | Full file | Font choices and size hierarchy |
+| `palette.md` | Cały plik | Wartości kolorów dla teł, tekstu i akcentów |
+| `typography.md` | Cały plik | Wybór czcionek i hierarchia rozmiarów |
 
-For layout rules, slide constraints, and design philosophy, see the bundled skills:
-- `../skills/pptx/SKILL.md` -- slide layout constraints, html2pptx rules
-- `../skills/pptx/html2pptx.md` -- HTML syntax, supported elements, critical text rules
-- `../skills/frontend-design/SKILL.md` -- design thinking process, aesthetics guidelines
+Zasady układu, ograniczenia slajdów i filozofię designu znajdziesz w dołączonych skillach:
+- `../skills/pptx/SKILL.md` -- ograniczenia układu slajdów, zasady html2pptx
+- `../skills/pptx/html2pptx.md` -- składnia HTML, obsługiwane elementy, krytyczne zasady dotyczące tekstu
+- `../skills/frontend-design/SKILL.md` -- proces myślenia o designie, wytyczne estetyczne
 
-These files are referenced by Stages 03 (outline), 04 (generation), and 05 (QA).
+Te pliki są używane przez etapy 03 (konspekt), 04 (generowanie) i 05 (QA).

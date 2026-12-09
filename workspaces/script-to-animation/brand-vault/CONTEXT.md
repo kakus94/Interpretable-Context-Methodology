@@ -1,12 +1,12 @@
 # Brand Vault
 
-Brand identity and voice rules for this workspace. Agents load specific sections as directed by stage CONTEXT.md files.
+Tożsamość marki i zasady głosu dla tego workspace'u. Agenci wczytują konkretne sekcje zgodnie z poleceniami w CONTEXT.md etapów.
 
-## Files
+## Pliki
 
-| File | Key Sections | Load When |
+| Plik | Kluczowe sekcje | Wczytuj, gdy |
 |------|-------------|-----------|
-| `voice-rules.md` | "Voice Rules", "What the Voice Is NOT" | Writing any content (scripts, captions, narration) |
-| `voice-rules.md` | "Strategic Rationale" | Understanding why voice choices were made (rarely needed) |
-| `identity.md` | "One-Sentence Brand", "Audience" | Understanding who you are writing for |
-| `identity.md` | "Positioning", "Content Mission" | Evaluating whether a script serves the brand |
+| `voice-rules.md` | "Voice Rules", "What the Voice Is NOT" | Pisanie dowolnych treści (scenariuszy, podpisów, narracji) |
+| `voice-rules.md` | "Strategic Rationale" | Zrozumienie, dlaczego wybrano taki głos (rzadko potrzebne) |
+| `identity.md` | "One-Sentence Brand", "Audience" | Zrozumienie, dla kogo piszesz |
+| `identity.md` | "Positioning", "Content Mission" | Ocena, czy scenariusz służy marce |

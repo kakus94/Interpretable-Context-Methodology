@@ -1,27 +1,27 @@
-# Render Checklist
+# Lista kontrolna renderu
 
-Pre-flight and post-render checks. Skip none of these on a final-cut render. Skip them all freely on a draft.
+Kontrole przed i po renderze. Na finalnym renderze nie pomijaj żadnej. Na szkicu można je pominąć.
 
-## Pre-Flight (Before Render)
+## Przed renderem
 
-- [ ] Studio preview plays end to end without console errors
-- [ ] No black frames between beats (gap-fill sequencing engaged)
-- [ ] Background `AbsoluteFill` is mounted at the master composition root
-- [ ] Audio mounted once, plays for the whole composition
-- [ ] All scenes register the correct `T` constants from the latest `beat-timings.md`
-- [ ] End card shows lockup + `{{WEBSITE_URL}}`
-- [ ] Fonts loaded (Google Fonts registered or local `@font-face` block present)
-- [ ] Composition `width` x `height` x `fps` match the configured platform spec
+- [ ] Podgląd w Studio odtwarza się od początku do końca bez błędów w konsoli
+- [ ] Brak czarnych klatek między bitami (włączone sekwencjonowanie wypełniania luk)
+- [ ] Podkład `AbsoluteFill` jest zamontowany w korzeniu kompozycji głównej
+- [ ] Audio zamontowane raz i odtwarza się przez całą kompozycję
+- [ ] Wszystkie sceny rejestrują poprawne stałe `T` z najnowszego `beat-timings.md`
+- [ ] Karta zakończenia pokazuje logo + `{{WEBSITE_URL}}`
+- [ ] Czcionki załadowane (zarejestrowane Google Fonts lub obecny blok `@font-face`)
+- [ ] Wymiary kompozycji `width` x `height` x `fps` zgadzają się ze skonfigurowaną specyfikacją platformy
 
-## Render Command
+## Komenda renderu
 
-For a single-video project:
+Dla projektu z jednym wideo:
 
 ```bash
 npm run render
 ```
 
-For series projects with multiple compositions:
+Dla projektów serii z wieloma kompozycjami:
 
 ```bash
 npm run render:v1
@@ -29,34 +29,34 @@ npm run render:v2
 # ...
 ```
 
-Or render everything in sequence with whatever `render:all` script the project defines.
+Albo wyrenderuj wszystko po kolei skryptem `render:all`, jeśli projekt go definiuje.
 
-## Render Performance Notes
+## Uwagi o wydajności renderu
 
-- A 2-minute video at 1920x1080/30fps typically renders in 1-3 minutes on a modern laptop.
-- The first render of a session is slower (Remotion warms its bundle cache).
-- Long videos with heavy compositing benefit from `--concurrency` set to (cores - 2).
+- Wideo 2-minutowe w 1920x1080/30 fps zwykle renderuje się w 1-3 minuty na nowoczesnym laptopie.
+- Pierwszy render w sesji jest wolniejszy (Remotion rozgrzewa pamięć podręczną bundla).
+- Długie wideo z ciężkim kompozytowaniem korzysta z `--concurrency` ustawionego na (rdzenie - 2).
 
-## Post-Render
+## Po renderze
 
-- [ ] Open the mp4 in the browser (HTML5 video) -- catches encoding issues that Quicktime hides
-- [ ] Open the mp4 in VLC -- catches H.264 profile issues
-- [ ] Watch the first 5 seconds and the last 10 seconds at full attention -- those frames are where rendering tends to drift
-- [ ] Skim the middle at 2x speed for any obvious glitches
-- [ ] Confirm runtime against the brief target (Stage 02 header)
-- [ ] Confirm file size is reasonable for the resolution and length (1080p/30/2min should be 20-60 MB)
+- [ ] Otwórz mp4 w przeglądarce (wideo HTML5) -- wychwytuje problemy z kodowaniem, które ukrywa QuickTime
+- [ ] Otwórz mp4 w VLC -- wychwytuje problemy z profilem H.264
+- [ ] Obejrzyj pierwsze 5 sekund i ostatnie 10 sekund z pełną uwagą -- w tych klatkach renderowanie najczęściej się rozjeżdża
+- [ ] Przejrzyj środek z prędkością 2x w poszukiwaniu oczywistych usterek
+- [ ] Potwierdź czas trwania względem celu z briefu (nagłówek etapu 02)
+- [ ] Potwierdź, że rozmiar pliku jest rozsądny dla rozdzielczości i długości (1080p/30/2 min powinno mieścić się w 20-60 MB)
 
-## Naming and Filing
+## Nazewnictwo i archiwizacja
 
-- Save the deliverable as `output/[topic-slug]-final.mp4`
-- Keep prior cuts under `output/archive/[topic-slug]-vN.mp4` if useful
-- Write a one-page release note (`output/[topic-slug]-notes.md`) with render date, runtime, any open caveats
+- Zapisz deliverable jako `output/[topic-slug]-final.mp4`
+- Zachowaj wcześniejsze wersje w `output/archive/[topic-slug]-vN.mp4`, jeśli są przydatne
+- Napisz jednostronicową notatkę do wydania (`output/[topic-slug]-notes.md`) z datą renderu, czasem trwania i otwartymi zastrzeżeniami
 
-## What Counts As "Ship-Ready"
+## Co znaczy "gotowe do wysyłki"
 
-- All pre-flight items checked
-- Render exit code 0
-- Post-render checks pass
-- Human reviewer has watched the full file once and approved
+- Wszystkie pozycje z kontroli przed renderem sprawdzone
+- Kod wyjścia renderu 0
+- Kontrole po renderze zaliczone
+- Recenzent-człowiek obejrzał cały plik raz i zatwierdził go
 
-If any of those fail, do not deliver. Fix and re-render. The cost of a re-render is far smaller than the cost of shipping the wrong cut.
+Jeśli którykolwiek z tych punktów nie przechodzi, nie dostarczaj. Popraw i wyrenderuj ponownie. Koszt ponownego renderu jest znacznie mniejszy niż koszt wysłania złej wersji.

@@ -1,8 +1,8 @@
-# CPU Fallback for Whisper
+# Przejście na CPU dla Whispera
 
-`medium.en` on CPU is the default for this workspace because it has not segfaulted on any setup we have used. `large-v3` on GPU is faster but has crashed on RTX 5080 with CUDA driver 591.86 (and other recent driver+model combos). Pick one strategy:
+`medium.en` na CPU to domyślny wybór tego workspace'u, ponieważ nie wysypał się w żadnej konfiguracji, jakiej używaliśmy. `large-v3` na GPU jest szybsze, ale wywalało się na RTX 5080 ze sterownikiem CUDA 591.86 (i innymi niedawnymi kombinacjami sterownik+model). Wybierz jedną strategię:
 
-## Default (Safe)
+## Domyślna (bezpieczna)
 
 ```python
 import whisper
@@ -14,11 +14,11 @@ result = m.transcribe("audio.mp3",
                       verbose=False)
 ```
 
-`fp16=False` is required when running on CPU. Without it Whisper warns and silently slows down.
+`fp16=False` jest wymagane przy działaniu na CPU. Bez tego Whisper wyświetla ostrzeżenie i po cichu zwalnia.
 
-Throughput is roughly 1 minute of audio per 1 minute wall-clock on a modern laptop CPU. For a 3-minute video that is fine. For a 30-minute long-form recording you may want GPU.
+Przepustowość to mniej więcej 1 minuta nagrania na 1 minutę czasu rzeczywistego na nowoczesnym procesorze laptopa. Przy 3-minutowym wideo to wystarcza. Przy 30-minutowym nagraniu długiej formy może być potrzebne GPU.
 
-## Optional GPU Path
+## Opcjonalna ścieżka GPU
 
 ```python
 m = whisper.load_model("large-v3", device="cuda")
@@ -29,25 +29,25 @@ result = m.transcribe("audio.mp3",
                       verbose=False)
 ```
 
-If `whisper.load_model("large-v3")` crashes the Python process (segfault, abort, or silent exit), the immediate fall back is `medium.en` on CPU. Do not spend time fighting the driver during a deadline.
+Jeśli `whisper.load_model("large-v3")` wywala proces Pythona (segfault, abort lub ciche wyjście), natychmiastowym powrotem jest `medium.en` na CPU. Nie trać czasu na walkę ze sterownikiem w trakcie terminu.
 
-Common crash signatures we have seen:
-- Process exits with no stack trace (segfault on model load)
-- `cudaErrorIllegalAddress` during first decode batch
-- Process hangs after model loads, no progress output
+Typowe sygnatury awarii, jakie widzieliśmy:
+- Proces kończy się bez śladu stosu (segfault przy ładowaniu modelu)
+- `cudaErrorIllegalAddress` podczas pierwszej partii dekodowania
+- Proces zawiesza się po załadowaniu modelu, bez postępu
 
-In all of these, switch to CPU `medium.en` and continue.
+We wszystkich tych przypadkach przełącz na `medium.en` na CPU i kontynuuj.
 
-## Why Not `tiny.en` or `base.en`
+## Dlaczego nie `tiny.en` ani `base.en`
 
-They are faster but produce noisier word timings, especially at sentence boundaries. Beat phrase-matching gets less reliable. Only use them for sanity-check drafts.
+Są szybsze, ale dają bardziej zaszumione czasy słów, zwłaszcza na granicach zdań. Dopasowywanie fraz bitów staje się mniej wiarygodne. Używaj ich tylko do szkiców sprawdzających.
 
-## Memory Footprint
+## Zużycie pamięci
 
 - `tiny.en` -- ~500 MB
 - `base.en` -- ~600 MB
 - `small.en` -- ~1 GB
-- `medium.en` -- ~2.5 GB
-- `large-v3` -- ~5 GB plus GPU VRAM
+- `medium.en` -- ~2,5 GB
+- `large-v3` -- ~5 GB plus VRAM GPU
 
-CPU runs of `medium.en` need about 4 GB of RAM headroom for safety.
+Uruchomienia `medium.en` na CPU potrzebują około 4 GB wolnej pamięci RAM dla bezpieczeństwa.

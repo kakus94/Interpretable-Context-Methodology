@@ -1,101 +1,101 @@
-# Animation Guide
+# Przewodnik po animacji
 
-Principles for writing better animation specs. These apply whether you are building in Remotion, After Effects, or any other tool. Load this when writing specs to make visual decisions that serve the content.
-
----
-
-## Core Principle: The Visual IS the Argument
-
-The animation should not illustrate the narration. It should BE the explanation. If you muted the audio, the viewer should still follow the core idea from visuals alone.
-
-- **Passing:** A cross-section showing data splitting and reassembling. Arrows showing flow between systems. A diagram that transforms as the narrator describes what happens.
-- **Failing:** Text labels fading in with motion blur. Code snippets on dark backgrounds. Icons bouncing into frame.
-
-When writing a spec, ask for each beat: "What does the visual PROVE?" If the answer is "it shows the name of the thing," the visual is a label, not an argument.
+Zasady pisania lepszych specyfikacji animacji. Dotyczą budowy w Remotion, After Effects i w każdym innym narzędziu. Wczytuj go przy pisaniu specyfikacji, by podejmować decyzje wizualne, które służą treści.
 
 ---
 
-## Motion Principles
+## Zasada główna: Obraz JEST argumentem
 
-### 1. One Thing Moves at a Time
+Animacja nie powinna ilustrować narracji. Powinna BYĆ wyjaśnieniem. Gdybyś wyciszył audio, widz powinien nadal śledzić główną ideę tylko z obrazu.
 
-When two elements animate simultaneously, the viewer does not know where to look. Stagger entrances by 5-10 frames minimum. The exception: elements that are conceptually one unit (a label attached to a diagram element).
+- **Zdane:** Przekrój pokazujący dane rozdzielane i składane na nowo. Strzałki pokazujące przepływ między systemami. Diagram, który się przekształca, gdy narrator opisuje, co się dzieje.
+- **Niezdane:** Etykiety tekstowe wpływające z rozmyciem ruchu. Fragmenty kodu na ciemnym tle. Ikony wskakujące w kadr.
 
-### 2. Entrances Are Slower Than Exits
-
-Elements earn attention arriving. They should not demand attention leaving. A 20-frame entrance with a 10-frame exit feels natural. The reverse feels jarring.
-
-### 3. Spring Physics Over Linear Easing
-
-Linear motion (constant speed start to finish) looks robotic. Spring-based motion (fast start, gentle overshoot, settle) looks physical and alive.
-
-When speccing motion, prefer:
-- `spring` with moderate damping (10-15) for entrances
-- `ease-out` for slides and position changes
-- `ease-in` for exits (accelerate away)
-
-Avoid: `linear` easing on anything except progress bars or continuous scrolls.
-
-### 4. Hold After Entrance
-
-When an element appears, pause 5-10 frames before anything else moves. This gives the viewer time to register the new element. Without the hold, sequences feel rushed even when the total duration is long.
-
-### 5. Motion Should Have Direction
-
-Elements entering from the left suggest "coming next." Elements entering from the bottom suggest "building up." Be consistent within a video. If layers stack downward, every layer should enter from above or appear in place. Mixing directions breaks the spatial logic.
+Pisząc specyfikację, pytaj dla każdego bitu: "Co obraz UDOWADNIA?" Jeśli odpowiedź brzmi "pokazuje nazwę tej rzeczy", obraz jest etykietą, a nie argumentem.
 
 ---
 
-## Visual Rhythm
+## Zasady ruchu
 
-### Vary the Pattern
+### 1. Jedna rzecz porusza się naraz
 
-If every beat uses the same animation (slide in from left, text appears, fade out), the sequence becomes predictable. Once the viewer can predict what is next, they lose the urgency to stay.
+Gdy dwa elementy animują się jednocześnie, widz nie wie, gdzie patrzeć. Rozłóż wejścia w czasie co najmniej o 5-10 klatek. Wyjątek: elementy, które koncepcyjnie są jedną jednostką (etykieta przyczepiona do elementu diagramu).
 
-For each beat, vary at least one of:
-- Entry direction (left, right, top, bottom, scale up, fade in)
-- Color (alternate between primary and secondary)
-- Visual element type (diagram, then text, then illustration, then diagram)
-- Timing (one quick beat, then a longer one)
+### 2. Wejścia są wolniejsze niż wyjścia
 
-### Rescue at the Midpoint
+Elementy zasługują na uwagę, wchodząc. Nie powinny jej wymagać, znikając. Wejście 20 klatek z wyjściem 10 klatek wygląda naturalnie. Odwrotność wygląda nerwowo.
 
-The 3rd or 4th beat in a 5-7 beat sequence is where attention drops most. This is where you put the biggest visual shift: a color change, a zoom, a completely different element type. It rescues attention at the moment it needs it most.
+### 3. Fizyka sprężyny zamiast liniowego easingu
 
-### Breathing Room
+Ruch liniowy (stała prędkość od początku do końca) wygląda robotycznie. Ruch oparty na sprężynie (szybki start, lekkie przeregulowanie, osiadanie) wygląda fizycznie i żywo.
 
-Not every frame needs motion. Static moments (a held image, a pause between beats) let the viewer absorb what just happened. Dense motion without pauses is exhausting to watch.
+Przy specyfikowaniu ruchu preferuj:
+- `spring` z umiarkowanym tłumieniem (10-15) dla wejść
+- `ease-out` dla przesunięć i zmian pozycji
+- `ease-in` dla wyjść (przyspieszenie w oddalaniu)
 
----
+Unikaj: `linear` na czymkolwiek poza paskami postępu i ciągłym przewijaniem.
 
-## Layered Reveal Specifics
+### 4. Wstrzymanie po wejściu
 
-The layered reveal is the core format for this workspace. These principles apply specifically to that structure.
+Gdy element się pojawia, zatrzymaj się na 5-10 klatek, zanim cokolwiek innego się poruszy. Daje to widzowi czas na zarejestrowanie nowego elementu. Bez wstrzymania sekwencje wydają się pośpieszne, nawet przy długim całkowitym czasie.
 
-### Stack Direction
+### 5. Ruch powinien mieć kierunek
 
-Layers stack downward by default. The first layer appears at the top of the frame. Each new layer appears below, pushing the visual "deeper." This creates a physical metaphor: surface to depth.
-
-### Layer Consistency
-
-Every layer should have the same visual structure: a colored bar or region, a label, and a brief visual showing what the layer does. The consistency creates a pattern. The variations within that pattern (different colors, different inner visuals) keep it interesting.
-
-### The Descent Feel
-
-The accumulation of layers IS the argument. Do not explain how each layer works internally. Name it, show what it does with one visual element, move on. The power is in the quantity and variety of layers, not the depth within any single one.
-
-### Progressive Complexity
-
-Early layers can be simple (just a label and a color). Later layers should get more visually complex: inner diagrams, data flowing through them, multiple sub-elements. This creates a sense of escalating complexity that mirrors the conceptual depth.
+Elementy wchodzące z lewej sugerują "co dalej". Elementy wchodzące od dołu sugerują "budowanie w górę". Bądź konsekwentny w obrębie wideo. Jeśli warstwy układają się w dół, każda warstwa powinna wchodzić z góry lub pojawiać się w miejscu. Mieszanie kierunków łamie logikę przestrzenną.
 
 ---
 
-## Common Mistakes in Specs
+## Rytm wizualny
 
-**Over-speccing motion.** Writing detailed keyframe curves and exact pixel positions in the spec. The spec should describe what happens ("text slides in from left"), not the implementation details ("translateX from -200 to 0 over 18 frames with cubic-bezier(0.2, 0, 0.1, 1)"). Let the build stage handle implementation.
+### Zmieniaj wzorzec
 
-**Under-speccing visuals.** Writing "show a diagram" without describing what the diagram contains, how many elements, or what it proves. The spec should be detailed enough that two different animators would produce similar visuals.
+Jeśli każdy bit używa tej samej animacji (wjazd z lewej, pojawienie się tekstu, zanik), sekwencja staje się przewidywalna. Gdy widz może przewidzieć, co będzie dalej, traci pilność, by zostać.
 
-**Ignoring audio sync.** The narration has natural pause points. Beats should align with these pauses. If a sentence is 3 seconds and the beat is 8 seconds, there are 5 seconds of visual-only time. Spec what happens during that time.
+Dla każdego bitu zmieniaj co najmniej jedno z:
+- Kierunek wejścia (lewo, prawo, góra, dół, powiększenie, zanikanie)
+- Kolor (naprzemiennie główny i pomocniczy)
+- Typ elementu wizualnego (diagram, potem tekst, potem ilustracja, potem diagram)
+- Czas (jeden szybki bit, potem dłuższy)
 
-**Identical beats.** Writing the same animation for every beat. Even if the content structure is similar, the visual treatment should vary to maintain attention.
+### Ratunek w połowie
+
+Trzeci lub czwarty bit w sekwencji 5-7 bitów to miejsce, w którym uwaga spada najbardziej. Umieść tu największą zmianę wizualną: zmianę koloru, przybliżenie, zupełnie inny typ elementu. Ratuje uwagę w chwili, gdy jest najbardziej potrzebna.
+
+### Przestrzeń na oddech
+
+Nie każda klatka potrzebuje ruchu. Momenty statyczne (zatrzymany obraz, pauza między bitami) pozwalają widzowi przyswoić to, co się właśnie wydarzyło. Gęsty ruch bez pauz jest męczący w oglądaniu.
+
+---
+
+## Specyfika odsłaniania warstw
+
+Warstwowe odsłanianie to główny format tego workspace'u. Te zasady dotyczą właśnie tej struktury.
+
+### Kierunek układania
+
+Warstwy układają się domyślnie w dół. Pierwsza warstwa pojawia się na górze kadru. Każda nowa warstwa pojawia się poniżej, pchając wizualnie "głębiej". Tworzy to metaforę fizyczną: od powierzchni do głębi.
+
+### Spójność warstw
+
+Każda warstwa powinna mieć taką samą strukturę wizualną: kolorowy pasek lub region, etykietę i krótką wizualizację pokazującą, co warstwa robi. Spójność tworzy wzorzec. Odmiany w ramach wzorca (inne kolory, inne wewnętrzne wizualizacje) utrzymują zainteresowanie.
+
+### Odczucie zejścia
+
+Nagromadzenie warstw JEST argumentem. Nie wyjaśniaj, jak każda warstwa działa od środka. Nazwij ją, pokaż, co robi jednym elementem wizualnym, idź dalej. Siła tkwi w ilości i różnorodności warstw, a nie w głębi w obrębie pojedynczej.
+
+### Progresywna złożoność
+
+Wczesne warstwy mogą być proste (sama etykieta i kolor). Późniejsze powinny być bardziej złożone wizualnie: wewnętrzne diagramy, przepływające przez nie dane, wiele podelementów. Tworzy to poczucie rosnącej złożoności, które odzwierciedla głębię pojęciową.
+
+---
+
+## Typowe błędy w specyfikacjach
+
+**Nadmierne specyfikowanie ruchu.** Pisanie szczegółowych krzywych klatek kluczowych i dokładnych pozycji w pikselach w specyfikacji. Specyfikacja powinna opisywać, co się dzieje ("tekst wjeżdża z lewej"), a nie szczegóły implementacji ("translateX od -200 do 0 w 18 klatkach z cubic-bezier(0.2, 0, 0.1, 1)"). Zostaw implementację etapowi budowy.
+
+**Niedostateczne specyfikowanie wizualizacji.** Pisanie "pokaż diagram" bez opisu, co diagram zawiera, ile ma elementów lub co udowadnia. Specyfikacja powinna być na tyle szczegółowa, by dwóch różnych animatorów stworzyło podobne wizualizacje.
+
+**Ignorowanie synchronizacji audio.** Narracja ma naturalne punkty pauz. Bity powinny się z nimi zgrywać. Jeśli zdanie trwa 3 sekundy, a bit 8 sekund, jest 5 sekund czasu tylko dla obrazu. Opisz, co się dzieje w tym czasie.
+
+**Identyczne bity.** Pisanie tej samej animacji dla każdego bitu. Nawet jeśli struktura treści jest podobna, obróbka wizualna powinna się różnić, by utrzymać uwagę.

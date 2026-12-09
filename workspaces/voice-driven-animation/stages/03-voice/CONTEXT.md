@@ -1,50 +1,50 @@
-# Stage 03: Voice
+# Etap 03: Głos
 
-Take the finished script, generate the voiceover via ElevenLabs, transcribe it with Whisper, and produce beat-timings.md. From this stage on, the audio is the timeline truth.
+Weź gotowy scenariusz, wygeneruj lektor przez ElevenLabs, transkrybuj go Whisperem i wyprodukuj `beat-timings.md`. Od tego etapu audio jest prawdą o osi czasu.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Stage 02 | `../02-script/output/[topic-slug]-script.md` | Full file | The PASTE block + beat markers |
-| Reference | `references/audio-pipeline.md` | Full file | Step-by-step pipeline including failure modes |
-| Skill | `../../skills/elevenlabs-narration/SKILL.md` | Full file | How to call ElevenLabs |
-| Skill | `../../skills/whisper-beat-finder/SKILL.md` | Full file | How to transcribe and phrase-match |
-| Shared | `../../shared/env-template.md` | Full file | Confirm `.env` has `ELEVEN_API_KEY` and `ELEVEN_VOICE_ID` populated locally |
+| Etap 02 | `../02-script/output/[topic-slug]-script.md` | Cały plik | Blok PASTE + znaczniki bitów |
+| Referencja | `references/audio-pipeline.md` | Cały plik | Krok po kroku, z trybami awarii |
+| Skill | `../../skills/elevenlabs-narration/SKILL.md` | Cały plik | Jak wywołać ElevenLabs |
+| Skill | `../../skills/whisper-beat-finder/SKILL.md` | Cały plik | Jak transkrybować i dopasowywać frazy |
+| Wspólne | `../../shared/env-template.md` | Cały plik | Potwierdź, że `.env` ma lokalnie wypełnione `ELEVEN_API_KEY` i `ELEVEN_VOICE_ID` |
 
 ## Process
 
-1. Confirm `.env` exists and is in `.gitignore`. If not, stop and ask the human to populate it. Never commit credentials.
-2. Run the ElevenLabs generator in dry-run first to verify the PASTE block extracts cleanly: `python generate-audio.py {topic-slug} --dry-run`. Read the output. If the wrong text comes out, fix the script's PASTE block placement before spending API credits.
-3. Run the generator for real. Save the mp3 to `output/audio.mp3` and also copy it to wherever the Remotion runtime reads from (`remotion/public/audio/videoN.mp3`).
-4. Transcribe the mp3: `python transcribe.py output/audio.mp3 output/transcript.json`. Default model is `medium.en` on CPU (about 1 min audio per 1 min wall-clock).
-5. Extract beats: `python find-beats.py output/transcript.json > output/beat-timings.md`. The script's BEATS list must mirror the beat markers in the script.md file.
-6. Sanity-check `beat-timings.md`. If any beat phrase says NOT FOUND, fix the BEATS list and re-run.
-7. If the human asks for an audio regen later (script edits), repeat all six steps. Every downstream timing comes from the new transcript.
+1. Potwierdź, że `.env` istnieje i jest w `.gitignore`. Jeśli nie, zatrzymaj się i poproś człowieka o jego wypełnienie. Nigdy nie commituj danych uwierzytelniających.
+2. Najpierw uruchom generator ElevenLabs w trybie dry-run, by sprawdzić, czy blok PASTE wyodrębnia się poprawnie: `python generate-audio.py {topic-slug} --dry-run`. Przeczytaj wynik. Jeśli wyjdzie zły tekst, popraw umieszczenie bloku PASTE w skrypcie, zanim wydasz kredyty API.
+3. Uruchom generator naprawdę. Zapisz mp3 do `output/audio.mp3` i skopiuj też tam, skąd czyta runtime Remotion (`remotion/public/audio/videoN.mp3`).
+4. Transkrybuj mp3: `python transcribe.py output/audio.mp3 output/transcript.json`. Domyślny model to `medium.en` na CPU (około 1 minuty na minutę audio).
+5. Wyodrębnij bity: `python find-beats.py output/transcript.json > output/beat-timings.md`. Lista BEATS w skrypcie musi odzwierciedlać znaczniki bitów w pliku script.md.
+6. Sprawdź `beat-timings.md`. Jeśli jakaś fraza bitu mówi NOT FOUND, popraw listę BEATS i uruchom ponownie.
+7. Jeśli później człowiek poprosi o ponowne wygenerowanie audio (edycje scenariusza), powtórz wszystkie sześć kroków. Każdy zależny czas pochodzi z nowego transkryptu.
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 2 | Extracted PASTE text (dry-run output) | Approve or fix the script before spending API credits |
-| 6 | Final `beat-timings.md` table | Approve, or request a phrase change and re-run |
+| 2 | Wyodrębniony tekst PASTE (wynik dry-run) | Zatwierdź lub popraw scenariusz, zanim wydasz kredyty API |
+| 6 | Końcową tabelę `beat-timings.md` | Zatwierdź lub poproś o zmianę frazy i ponowne uruchomienie |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Credentials | `.env` exists locally; no real key in any committed file |
-| Dry-run match | The dry-run output matches what the human expects to hear |
-| Transcript completeness | `transcript.json` covers the full audio (last word `end` matches the file duration within 1s) |
-| All beats found | Every beat in BEATS resolves to a numeric start time |
-| Beat ordering | Beat N's start is strictly less than Beat N+1's start |
+| Dane uwierzytelniające | `.env` istnieje lokalnie; żaden prawdziwy klucz nie jest w pliku przeznaczonym do commita |
+| Zgodność dry-run | Wynik dry-run odpowiada temu, co człowiek chce usłyszeć |
+| Kompletność transkryptu | `transcript.json` pokrywa całe audio (czas `end` ostatniego słowa zgadza się z długością pliku w granicach 1 s) |
+| Wszystkie bity znalezione | Każdy bit w BEATS ma liczbowy czas startu |
+| Kolejność bitów | Start bitu N jest ściśle mniejszy niż start bitu N+1 |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Audio master | `output/audio.mp3` | mp3 (44.1kHz, 128kbps by default) |
-| Transcript | `output/transcript.json` | Whisper JSON with word timestamps |
-| Beat timings | `output/beat-timings.md` | Markdown table with id, name, start, end, sub-callouts |
+| Master audio | `output/audio.mp3` | mp3 (domyślnie 44,1 kHz, 128 kb/s) |
+| Transkrypt | `output/transcript.json` | JSON Whispera ze znacznikami czasu słów |
+| Czasy bitów | `output/beat-timings.md` | Tabela markdown z id, nazwą, startem, końcem, podpisami |
 
-Stage 04 reads `beat-timings.md`. If the audio is regenerated, that file changes and every downstream `T` constant gets re-derived.
+Etap 04 czyta `beat-timings.md`. Jeśli audio zostanie wygenerowane ponownie, ten plik się zmienia i każda zależna stała `T` jest wyprowadzana na nowo.

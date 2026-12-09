@@ -1,46 +1,46 @@
-# Stage 01: Extraction
+# Etap 01: Ekstrakcja
 
-Pull structured teaching content from unstructured source material.
+Wyciągnij ustrukturyzowaną treść dydaktyczną z nieustrukturyzowanego materiału źródłowego.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| User | (uploaded files or pasted text) | Full content | Raw PDFs, papers, notes, scripts to extract from |
-| Shared | `../../shared/producer-identity.md` | Full file | Producer name, typical source types |
-| Template | `../../shared/course-meta.md` | Full file | Template for collecting course details |
-| Reference | `references/extraction-rules.md` | Full file | How to chunk, tag, and organize content |
+| Użytkownik | (przesłane pliki lub wklejony tekst) | Cała treść | Surowe PDF-y, artykuły, notatki, skrypty do ekstrakcji |
+| Wspólne | `../../shared/producer-identity.md` | Cały plik | Nazwa producenta, typowe rodzaje źródeł |
+| Szablon | `../../shared/course-meta.md` | Cały plik | Szablon do zbierania szczegółów kursu |
+| Referencja | `references/extraction-rules.md` | Cały plik | Jak dzielić na fragmenty, oznaczać i organizować treść |
 
 ## Process
 
-1. If this is the entry stage for this course run, collect course metadata from the user: course name, description, target audience, session count, session duration. Write it to `output/[course-slug]-meta.md` using the template from `shared/course-meta.md`.
-2. Read the user's source material
-3. Identify key concepts, definitions, facts, examples, and teaching points
-4. Tag each chunk with topic area and complexity level (intro, intermediate, advanced)
-5. Group chunks by topic affinity
-6. Add source citations where the material came from
-7. **[Checkpoint]** -- Present the extracted content to the user for review. Ask: Is anything missing? Are tags accurate? Any content to remove?
-8. Run the audit checks below. If any fail, revise before saving.
-9. Save the structured extraction document
+1. Jeśli to etap wejściowy tego uruchomienia kursu, zbierz od użytkownika metadane kursu: nazwa, opis, grupa docelowa, liczba sesji, czas trwania sesji. Zapisz je do `output/[course-slug]-meta.md` na podstawie szablonu z `shared/course-meta.md`.
+2. Przeczytaj materiał źródłowy użytkownika
+3. Zidentyfikuj kluczowe koncepcje, definicje, fakty, przykłady i punkty dydaktyczne
+4. Oznacz każdy fragment obszarem tematycznym i poziomem złożoności (wprowadzający, średniozaawansowany, zaawansowany)
+5. Pogrupuj fragmenty według powiązań tematycznych
+6. Dodaj cytowania źródeł, skąd pochodzi materiał
+7. **[Checkpoint]** -- Przedstaw wyciągniętą treść użytkownikowi do przeglądu. Zapytaj: Czy czegoś brakuje? Czy tagi są poprawne? Czy coś usunąć?
+8. Wykonaj poniższe kontrole audytu. Jeśli któraś nie przejdzie, popraw przed zapisem.
+9. Zapisz ustrukturyzowany dokument ekstrakcji
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 6 | Complete extraction with tagged, grouped chunks and source citations | Whether content is accurate, complete, and correctly categorized |
+| 6 | Gotową ekstrakcję z oznaczonymi, pogrupowanymi fragmentami i cytowaniami źródeł | Czy treść jest poprawna, kompletna i właściwie zakwalifikowana |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Content coverage | Every major topic from the source material has at least one chunk |
-| Tag accuracy | Each chunk's complexity tag (intro/intermediate/advanced) matches its content |
-| Source citations | Every chunk traces back to a specific source document or section |
-| Chunk granularity | No chunk covers more than one distinct concept |
+| Pokrycie treści | Każdy główny temat z materiału źródłowego ma co najmniej jeden fragment |
+| Dokładność tagów | Tag złożoności każdego fragmentu (wprowadzający/średniozaawansowany/zaawansowany) odpowiada jego treści |
+| Cytowania źródeł | Każdy fragment prowadzi do konkretnego dokumentu źródłowego lub sekcji |
+| Granularność fragmentów | Żaden fragment nie obejmuje więcej niż jednego odrębnego pojęcia |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Course metadata | `output/[course-slug]-meta.md` | Course name, audience, session count, duration |
-| Extracted content | `output/[course-slug]-extraction.md` | Markdown with tagged, grouped content chunks |
+| Metadane kursu | `output/[course-slug]-meta.md` | Nazwa kursu, grupa docelowa, liczba sesji, czas trwania |
+| Wyciągnięta treść | `output/[course-slug]-extraction.md` | Markdown z oznaczonymi, pogrupowanymi fragmentami treści |

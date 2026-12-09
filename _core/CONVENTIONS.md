@@ -1,307 +1,307 @@
-# MWP Conventions
+# Konwencje MWP
 
-The rules for building and maintaining MWP workspaces. This is the canonical source. Every workspace follows these patterns.
-
----
-
-## Five-Layer Routing Architecture
-
-Agents read down the layers. They stop as soon as they have what they need.
-
-```
-Layer 0: CLAUDE.md           -> "Where am I?"            (always loaded, ~800 tokens)
-Layer 1: CONTEXT.md          -> "Where do I go?"          (read on entry, ~300 tokens)
-Layer 2: Stage CONTEXT.md    -> "What do I do?"            (read per-task, ~200-500 tokens)
-Layer 3: Reference material  -> "What rules apply?"        (loaded selectively, varies)
-Layer 4: Working artifacts   -> "What am I working with?"  (loaded selectively, varies)
-```
-
-**Layer 0 -- CLAUDE.md** is auto-loaded by Claude Code into every conversation. It contains the folder map, naming conventions, and a routing table that points to workspace-level files. One per workspace.
-
-**Layer 1 -- Top-level CONTEXT.md** is the first thing an agent reads when entering the workspace. It contains a task routing table that maps task types to specific stage folders. One per workspace.
-
-**Layer 2 -- Stage CONTEXT.md files** live inside each stage folder. They contain the scope definition, what-to-load tables, and step-by-step process. One per stage. Layer 2 is the control point of the system -- its Inputs table determines exactly which files from Layers 3 and 4 the agent loads.
-
-**Layer 3 -- Reference material** is the persistent context: design systems, voice rules, build conventions, style guides, domain knowledge bundled as skill files. These files are configured once during workspace setup and remain stable across every run of the pipeline. They live in `references/` folders within stages, in workspace-level configuration folders (like `brand-vault/` or `design-system/`), in `shared/`, and in `skills/`. Larger reference collections can include their own CONTEXT.md routing files to help agents navigate within the collection.
-
-**Layer 4 -- Working artifacts** are the per-run context: previous stage outputs, user-provided source material, anything specific to this particular run. These files are produced and consumed during execution and change every time the pipeline runs. They live in `output/` folders.
-
-The distinction between Layers 3 and 4 matters because they require different things from the model. Layer 3 material needs to be internalized as constraints and patterns -- write like this, use these colors, follow these conventions. Layer 4 material needs to be processed as input -- transform this research into a script, convert this script into a specification. Layer 3 is the factory. Layer 4 is the product.
-
-A rendering agent might only need Layers 0 through 2. A script-writing agent reads down to Layer 4 to access both voice rules (Layer 3) and source material (Layer 4). No agent reads everything.
-
-Every token of irrelevant context is a token of diluted attention. Workspace CLAUDE.md files should explicitly map each task to its minimal required files. Loading more context does not make output better. It makes it worse.
+Zasady budowania i utrzymania workspace'ów MWP. To kanoniczne źródło. Każdy workspace stosuje te wzorce.
 
 ---
 
-## Pattern 1: Stage Contracts
+## Pięciowarstwowa architektura routingu
 
-Every stage CONTEXT.md follows the same three-section shape:
+Agenci schodzą w dół przez warstwy. Zatrzymują się, gdy mają to, czego potrzebują.
+
+```
+Warstwa 0: CLAUDE.md           -> "Gdzie jestem?"               (zawsze ładowana, ~800 tokenów)
+Warstwa 1: CONTEXT.md          -> "Dokąd idę?"                  (czytana przy wejściu, ~300 tokenów)
+Warstwa 2: CONTEXT.md etapu    -> "Co mam zrobić?"              (czytana dla każdego zadania, ~200-500 tokenów)
+Warstwa 3: Materiały referencyjne -> "Jakie reguły obowiązują?" (ładowane selektywnie, zależnie od przypadku)
+Warstwa 4: Artefakty robocze   -> "Z czym pracuję?"             (ładowane selektywnie, zależnie od przypadku)
+```
+
+**Warstwa 0 -- CLAUDE.md** jest automatycznie ładowana przez Claude Code do każdej rozmowy. Zawiera mapę folderów, konwencje nazw i tabelę routingu wskazującą pliki na poziomie workspace'u. Jeden na workspace.
+
+**Warstwa 1 -- główny CONTEXT.md** to pierwszy plik, który agent czyta po wejściu do workspace'u. Zawiera tabelę routingu zadań, która mapuje typy zadań na konkretne foldery etapów. Jeden na workspace.
+
+**Warstwa 2 -- CONTEXT.md etapów** znajdują się w folderach etapów. Zawierają definicję zakresu, tabele tego, co wczytać, i krok po kroku proces. Jeden na etap. Warstwa 2 jest punktem kontroli systemu -- jej tabela Inputs określa dokładnie, które pliki z warstw 3 i 4 agent wczytuje.
+
+**Warstwa 3 -- materiały referencyjne** to trwały kontekst: systemy designu, zasady głosu, konwencje budowania, przewodniki stylu, wiedza domenowa zapakowana jako pliki skilli. Te pliki są konfigurowane raz podczas setupu workspace'u i pozostają stabilne przy każdym uruchomieniu potoku. Znajdują się w folderach `references/` w etapach, w folderach konfiguracyjnych na poziomie workspace'u (jak `brand-vault/` czy `design-system/`), w `shared/` i w `skills/`. Większe kolekcje referencji mogą mieć własne pliki routingu CONTEXT.md, które pomagają agentom poruszać się po kolekcji.
+
+**Warstwa 4 -- artefakty robocze** to kontekst jednego uruchomienia: wyniki poprzednich etapów, materiał źródłowy dostarczony przez użytkownika, wszystko, co dotyczy tego konkretnego przebiegu. Pliki te powstają i są zużywane podczas wykonania, a zmieniają się przy każdym uruchomieniu potoku. Znajdują się w folderach `output/`.
+
+Rozróżnienie warstw 3 i 4 ma znaczenie, bo wymagają od modelu czegoś innego. Materiał warstwy 3 trzeba przyswoić jako ograniczenia i wzorce: pisz tak, używaj tych kolorów, stosuj te konwencje. Materiał warstwy 4 trzeba przetworzyć jako wejście: zamień ten research w scenariusz, przekształć ten scenariusz w specyfikację. Warstwa 3 to fabryka. Warstwa 4 to produkt.
+
+Agent renderujący może potrzebować tylko warstw 0-2. Agent piszący scenariusz schodzi do warstwy 4, żeby mieć dostęp zarówno do zasad głosu (warstwa 3), jak i do materiału źródłowego (warstwa 4). Żaden agent nie czyta wszystkiego.
+
+Każdy token nieistotnego kontekstu to token rozproszonej uwagi. Pliki CLAUDE.md workspace'ów powinny jawnie mapować każde zadanie na jego minimalny zestaw plików. Wczytywanie większej ilości kontekstu nie poprawia wyników. Pogarsza je.
+
+---
+
+## Wzorzec 1: Kontrakty etapów
+
+Każdy CONTEXT.md etapu ma ten sam trzyczęściowy kształt:
 
 ```markdown
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
 | ... | ... | ... | ... |
 
 ## Process
 
-1. Step one
-2. Step two
-3. Step three
+1. Krok pierwszy
+2. Krok drugi
+3. Krok trzeci
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
 | ... | ... | ... |
 ```
 
-This is the contract. It is simple enough that a non-technical user can read it and understand what is happening. It is structured enough that an agent can follow it reliably. Every stage follows this exact shape. No exceptions.
+To jest kontrakt. Jest na tyle prosty, że nietechniczny użytkownik może go przeczytać i zrozumieć, co się dzieje. Jest na tyle ustrukturyzowany, że agent może go wiernie wykonać. Każdy etap ma dokładnie ten kształt. Bez wyjątków.
 
 ---
 
-## Pattern 2: Stage Handoffs via Output Folders
+## Wzorzec 2: Przekazania między etapami przez foldery wyjściowe
 
-Every stage has an `output/` subfolder. The agent writes its artifact there. The next stage reads from the previous stage's `output/` folder.
+Każdy etap ma podfolder `output/`. Agent zapisuje tam swój artefakt. Następny etap czyta z folderu `output/` poprzedniego etapu.
 
-The convention:
-- Stage N produces: `stages/0N-name/output/artifact-name.md`
-- Stage N+1's CONTEXT.md says: "Read `../0N-name/output/artifact-name.md` as your input"
+Konwencja:
+- Etap N produkuje: `stages/0N-nazwa/output/nazwa-artefaktu.md`
+- CONTEXT.md etapu N+1 mówi: "Przeczytaj `../0N-nazwa/output/nazwa-artefaktu.md` jako swoje wejście"
 
-This is the handoff. A human can open the output file, edit it, and the next stage picks up the edited version. No state management. No orchestration layer. Just files in predictable places.
+To jest przekazanie. Człowiek może otworzyć plik wyjściowy, edytować go, a następny etap podejmie zmienioną wersję. Brak zarządzania stanem. Brak warstwy orkiestracji. Tylko pliki w przewidywalnych miejscach.
 
-File naming in output folders: `[topic-slug]-[stage-artifact].md`
-- Example: `hello-world-script.md`, `hello-world-spec.md`
-
----
-
-## Pattern 3: One-Way Cross-References
-
-Every folder points outward to what it needs. No folder points back.
-
-If Stage 03 references Stage 02's component registry, Stage 02 does NOT reference anything in Stage 03. If the brand-vault is referenced by multiple stages, the brand-vault does NOT reference any stage.
-
-This prevents reference growth from going N-squared as the system scales. When adding a new reference, check: "Does the target file already reference my folder?" If yes, restructure.
+Nazewnictwo plików w folderach wyjściowych: `[slug-tematu]-[typ-artefaktu].md`
+- Przykład: `hello-world-script.md`, `hello-world-spec.md`
 
 ---
 
-## Pattern 4: Selective Section Routing
+## Wzorzec 3: Jednokierunkowe referencje
 
-CONTEXT.md Inputs tables do not just say "read voice-rules.md." They say "read the Voice Rules section of voice-rules.md."
+Każdy folder wskazuje na zewnątrz, na to, czego potrzebuje. Żaden folder nie wskazuje z powrotem.
 
-This keeps token cost low. A 150-line file might have only 60 lines of actionable rules for a specific stage. The other 90 lines of strategic rationale stay unloaded.
+Jeśli etap 03 odwołuje się do rejestru komponentów etapu 02, etap 02 NIE odwołuje się do niczego w etapie 03. Jeśli brand-vault jest używany przez wiele etapów, brand-vault NIE odwołuje się do żadnego etapu.
 
-Format in CONTEXT.md Inputs tables:
+Zapobiega to wzrostowi liczby referencji z kwadratową złożonością, gdy system się skaluje. Przy dodawaniu nowej referencji sprawdź: "Czy plik docelowy już odwołuje się do mojego folderu?" Jeśli tak, przebuduj strukturę.
+
+---
+
+## Wzorzec 4: Selektywne kierowanie do sekcji
+
+Tabele Inputs w CONTEXT.md nie mówią tylko "wczytaj voice-rules.md". Mówią "wczytaj sekcję Voice Rules z voice-rules.md".
+
+Dzięki temu koszt tokenów jest niski. Plik na 150 linii może mieć tylko 60 linii praktycznych reguł dla konkretnego etapu. Pozostałe 90 linii uzasadnień strategicznych nie jest wczytywane.
+
+Format w tabelach Inputs w CONTEXT.md:
 
 ```
-| File | Section to Load | Why |
+| Plik | Sekcja do wczytania | Dlaczego |
 |------|----------------|-----|
-| voice-rules.md | "Voice Rules" through "What the Voice Is NOT" | Tone guidance |
-| identity.md | "One-Sentence Brand" and "Audience" sections | Audience context |
+| voice-rules.md | "Voice Rules" do "What the Voice Is NOT" | Wskazówki tonu |
+| identity.md | Sekcje "One-Sentence Brand" i "Audience" | Kontekst odbiorcy |
 ```
 
-When a full file is needed, write "Full file" in the Section/Scope column.
+Gdy potrzebny jest cały plik, w kolumnie Sekcja/Zakres wpisz "Full file" (Cały plik).
 
 ---
 
-## Pattern 5: Canonical Sources
+## Wzorzec 5: Kanoniczne źródła
 
-Every piece of information has ONE home. Other files point there. They do not duplicate it.
+Każda informacja ma JEDNO miejsce. Inne pliki wskazują na nie. Nie powielają jej.
 
-If you need to update a rule, you update it in one place. Every other file has a pointer. If you find the same information in two files, one of them should be replaced with a reference to the other.
+Jeśli musisz zaktualizować regułę, aktualizujesz ją w jednym miejscu. Każdy inny plik ma wskaźnik. Jeśli znajdziesz tę samą informację w dwóch plikach, jeden z nich powinien zostać zastąpiony odwołaniem do drugiego.
 
-Smell test: search the repo for a specific phrase. If it appears in more than one file and both instances are meant to be authoritative, one needs to become a pointer.
-
----
-
-## Pattern 6: CONTEXT.md = Routing, Not Content
-
-CONTEXT.md files answer three questions:
-1. What is this folder?
-2. What do I load?
-3. What is the process?
-
-They never contain the actual reference material. No definitions. No rules. No extended examples. No voice guidelines. This keeps them small (25-80 lines) and prevents them from going stale when the content they would otherwise duplicate gets updated.
-
-If you find yourself writing more than a one-sentence description in a CONTEXT.md, that content belongs in a separate file that the CONTEXT.md points to.
+Test: przeszukaj repozytorium pod kątem konkretnej frazy. Jeśli pojawia się w więcej niż jednym pliku i oba wystąpienia mają być autorytatywne, jedno musi stać się wskaźnikiem.
 
 ---
 
-## Pattern 7: Tool Prerequisites
+## Wzorzec 6: CONTEXT.md = routing, a nie treść
 
-Some stages require external tools (Node.js, LibreOffice, ffmpeg, etc.). Setup guides for these tools live in the `references/` folder of the stage that uses them (e.g., `stages/03-build/references/remotion-setup.md`).
+Pliki CONTEXT.md odpowiadają na trzy pytania:
+1. Czym jest ten folder?
+2. Co wczytuję?
+3. Jaki jest proces?
 
-Setup guides are written for someone who has never installed the tool: what it is (one sentence), installation steps, how to verify it works, and how the workspace uses it.
+Nigdy nie zawierają faktycznego materiału referencyjnego. Żadnych definicji. Żadnych reguł. Żadnych rozbudowanych przykładów. Żadnych wytycznych dotyczących głosu. Dzięki temu są małe (25-80 linii) i nie dezaktualizują się, gdy treść, którą inaczej by powielały, zostanie zaktualizowana.
 
-If a tool is needed by multiple stages, it can live in `shared/` instead. The `setup` onboarding process should check which tools are needed based on the user's answers and point them to the right setup guide.
-
-Note: When a workspace bundles skills (Pattern 9), many tools that would have needed separate prerequisites (scripts, libraries, utilities) come bundled inside the skill folder. Only tools that require system-level installation (Node.js, Python, LibreOffice) still need setup guides.
+Jeśli piszesz w CONTEXT.md więcej niż jedno zdanie opisu, ta treść należy do osobnego pliku, na który wskazuje CONTEXT.md.
 
 ---
 
-## Trigger Keywords
+## Wzorzec 7: Wymagania narzędziowe
 
-Every workspace recognizes these triggers:
+Niektóre etapy wymagają zewnętrznych narzędzi (Node.js, LibreOffice, ffmpeg itd.). Przewodniki instalacji tych narzędzi znajdują się w folderze `references/` etapu, który ich używa (np. `stages/03-build/references/remotion-setup.md`).
 
-**`setup`** -- Starts the onboarding questionnaire. The agent reads `setup/questionnaire.md`, asks the questions conversationally, collects answers, replaces placeholders across the workspace, and verifies no placeholders remain.
+Przewodniki instalacji pisane są dla kogoś, kto nigdy nie instalował tego narzędzia: czym jest (jedno zdanie), kroki instalacji, jak sprawdzić, czy działa, i jak workspace z niego korzysta.
 
-**`status`** -- Shows pipeline completion. The agent scans all `stages/*/output/` folders and renders an ASCII pipeline diagram:
+Jeśli narzędzie jest potrzebne wielu etapom, może znajdować się w `shared/`. Proces `setup` powinien sprawdzić, jakich narzędzi wymagają odpowiedzi użytkownika, i wskazać właściwy przewodnik.
+
+Uwaga: gdy workspace zawiera skille (wzorzec 9), wiele narzędzi, które wymagałyby osobnych wymagań wstępnych (skrypty, biblioteki, narzędzia pomocnicze), jest dołączonych w folderze skilla. Tylko narzędzia wymagające instalacji systemowej (Node.js, Python, LibreOffice) nadal potrzebują przewodników.
+
+---
+
+## Słowa kluczowe wyzwalające
+
+Każdy workspace rozpoznaje te wyzwalacze:
+
+**`setup`** -- Uruchamia kwestionariusz onboardingu. Agent czyta `setup/questionnaire.md`, zadaje pytania w formie rozmowy, zbiera odpowiedzi, zastępuje placeholdery w całym workspace'ie i weryfikuje, że nie zostały żadne placeholdery.
+
+**`status`** -- Pokazuje postęp potoku. Agent skanuje wszystkie foldery `stages/*/output/` i renderuje diagram potoku w ASCII:
 
 ```
-Pipeline Status: [workspace-name]
+Status potoku: [nazwa-workspace'u]
 
-  [01-stage-name]  ------>  [02-stage-name]  ------>  [03-stage-name]
-     COMPLETE                  PENDING                  PENDING
-  (artifact.md)              (empty)                  (empty)
+  [01-nazwa-etapu]  ------>  [02-nazwa-etapu]  ------>  [03-nazwa-etapu]
+     ZAKOŃCZONY                 OCZEKUJE                  OCZEKUJE
+  (artefakt.md)              (pusty)                  (pusty)
 ```
 
-For each stage: if the output folder contains files (other than .gitkeep), the stage is COMPLETE and the filenames are listed. If the output folder is empty or contains only .gitkeep, the stage is PENDING.
+Dla każdego etapu: jeśli folder wyjściowy zawiera pliki (inne niż .gitkeep), etap jest ZAKOŃCZONY i wypisywane są nazwy plików. Jeśli folder wyjściowy jest pusty lub zawiera tylko .gitkeep, etap OCZEKUJE.
 
-Workspaces can define additional trigger keywords in their own CLAUDE.md.
-
----
-
-## Naming Conventions
-
-- Folders and files: `lowercase-with-hyphens`
-- Stage folders: zero-padded numbers prefix: `01-`, `02-`, `03-`
-- Placeholders: `{{SCREAMING_SNAKE_CASE}}`
-- Output artifacts: `[topic-slug]-[artifact-type].md`
-- No spaces in file or folder names
+Workspace'y mogą definiować dodatkowe słowa kluczowe wyzwalające we własnym CLAUDE.md.
 
 ---
 
-## Pattern 8: Questionnaire Design
+## Konwencje nazw
 
-Onboarding questionnaires configure the production system, not a specific run. They follow these rules:
-
-1. **Flat structure.** No category groupings. Just a numbered list of questions.
-2. **All at once.** Every question appears in one pass. The user should be able to answer everything in a single message.
-3. **System-level only.** Questions configure things that stay the same across runs: identity, brand, design, tool preferences, default workflow. Per-run details (project name, topic, audience, scope) are collected conversationally at the start of each pipeline run by the entry stage.
-4. **Derive, do not ask.** If a field can be inferred from another answer, the agent fills it in. List derived fields under the question they depend on. Do not add a separate question.
-5. **Sensible defaults.** Every question should have a default or example so the user can skip what they do not care about.
-6. **Ask once, never again.** After setup, the user should never see these questions again. The answers are baked into the workspace files permanently.
-
-The questionnaire template at `_core/templates/questionnaire-template.md` encodes these rules.
+- Foldery i pliki: `małe-litery-z-myślnikami` (lowercase-with-hyphens)
+- Foldery etapów: numer z zerami wiodącymi: `01-`, `02-`, `03-`
+- Placeholdery: `{{SCREAMING_SNAKE_CASE}}`
+- Artefakty wyjściowe: `[slug-tematu]-[typ-artefaktu].md`
+- Bez spacji w nazwach plików i folderów
 
 ---
 
-## Pattern 9: Bundled Skills
+## Wzorzec 8: Projektowanie kwestionariusza
 
-Workspaces can bundle Claude Code skills directly into a `skills/` folder. This gives agents domain-specific knowledge (APIs, best practices, code examples) without requiring the user to have the skills installed globally.
+Kwestionariusze onboardingu konfigurują system produkcyjny, a nie konkretne uruchomienie. Obowiązują następujące zasady:
+
+1. **Płaska struktura.** Bez grupowania w kategorie. Tylko ponumerowana lista pytań.
+2. **Wszystko naraz.** Każde pytanie pojawia się w jednym przebiegu. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości.
+3. **Tylko poziom systemu.** Pytania konfigurują rzeczy, które są takie same przy każdym uruchomieniu: tożsamość, markę, design, preferencje narzędzi, domyślny workflow. Szczegóły pojedynczego uruchomienia (nazwa projektu, temat, odbiorca, zakres) są zbierane rozmownie na początku każdego przebiegu potoku przez etap wejściowy.
+4. **Wyprowadzaj, nie pytaj.** Jeśli pole można wywnioskować z innej odpowiedzi, agent wypełnia je sam. Wyprowadzone pola wypisz pod pytaniem, od którego zależą. Nie dodawaj osobnego pytania.
+5. **Rozsądne wartości domyślne.** Każde pytanie powinno mieć wartość domyślną lub przykład, żeby użytkownik mógł pominąć to, czego nie potrzebuje.
+6. **Pytaj raz, nigdy ponownie.** Po setupie użytkownik nie powinien już widzieć tych pytań. Odpowiedzi trwale wpisują się w pliki workspace'u.
+
+Szablon kwestionariusza `_core/templates/questionnaire-template.md` koduje te zasady.
+
+---
+
+## Wzorzec 9: Dołączone skille
+
+Workspace'y mogą dołączać skille Claude Code bezpośrednio do folderu `skills/`. Daje to agentom wiedzę domenową (API, dobre praktyki, przykłady kodu) bez konieczności instalowania skilli globalnie przez użytkownika.
 
 ```
 workspace/
 ├── skills/
-│   ├── [skill-name]/          (copied from ~/.claude/skills/ or cloned from GitHub)
-│   │   ├── SKILL.md           (skill entry point)
-│   │   ├── rules/             (detailed rule files, if any)
-│   │   └── scripts/           (utility scripts, if any)
-│   └── [another-skill]/
+│   ├── [nazwa-skilla]/          (skopiowany z ~/.claude/skills/ lub sklonowany z GitHuba)
+│   │   ├── SKILL.md           (punkt wejścia skilla)
+│   │   ├── rules/             (szczegółowe pliki reguł, jeśli są)
+│   │   └── scripts/           (skrypty pomocnicze, jeśli są)
+│   └── [inny-skill]/
 │       └── SKILL.md
 ```
 
-**Discovery:** During workspace building (Stage 01), the builder identifies relevant skills by:
-1. Scanning `~/.claude/skills/` and `~/.agents/skills/` for locally installed skills
-2. Searching GitHub for skill repos matching the workspace domain (e.g., "remotion skill", "pptx skill")
-3. Presenting candidates to the user for selection
+**Wykrywanie:** Podczas budowy workspace'u (etap 01) builder identyfikuje odpowiednie skille, przeszukując:
+1. `~/.claude/skills/` i `~/.agents/skills/` w poszukiwaniu lokalnie zainstalowanych skilli
+2. GitHub w poszukiwaniu repozytoriów skilli pasujących do dziedziny workspace'u (np. "remotion skill", "pptx skill")
+3. Prezentując kandydatów użytkownikowi do wyboru
 
-**Bundling:** Selected skills are copied (local) or cloned (GitHub) into the workspace's `skills/` folder during scaffolding (Stage 03). This makes the workspace self-contained.
+**Dołączanie:** Wybrane skille są kopiowane (lokalnie) lub klonowane (z GitHuba) do folderu `skills/` workspace'u podczas scaffoldingu (etap 03). Dzięki temu workspace jest samodzielny.
 
-**Referencing:** Stage CONTEXT.md files reference skills in their Inputs table:
+**Odwoływanie się:** Pliki CONTEXT.md etapów odwołują się do skilli w tabeli Inputs:
 
 ```
-| Skill | `../../skills/[name]/SKILL.md` | Index, then load rules as needed | [What it provides] |
+| Skill | `../../skills/[nazwa]/SKILL.md` | Indeks, potem wczytuj reguły w miarę potrzeby | [Co zapewnia] |
 ```
 
-Skills replace custom reference docs when an official skill covers the same ground. Keep workspace-specific files (design systems, brand config, build conventions) alongside skills, not inside them.
+Skille zastępują własne dokumenty referencyjne, gdy oficjalny skill obejmuje ten sam obszar. Pliki specyficzne dla workspace'u (systemy designu, konfiguracja marki, konwencje budowania) trzymaj obok skilli, a nie wewnątrz nich.
 
-**When NOT to bundle:** Do not bundle skills that are purely about Claude Code itself (e.g., skill-creator, mcp-builder). Only bundle skills that provide domain knowledge the workspace's agents need at runtime.
+**Kiedy NIE dołączać:** Nie dołączaj skilli dotyczących wyłącznie samego Claude Code (np. skill-creator, mcp-builder). Dołączaj tylko skille dające wiedzę domenową, której agenci workspace'u potrzebują w czasie działania.
 
 ---
 
-## Pattern 10: Specs Are Contracts
+## Wzorzec 10: Specyfikacje są kontraktami
 
-Specification stages define WHAT the output should achieve and WHEN things happen. They do not prescribe HOW to implement. The build stage has creative freedom within the quality floor defined by the design system.
+Etapy specyfikacji definiują, CO ma osiągnąć wynik i KIEDY coś się dzieje. Nie opisują, JAK to zaimplementować. Etap budowy ma swobodę twórczą w ramach progu jakości zdefiniowanego przez system designu.
 
-A spec contains:
-- **Beat map** with approximate durations, narration, and mood
-- **Visual philosophy** describing what a muted viewer should understand
-- **Key moments** that MUST land, and why each matters
-- **Audio sync points** mapping narration words to visual events
-- **Color flow** with per-scene dominant color and mood
+Specyfikacja zawiera:
+- **Mapę bitów** z przybliżonymi czasami trwania, narracją i nastrojem
+- **Filozofię wizualną** opisującą, co wyciszony widz powinien zrozumieć
+- **Kluczowe momenty**, które MUSZĄ wybrzmieć, i powód, dla którego każdy z nich ma znaczenie
+- **Punkty synchronizacji audio** mapujące słowa narracji na zdarzenia wizualne
+- **Przepływ kolorów** z dominującym kolorem i nastrojem dla każdej sceny
 
-A spec does NOT contain: frame numbers, component names, pixel positions, spring configs, or prop definitions. These are implementation decisions that belong to the build stage.
+Specyfikacja NIE zawiera: numerów klatek, nazw komponentów, pozycji w pikselach, konfiguracji spring ani definicji propsów. To decyzje implementacyjne, które należą do etapu budowy.
 
 ---
 
-## Pattern 11: Checkpoints
+## Wzorzec 11: Checkpointy
 
-Creative stages should include at least one checkpoint where the agent pauses and the human steers. The agent completes a full unit of work, presents options or a draft, and the human redirects before the next unit begins. Checkpoints go between process steps, not within them.
+Etapy kreatywne powinny zawierać przynajmniej jeden checkpoint, w którym agent się zatrzymuje, a człowiek kieruje pracą. Agent kończy pełną jednostkę pracy, przedstawia opcje lub szkic, a człowiek koryguje kierunek, zanim rozpocznie się następna jednostka. Checkpointy idą między krokami procesu, a nie wewnątrz nich.
 
-Not every stage needs checkpoints. Linear stages (extract, render, validate) often run straight through. Creative stages (writing, design, ideation) benefit from at least one.
+Nie każdy etap potrzebuje checkpointów. Etapy liniowe (ekstrakcja, renderowanie, walidacja) często przebiegają bez przerw. Etapy kreatywne (pisanie, design, ideacja) korzystają z przynajmniej jednego.
 
-The Checkpoints section in a stage CONTEXT.md is a table:
+Sekcja Checkpoints w CONTEXT.md etapu to tabela:
 
 ```
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| [step #] | [what to show] | [what to choose] |
+| [nr kroku] | [co pokazać] | [co wybrać] |
 ```
 
 ---
 
-## Pattern 12: Stage Audits
+## Wzorzec 12: Audyty etapów
 
-Creative and build stages should include an Audit section: a checklist the agent runs after completing the process but before writing to output/. Audits catch quality issues before they propagate downstream. Each check should be specific enough that pass/fail is unambiguous.
+Etapy kreatywne i budowy powinny zawierać sekcję Audit: listę kontrolną, którą agent wykonuje po zakończeniu procesu, ale przed zapisem do `output/`. Audyty wychwytują problemy jakościowe, zanim rozprzestrzenią się na kolejne etapy. Każda kontrola powinna być na tyle konkretna, by wynik zaliczenia lub niezaliczenia był jednoznaczny.
 
-Not every stage needs an audit. Data extraction or file conversion stages may not benefit. Creative and build stages almost always do.
+Nie każdy etap potrzebuje audytu. Etapy ekstrakcji danych lub konwersji plików mogą na tym nie zyskać. Etapy kreatywne i budowy niemal zawsze korzystają.
 
-The Audit section in a stage CONTEXT.md is a table:
+Sekcja Audit w CONTEXT.md etapu to tabela:
 
 ```
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| [Check name] | [What "passing" looks like] |
+| [Nazwa kontroli] | [Jak wygląda "zaliczenie"] |
 ```
 
-If any check fails, the agent revises before saving to output/.
+Jeśli którakolwiek kontrola nie przejdzie, agent poprawia wynik przed zapisem do `output/`.
 
 ---
 
-## Pattern 13: Value Validation
+## Wzorzec 13: Walidacja wartości
 
-Content-producing stages should define what types of value their output can deliver. Before the main creative work begins (ideally at a checkpoint), the agent and human should agree on which value types this specific piece will hit. This prevents "interesting but doesn't DO anything" output.
+Etapy produkujące treść powinny definiować, jakie typy wartości może dostarczyć ich wynik. Zanim zacznie się główna praca twórcza (najlepiej na checkpointcie), agent i człowiek powinni uzgodnić, które typy wartości ten konkretny utwór ma spełniać. Zapobiega to wynikom, które są "interesujące, ale nic nie robią".
 
-Value types are workspace-specific. A content workspace might use NOVEL, USABLE, QUESTION-GENERATING, INTERESTING. A course workspace might use TEACHES, PRACTICES, CHALLENGES. The framework is defined once in a reference file and used at every checkpoint.
-
----
-
-## Pattern 14: Docs Over Outputs
-
-Reference docs (design system, build conventions, skill rules) are the authoritative source for how to build. Previous stage outputs in `output/` folders are artifacts, not templates. Agents should not read other outputs to learn patterns.
-
-This prevents copying from older, lower-quality work and ensures docs remain the single source of truth for quality standards. Early outputs are the worst outputs. If future agents learn from them, quality never improves.
+Typy wartości są specyficzne dla workspace'u. Workspace z treściami może używać: NOWATORSKIE, PRZYDATNE, GENERUJĄCE PYTANIA, INTERESUJĄCE. Workspace szkoleniowy może używać: UCZY, ĆWICZY, WYZWANIE. Ramy są zdefiniowane raz w pliku referencyjnym i używane na każdym checkpoincie.
 
 ---
 
-## Pattern 15: Shared Constants
+## Wzorzec 14: Dokumentacja ponad wyniki
 
-Workspaces that produce code should define a constants pattern. Configurable values (colors, fonts, timing, layout) live in shared files that all build outputs import from. The questionnaire populates these files once during onboarding. Change a value once, it updates everywhere.
+Dokumenty referencyjne (system designu, konwencje budowania, reguły skilli) są autorytatywnym źródłem tego, jak budować. Wyniki poprzednich etapów w folderach `output/` są artefaktami, a nie szablonami. Agenci nie powinni czytać innych wyników, żeby nauczyć się wzorców.
 
-This is Pattern 5 (Canonical Sources) applied to code values. Without shared constants, the same hex code or font name is hardcoded in every output file. Changing the brand color means a find-and-replace across every file ever built.
-
-For non-code workspaces (content writing, course design), this pattern does not apply. Shared values live in reference docs instead.
+Zapobiega to kopiowaniu ze starszej, gorszej pracy i gwarantuje, że dokumenty pozostają jedynym źródłem prawdy o standardach jakości. Wczesne wyniki są najgorsze. Jeśli przyszli agenci się z nich uczą, jakość nigdy nie rośnie.
 
 ---
 
-## Quality Guardrails
+## Wzorzec 15: Wspólne stałe
 
-- CONTEXT.md files: under 80 lines
-- Reference files: under 200 lines (if longer, split into multiple files)
-- Use plain English. Avoid jargon. If a term needs explaining, it is too specialized.
-- No em dashes anywhere in the repo
-- Every folder that should persist but starts empty gets a `.gitkeep` file
-- Every markdown file should be readable by someone who understands markdown and git basics but does not have a deep engineering background
+Workspace'y produkujące kod powinny definiować wzorzec stałych. Wartości konfigurowalne (kolory, czcionki, czasy, układ) znajdują się we wspólnych plikach, z których importują wszystkie wyniki budowania. Kwestionariusz wypełnia te pliki raz podczas onboardingu. Zmień wartość raz, a zaktualizuje się wszędzie.
+
+Jest to Wzorzec 5 (Kanoniczne źródła) zastosowany do wartości w kodzie. Bez wspólnych stałych ten sam kod heksadecymalny lub nazwa czcionki jest zahardkodowana w każdym pliku wynikowym. Zmiana koloru marki oznacza wyszukiwanie i zamianę we wszystkich plikach, jakie kiedykolwiek powstały.
+
+Dla workspace'ów niekodowych (pisanie treści, projektowanie kursów) ten wzorzec nie ma zastosowania. Wspólne wartości znajdują się w dokumentach referencyjnych.
+
+---
+
+## Wytyczne jakości
+
+- Pliki CONTEXT.md: poniżej 80 linii
+- Pliki referencyjne: poniżej 200 linii (jeśli są dłuższe, podziel je na kilka plików)
+- Pisz prostym językiem. Unikaj żargonu. Jeśli termin wymaga wyjaśnienia, jest zbyt specjalistyczny.
+- Nigdzie w repozytorium nie używaj myślników długich (em dash)
+- Każdy folder, który ma przetrwać, ale zaczyna pusty, dostaje plik `.gitkeep`
+- Każdy plik markdown powinien być czytelny dla kogoś, kto rozumie markdown i podstawy gita, ale nie ma głębokiego zaplecza inżynierskiego

@@ -1,133 +1,133 @@
-# Spec Format Reference
+# Referencja formatu specyfikacji
 
-How to write an animation specification. A spec is a contract between voice recording and animation. It defines WHAT the output achieves and WHEN things happen. It does NOT prescribe HOW to implement. The build stage has creative freedom within the design system's quality floor.
+Jak napisać specyfikację animacji. Specyfikacja to kontrakt między nagraniem głosu a animacją. Określa, CO wynik osiąga i KIEDY coś się dzieje. NIE narzuca, JAK to zaimplementować. Etap budowy ma swobodę twórczą w ramach progu jakości systemu designu.
 
 ---
 
-## Spec File Header
+## Nagłówek pliku specyfikacji
 
-Every spec file starts with metadata:
+Każdy plik specyfikacji zaczyna się od metadanych:
 
 ```markdown
 ---
-title: [Video Title]
+title: [Tytuł wideo]
 format: short-form | long-form
 resolution: 1080x1920 | 1920x1080
 fps: 30
-core-metaphor: [One sentence -- the visual idea the whole video is built around]
-color-arc: [Scene-by-scene color/mood progression, e.g., "Blue (revelation) > Amber (comparison) > Red (concession) > Blue (mirror)"]
-source-script: [filename from 01-script/output/]
+core-metaphor: [Jedno zdanie -- idea wizualna, wokół której zbudowane jest całe wideo]
+color-arc: [Progresja koloru/nastroju scena po scenie, np. "Niebieski (odkrycie) > Bursztynowy (porównanie) > Czerwony (ustępstwo) > Niebieski (lustro)"]
+source-script: [nazwa pliku z 01-script/output/]
 ---
 ```
 
 ---
 
-## Required Sections
+## Wymagane sekcje
 
-### Beat Map
+### Mapa bitów
 
-The timing contract. Each beat has a name, approximate duration, the narration text, and the mood. Durations are approximate. The builder calculates exact frames.
+Kontrakt czasowy. Każdy bit ma nazwę, przybliżony czas trwania, tekst narracji i nastrój. Czasy są przybliżone. Builder wylicza dokładne klatki.
 
 ```markdown
-| Beat | ~Duration | Narration (key lines) | Mood |
+| Bit | ~Czas | Narracja (kluczowe linie) | Nastrój |
 |------|-----------|----------------------|------|
-| Hook | ~3s | "You tapped send." | Tension, intrigue |
-| Build | ~8s | "That triggered 12,000 operations..." | Escalation, revelation |
-| Core | ~12s | "Here is what actually happens." | Clarity, density |
-| Close | ~4s | "The question was never..." | Resolution, compression |
+| Haczyk | ~3s | "Kliknąłeś wyślij." | Napięcie, intryga |
+| Budowa | ~8s | "To uruchomiło 12 000 operacji..." | Eskalacja, odsłonięcie |
+| Rdzeń | ~12s | "Oto, co naprawdę się dzieje." | Jasność, gęstość |
+| Zakończenie | ~4s | "Pytanie nigdy nie brzmiało..." | Rozwiązanie, kompresja |
 ```
 
-**Timing reference at 30fps:**
-- Short beat (label, transition): ~2-3 seconds
-- Standard beat (one concept): ~5-8 seconds
-- Long beat (complex visual): ~8-12 seconds
+**Odniesienie czasowe przy 30 fps:**
+- Krótki bit (etykieta, przejście): ~2-3 sekundy
+- Standardowy bit (jedno pojęcie): ~5-8 sekund
+- Długi bit (złożona wizualizacja): ~8-12 sekund
 
-### Visual Philosophy
+### Filozofia wizualna
 
-Two things to address in 3-5 paragraphs:
+Dwie rzeczy do opisania w 3-5 akapitach:
 
-1. **What should a muted viewer understand?** What concepts need visual treatment (diagrams, SVGs, data viz, metaphor illustrations) versus text annotation? If you muted the audio, what is the visual argument?
+1. **Co powinien zrozumieć widz bez dźwięku?** Które pojęcia wymagają opracowania wizualnego (diagramy, SVG, wizualizacje danych, ilustracje metafor), a które adnotacji tekstowej? Gdybyś wyciszył audio, jaki byłby argument wizualny?
 
-2. **What visual density does this video call for?** Custom SVG illustrations with animated details? Split-screen comparisons? Morphing transitions between concepts? Layered diagrams that build over time? Signal the ambition level.
+2. **Jaką gęstość wizualną wymaga to wideo?** Własne ilustracje SVG z animowanymi detalami? Porównania na podzielonym ekranie? Płynne przejścia między pojęciami? Warstwowe diagramy budowane w czasie? Zasygnalizuj poziom ambicji.
 
-### Key Moments
+### Kluczowe momenty
 
-The 2-3 animations that MUST land for the video to work. These are the non-negotiable creative requirements. For each, explain what it is and why it matters to the argument.
+2-3 animacje, które MUSZĄ wybrzmieć, żeby wideo zadziałało. To niepodlegające negocjacji wymagania twórcze. Dla każdej wyjaśnij, czym jest i dlaczego ma znaczenie dla argumentu.
 
 ```markdown
-1. **[Moment name]** -- [What it is and why it matters]
-2. **[Moment name]** -- [What it is and why it matters]
+1. **[Nazwa momentu]** -- [Czym jest i dlaczego ma znaczenie]
+2. **[Nazwa momentu]** -- [Czym jest i dlaczego ma znaczenie]
 ```
 
-### Persistent Elements
+### Elementy trwałe
 
-Anything that spans multiple scenes: a recurring visual, a background element that evolves, a counter that keeps running. Delete this section if nothing persists.
+Wszystko, co obejmuje kilka scen: powtarzający się element wizualny, element tła, który ewoluuje, licznik, który działa non-stop. Usuń tę sekcję, jeśli nic nie jest trwałe.
 
-### Audio Sync Points
+### Punkty synchronizacji audio
 
-Specific narration words or phrases mapped to visual events. This is the fine-grained alignment layer between voice and animation.
+Konkretne słowa lub frazy narracji zmapowane na zdarzenia wizualne. To precyzyjna warstwa wyrównania między głosem a animacją.
 
 ```markdown
-- "exact quote from narration" > [visual event that should happen]
-- "exact quote" > [visual event]
+- "dokładny cytat z narracji" > [zdarzenie wizualne, które powinno się wydarzyć]
+- "dokładny cytat" > [zdarzenie wizualne]
 ```
 
-### Color Flow
+### Przepływ kolorów
 
-Scene-by-scene color and mood. Dominant color and emotional register per beat. Not hex codes for every element.
+Kolor i nastrój scena po scenie. Dominujący kolor i emocjonalny rejestr dla każdego bitu. Bez kodów hex dla każdego elementu.
 
 ```markdown
-| Scene | Dominant Color | Mood |
+| Scena | Dominujący kolor | Nastrój |
 |-------|---------------|------|
-| Hook | Blue | Tension, mystery |
-| Build | Amber | Escalation |
-| Close | Blue | Mirror, resolution |
+| Haczyk | Niebieski | Napięcie, tajemnica |
+| Budowa | Bursztynowy | Eskalacja |
+| Zakończenie | Niebieski | Lustro, rozwiązanie |
 ```
 
 ---
 
-## What a Spec Does NOT Contain
+## Czego specyfikacja NIE zawiera
 
-- **Frame numbers.** Durations are approximate. The builder calculates exact frames.
-- **Component names.** The spec describes visual concepts, not which components to use.
-- **Pixel positions.** Layout is a build decision.
-- **Spring configs or easing values.** Animation implementation is a build decision.
-- **Prop definitions.** The spec describes what should happen, not what props to pass.
+- **Numerów klatek.** Czasy są przybliżone. Builder wylicza dokładne klatki.
+- **Nazw komponentów.** Specyfikacja opisuje koncepcje wizualne, a nie to, których komponentów użyć.
+- **Pozycji w pikselach.** Układ to decyzja budowy.
+- **Konfiguracji spring ani wartości easingu.** Implementacja animacji to decyzja budowy.
+- **Definicji propsów.** Specyfikacja opisuje, co ma się wydarzyć, a nie jakie propsy przekazać.
 
-The build stage has the design system (the quality floor) and skill rules (the API reference). It does not need the spec to tell it which tools to use.
+Etap budowy ma system designu (próg jakości) i reguły skilla (referencja API). Nie potrzebuje, żeby specyfikacja mówiła mu, jakich narzędzi użyć.
 
 ---
 
-## Example Beat (Contract Style)
+## Przykładowy bit (styl kontraktu)
 
 ```markdown
-### Hook (~3s)
+### Haczyk (~3s)
 
-**Narration:** "You tapped send."
+**Narracja:** "Kliknąłeś wyślij."
 
-**Visual:** A phone screen centered in frame. A finger taps the send button. On tap, energy radiates outward from the button, suggesting hidden complexity beneath a simple action. The viewer should feel "wait, what just happened?"
+**Wizualizacja:** Ekran telefonu na środku kadru. Palec dotyka przycisku wyślij. Po dotknięciu energia rozchodzi się od przycisku, sugerując ukrytą złożoność pod prostą czynnością. Widz powinien poczuć "chwila, co się właśnie stało?"
 
-**Mood:** Tension, intrigue. Intimate scale (one finger, one screen) about to expand.
+**Nastrój:** Napięcie, intryga. Intymna skala (jeden palec, jeden ekran) gotowa się rozszerzyć.
 ```
 
-Compare with what NOT to write:
+Porównaj z tym, czego NIE pisać:
 
 ```markdown
-### Beat 1 [0-90]
-Components: PhoneFrame, TapRipple, TextReveal
-Props:
+### Bit 1 [0-90]
+Komponenty: PhoneFrame, TapRipple, TextReveal
+Propsy:
 - PhoneFrame: { screen: "message-app", scale: 0.8 }
 - TapRipple: { origin: "send-button", color: "#3B82F6", expandTo: 1.5 }
 ```
 
-The first version tells the builder the creative intent. The second tells the builder which tools to use. The first produces better output because the builder can choose the best implementation.
+Pierwsza wersja mówi builderowi, jaki jest zamysł twórczy. Druga mówi, jakich narzędzi użyć. Pierwsza daje lepszy wynik, bo builder może wybrać najlepszą implementację.
 
 ---
 
-## Rules
+## Zasady
 
-1. One concept per beat. If a beat explains two things, split it.
-2. The visual must carry the argument. If you muted the audio, the viewer should still follow the core idea from visuals alone.
-3. The narration must work as spoken audio. Read it out loud.
-4. Describe visual concepts, not implementation. "Energy radiates outward" not "TapRipple with expandTo: 1.5."
-5. Durations are approximate. Do not lock them to exact frames.
+1. Jedno pojęcie na bit. Jeśli bit wyjaśnia dwie rzeczy, podziel go.
+2. Wizualizacja musi nieść argument. Gdybyś wyciszył audio, widz powinien nadal śledzić główną ideę tylko z obrazu.
+3. Narracja musi działać jako mowa. Przeczytaj ją na głos.
+4. Opisuj koncepcje wizualne, a nie implementację. "Energia rozchodzi się na zewnątrz", a nie "TapRipple z expandTo: 1.5".
+5. Czasy są przybliżone. Nie blokuj ich do konkretnych klatek.

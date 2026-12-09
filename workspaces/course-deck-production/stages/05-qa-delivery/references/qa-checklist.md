@@ -1,43 +1,43 @@
-# QA Checklist
+# Lista kontrolna QA
 
-What to inspect when reviewing thumbnail grids or PDF renders of generated decks.
+Na co zwracać uwagę przy przeglądzie siatek miniatur lub renderów PDF wygenerowanych prezentacji.
 
-## Critical Issues (must fix)
+## Problemy krytyczne (must fix)
 
-- [ ] **Text cutoff:** Text visibly cut off by header bars, shapes, or slide edges
-- [ ] **Text overflow:** Content extending beyond its container boundaries
-- [ ] **Missing text:** Expected content not appearing (likely bare `<div>` or `<span>` without text tags)
-- [ ] **Broken layout:** Overlapping elements, misaligned columns, collapsed flex containers
-- [ ] **Chart/table overlap:** Data visualizations overlapping with text or other elements
-- [ ] **Unreadable text:** Text too small, too light, or insufficient contrast against background
+- [ ] **Ucięty tekst:** Tekst widocznie przycięty przez paski nagłówków, kształty lub krawędzie slajdu
+- [ ] **Przepełnienie tekstu:** Treść wychodząca poza granice swojego kontenera
+- [ ] **Brakujący tekst:** Oczekiwana treść się nie pojawia (prawdopodobnie goły `<div>` lub `<span>` bez tagów tekstowych)
+- [ ] **Zepsuty układ:** Nakładające się elementy, niewyrównane kolumny, zwinięte kontenery flex
+- [ ] **Nakładanie wykresu/tabeli:** Wizualizacje danych nachodzące na tekst lub inne elementy
+- [ ] **Nieczytelny tekst:** Tekst za mały, za jasny lub o niewystarczającym kontraście względem tła
 
-## Warning Issues (should fix)
+## Ostrzeżenia (should fix)
 
-- [ ] **Inconsistent spacing:** Margins or padding varying between similar slide types
-- [ ] **Wrong colors:** Colors not matching the design system palette
-- [ ] **Font fallback:** Non-web-safe font caused a substitution
-- [ ] **Excessive whitespace:** Large empty areas that could use better content distribution
-- [ ] **Bullet alignment:** Bullets at inconsistent indentation levels
-- [ ] **Slide count:** Session significantly over or under the 15-25 target
+- [ ] **Niespójne odstępy:** Marginesy lub dopełnienia różnią się między podobnymi typami slajdów
+- [ ] **Złe kolory:** Kolory niezgodne z paletą systemu designu
+- [ ] **Zastępcza czcionka:** Czcionka spoza web-safe spowodowała podmianę
+- [ ] **Nadmierna pusta przestrzeń:** Duże puste obszary, które mogłyby lepiej rozłożyć treść
+- [ ] **Wyrównanie punktów:** Punktory o niespójnych wcięciach
+- [ ] **Liczba slajdów:** Sesja znacząco powyżej lub poniżej celu 15-25
 
-## Design Compliance
+## Zgodność z designem
 
-- [ ] Header bars use primary color consistently
-- [ ] Text colors match design system
-- [ ] Font sizes follow the typography hierarchy
-- [ ] Charts use the designated chart color palette
-- [ ] Section dividers use correct layout pattern
-- [ ] First slide matches title-slide pattern
-- [ ] Last slide matches end-slide pattern
+- [ ] Paski nagłówków konsekwentnie używają koloru głównego
+- [ ] Kolory tekstu zgodne z systemem designu
+- [ ] Rozmiary czcionek zgodne z hierarchią typografii
+- [ ] Wykresy używają wyznaczonej palety kolorów wykresów
+- [ ] Separatory sekcji używają poprawnego wzorca układu
+- [ ] Pierwszy slajd odpowiada wzorcowi title-slide
+- [ ] Ostatni slajd odpowiada wzorcowi end-slide
 
-## Process
+## Proces
 
-For each issue found:
+Dla każdego znalezionego problemu:
 
-1. Note the session, slide number, and issue type
-2. Open the corresponding HTML file in Stage 04 output
-3. Fix the CSS/HTML
-4. Re-run the JS file
-5. Re-generate thumbnails
-6. Verify the fix
-7. Mark the issue as resolved in the QA report
+1. Zanotuj sesję, numer slajdu i typ problemu
+2. Otwórz odpowiedni plik HTML w wyniku etapu 04
+3. Napraw CSS/HTML
+4. Uruchom ponownie plik JS
+5. Wygeneruj miniatury ponownie
+6. Zweryfikuj poprawkę
+7. Oznacz problem jako rozwiązany w raporcie QA

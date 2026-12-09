@@ -1,32 +1,32 @@
-# Color Palette
+# Paleta kolorów
 
-All colors as 6-digit hex. Use without `#` prefix in PptxGenJS code. Use with `#` prefix in HTML/CSS.
+Wszystkie kolory jako 6-cyfrowe kody hex. W kodzie PptxGenJS używaj bez prefiksu `#`. W HTML/CSS używaj z prefiksem `#`.
 
-## Primary Colors
+## Kolory podstawowe
 
-| Role | Hex | Usage |
+| Rola | Hex | Zastosowanie |
 |------|-----|-------|
-| Primary | {{PRIMARY_COLOR}} | Headers, key shapes, accent bars |
-| Secondary | {{SECONDARY_COLOR}} | Supporting shapes, secondary headers |
-| Accent | {{ACCENT_COLOR}} | Call-outs, highlights, interactive elements |
+| Główny | {{PRIMARY_COLOR}} | Nagłówki, kluczowe kształty, paski akcentów |
+| Pomocniczy | {{SECONDARY_COLOR}} | Kształty wspierające, nagłówki drugorzędne |
+| Akcent | {{ACCENT_COLOR}} | Wyróżnienia, podkreślenia, elementy interaktywne |
 
-## Neutrals
+## Kolory neutralne
 
-| Role | Hex | Usage |
+| Rola | Hex | Zastosowanie |
 |------|-----|-------|
-| Background | {{BG_COLOR}} | Slide background |
-| Text | {{TEXT_COLOR}} | Body text, default text color |
+| Tło | {{BG_COLOR}} | Tło slajdu |
+| Tekst | {{TEXT_COLOR}} | Tekst główny, domyślny kolor tekstu |
 
-## Chart Colors
+## Kolory wykresów
 
-Use these in order for multi-series charts. Derived from primary palette:
+Używaj ich w tej kolejności dla wykresów wieloseryjnych. Wyprowadzone z palety podstawowej:
 
 ```
 chartColors: ["{{PRIMARY_COLOR}}", "{{SECONDARY_COLOR}}", "{{ACCENT_COLOR}}"]
 ```
 
-## Contrast Rules
+## Zasady kontrastu
 
-- Body text on background must have minimum 4.5:1 contrast ratio
-- Heading text on colored shapes must have minimum 3:1 contrast ratio
-- Never place light text on light backgrounds or dark text on dark backgrounds
+- Tekst główny na tle musi mieć kontrast co najmniej 4,5:1
+- Tekst nagłówków na kolorowych kształtach musi mieć kontrast co najmniej 3:1
+- Nigdy nie stawiaj jasnego tekstu na jasnym tle ani ciemnego tekstu na ciemnym tle

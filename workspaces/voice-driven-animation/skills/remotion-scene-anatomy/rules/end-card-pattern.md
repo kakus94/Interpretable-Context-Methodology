@@ -1,17 +1,17 @@
-# End-Card Pattern
+# Wzorzec zakończenia
 
-Every video ends with the same beat: lockup + website url. No tagline overlay, no parting line, no "AI Realized" text. The lockup is the brand and the url is the call to action. That is the whole end card.
+Każde wideo kończy się tym samym bitem: logo + adres strony. Bez nakładki z hasłem, bez końcowego zdania, bez tekstu "AI Realized". Logo to marka, a adres to wezwanie do działania. To cała karta zakończenia.
 
-## Assets
+## Zasoby
 
-- Lockup: `{{LOCKUP_PATH}}` (typically `public/brand/lockup.svg`)
+- Logo: `{{LOCKUP_PATH}}` (zwykle `public/brand/lockup.svg`)
 - URL: `{{WEBSITE_URL}}`
 
-The lockup is an SVG so it stays crisp at any resolution. If you have a PNG, upscale it once with `vectorize` or accept the slight softness; do not embed a PNG into the JSX inline.
+Logo jest w SVG, więc pozostaje ostre w każdej rozdzielczości. Jeśli masz PNG, powiększ go raz przez `vectorize` albo zaakceptuj lekką miękkość; nie wstawiaj PNG inline w JSX.
 
-## Structure
+## Struktura
 
-The end-card scene file:
+Plik sceny zakończenia:
 
 ```tsx
 import {useCurrentFrame, useVideoConfig, spring, Img, staticFile} from 'remotion';
@@ -71,19 +71,19 @@ export const EndCard: React.FC = () => {
 };
 ```
 
-## Timing
+## Czas
 
-The end-card beat runs ~5.5 seconds, silent. Lockup reveals first (0.0s), rule draws (0.8s), url appears (1.1s). The remaining ~4 seconds is a comfortable hold so the viewer reads the url. Do not cut it shorter than 4 seconds of hold; the eye needs time.
+Bit zakończenia trwa ~5,5 sekundy, w ciszy. Najpierw pojawia się logo (0,0 s), rysuje się linia (0,8 s), a potem adres (1,1 s). Pozostałe ~4 sekundy to komfortowe przytrzymanie, żeby widz przeczytał adres. Nie skracaj przytrzymania poniżej 4 sekund; oko potrzebuje czasu.
 
-## What This Card Never Has
+## Czego ta karta nigdy nie ma
 
-- A tagline ("AI Realized.", "Stay curious.", etc.)
-- A "Call Us" or "Contact Us" line
-- A QR code
-- A social handle
+- Hasła ("AI Realized.", "Stay curious." itd.)
+- Linii "Zadzwoń" lub "Skontaktuj się"
+- Kodu QR
+- Profilu społecznościowego
 
-Any of those is a separate beat earlier in the video, not on the lockup card.
+Każdy z tych elementów to osobny bit wcześniej w wideo, a nie część karty z logo.
 
-## When to Override This Pattern
+## Kiedy odstąpić od tego wzorca
 
-You do not. The end card is the brand. If a project needs something different, it is not this workspace; build a new scene file outside the standard pattern and accept that it will not match other videos in the series.
+Nie odstępuj. Karta zakończenia to marka. Jeśli projekt potrzebuje czegoś innego, to nie ten workspace; zbuduj nowy plik sceny poza standardowym wzorcem i zaakceptuj, że nie będzie pasował do innych wideo z serii.

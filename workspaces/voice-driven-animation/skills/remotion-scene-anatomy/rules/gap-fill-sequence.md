@@ -1,12 +1,12 @@
-# Gap-Fill Sequence
+# Sekwencja wypełniania luk
 
-If a scene's `durationInFrames` is set to its own `(end - start)`, and the next scene's `start` is even slightly later than the previous scene's `end`, a black frame appears between them. The fix is to extend each sequence to the next beat's start (gap-fill) and lay a solid background underneath the whole composition.
+Jeśli `durationInFrames` sceny ustawiono na jej własne `(end - start)`, a start następnej sceny jest nawet odrobinę późniejszy niż koniec poprzedniej, między nimi pojawia się czarna klatka. Rozwiązanie: rozciągnij każdą sekwencję do startu następnego bitu i połóż pod całą kompozycją jednolite tło.
 
-## The Pattern
+## Wzorzec
 
 ```tsx
 <AbsoluteFill>
-  {/* Background underlay -- prevents black flashes */}
+  {/* Podkład tła -- zapobiega czarnym błyskom */}
   <AbsoluteFill style={{background: BG_COLOR}} />
 
   <Audio src={staticFile('audio/video1.mp3')} />
@@ -14,8 +14,8 @@ If a scene's `durationInFrames` is set to its own `(end - start)`, and the next 
   {beats.map((b, i) => {
     const from = Math.floor(b.start * fps);
     const next = beats[i + 1];
-    // Stretch this sequence until the next beat starts; the last beat
-    // runs to totalFrames.
+    // Rozciągnij tę sekwencję do startu następnego bitu; ostatni bit
+    // trwa do totalFrames.
     const endFrame = next ? Math.floor(next.start * fps) : totalFrames;
     const durationInFrames = endFrame - from;
     const Scene = SCENES[b.id];
@@ -33,20 +33,20 @@ If a scene's `durationInFrames` is set to its own `(end - start)`, and the next 
 </AbsoluteFill>
 ```
 
-## Why This Works
+## Dlaczego to działa
 
-A scene's content typically finishes its animation timeline well before the beat's natural end. After that, its visible elements hold on screen until the next sequence cuts in. With gap-fill, the cut happens **exactly** when the next sequence starts. No black frame can fit between them.
+Animacja sceny zwykle kończy się na długo przed naturalnym końcem bitu. Potem jej widoczne elementy trzymają się na ekranie, aż wetnie się następna sekwencja. Dzięki wypełnianiu luk cięcie następuje **dokładnie** w chwili startu następnej sekwencji. Między nimi nie zmieści się czarna klatka.
 
-The background `AbsoluteFill` is belt-and-suspenders. Even if a sub-frame gap snuck through, the underlay would render the brand background instead of black.
+Tło `AbsoluteFill` to zabezpieczenie na wszelki wypadek. Nawet jeśli przez szczelinę pod-klatkową coś się prześlizgnie, podkład wyrenderuje kolor marki zamiast czerni.
 
 ## `premountFor`
 
-`premountFor={30}` mounts the upcoming scene 30 frames (1 second at 30fps) before its `from`. Spring entrances start computing early, so when the cut lands, the entrance is already in flight rather than spawning a stiff snap.
+`premountFor={30}` montuje nadchodzącą scenę 30 klatek (1 sekunda przy 30 fps) przed jej `from`. Wejścia sprężynowe zaczynają się liczyć wcześnie, więc gdy cięcie wypada, wejście jest już w toku, zamiast wyskakiwać sztywno.
 
-## Audio Mount
+## Montaż audio
 
-The audio mounts once on the composition root, not per-sequence. Each sequence's frame counter is sequence-local; the audio's playhead is composition-global. They stay in sync because both clocks tick at `fps`.
+Audio montuje się raz, w korzeniu kompozycji, a nie w każdej sekwencji. Licznik klatek każdej sekwencji jest lokalny dla sekwencji; zegar audio jest globalny dla kompozycji. Pozostają zsynchronizowane, bo oba zegary tykają z `fps`.
 
-## Series Projects
+## Projekty serii
 
-For a multi-video project, every video has its own master composition file (`Video1.tsx`, `Video2.tsx`, etc.) with its own `<Audio src={...} />`. Register them as separate compositions in `Root.tsx`.
+W projekcie wielowideo każde wideo ma własny plik kompozycji głównej (`Video1.tsx`, `Video2.tsx` itd.) z własnym `<Audio src={...} />`. Zarejestruj je jako osobne kompozycje w `Root.tsx`.

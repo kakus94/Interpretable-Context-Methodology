@@ -1,48 +1,48 @@
-# [Workspace Name]
+# [Nazwa workspace'u]
 
-[One sentence: what this workspace does.]
+[Jedno zdanie: co robi ten workspace.]
 
-## Folder Map
+## Mapa folderów
 
 ```
-[workspace-name]/
-├── CLAUDE.md          (you are here)
-├── CONTEXT.md         (start here for task routing)
-├── setup/             (onboarding questionnaire)
-├── skills/            (bundled Claude skills for domain knowledge)
-├── [context-folder]/  (shared context files)
+[nazwa-workspace]/
+├── CLAUDE.md          (jesteś tutaj)
+├── CONTEXT.md         (zacznij tutaj, by poznać routing zadań)
+├── setup/             (kwestionariusz onboardingu)
+├── skills/            (dołączone skille Claude z wiedzą domenową)
+├── [folder-kontekstu]/  (wspólne pliki kontekstu)
 ├── stages/
-│   ├── 01-[name]/     ([brief description])
-│   ├── 02-[name]/     ([brief description])
-│   └── 03-[name]/     ([brief description])
-└── shared/            (cross-stage reference files)
+│   ├── 01-[nazwa]/     ([krótki opis])
+│   ├── 02-[nazwa]/     ([krótki opis])
+│   └── 03-[nazwa]/     ([krótki opis])
+└── shared/            (pliki referencyjne wspólne dla etapów)
 ```
 
-## Triggers
+## Wyzwalacze
 
-| Keyword | Action |
+| Słowo kluczowe | Akcja |
 |---------|--------|
-| `setup` | Run onboarding questionnaire |
-| `status` | Show pipeline completion for all stages |
+| `setup` | Uruchom kwestionariusz onboardingu |
+| `status` | Pokaż postęp potoku dla wszystkich etapów |
 
 ## Routing
 
-| Task | Go To |
+| Zadanie | Przejdź do |
 |------|-------|
-| [Task type 1] | `stages/01-[name]/CONTEXT.md` |
-| [Task type 2] | `stages/02-[name]/CONTEXT.md` |
-| [Task type 3] | `stages/03-[name]/CONTEXT.md` |
+| [Typ zadania 1] | `stages/01-[nazwa]/CONTEXT.md` |
+| [Typ zadania 2] | `stages/02-[nazwa]/CONTEXT.md` |
+| [Typ zadania 3] | `stages/03-[nazwa]/CONTEXT.md` |
 
-## What to Load
+## Co wczytywać
 
-<!-- Map each task to its minimal file set. Loading more files dilutes quality.
-     The context window is working memory, not storage. -->
+<!-- Przypisz każdemu zadaniu minimalny zestaw plików. Wczytywanie większej liczby plików
+     rozmywa jakość. Okno kontekstu to pamięć robocza, a nie magazyn. -->
 
-| Task | Load These | Do NOT Load |
+| Zadanie | Wczytaj | NIE wczytuj |
 |------|-----------|-------------|
-| [Task 1] | [minimal file list] | [what to skip and why] |
-| [Task 2] | [minimal file list] | [what to skip and why] |
+| [Zadanie 1] | [minimalna lista plików] | [czego pominąć i dlaczego] |
+| [Zadanie 2] | [minimalna lista plików] | [czego pominąć i dlaczego] |
 
-## Stage Handoffs
+## Przekazania między etapami
 
-Each stage writes its output to its own `output/` folder. The next stage reads from there. If you edit an output file, the next stage picks up your edits.
+Każdy etap zapisuje wynik w swoim folderze `output/`. Następny etap czyta stamtąd. Jeśli edytujesz plik wyjściowy, następny etap podejmie twoje zmiany.

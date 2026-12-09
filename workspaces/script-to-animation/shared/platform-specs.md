@@ -1,79 +1,79 @@
-# Platform Specifications
+# Specyfikacje platform
 
-Resolution, duration, and format constraints for each platform. Agents reference this to ensure scripts and specs fit the target format.
-
----
-
-## Active Platform
-
-This workspace is configured for **{{PRIMARY_PLATFORM}}** with a target duration of **{{TARGET_DURATION}}**.
+Ograniczenia rozdzielczości, czasu trwania i formatu dla każdej platformy. Agenci odwołują się do tego, by scenariusze i specyfikacje pasowały do docelowego formatu.
 
 ---
 
-## TikTok / Reels (Vertical Short-Form)
+## Aktywna platforma
 
-| Property | Value |
+Ten workspace jest skonfigurowany dla **{{PRIMARY_PLATFORM}}** z docelowym czasem trwania **{{TARGET_DURATION}}**.
+
+---
+
+## TikTok / Reels (pionowe, krótkie formy)
+
+| Właściwość | Wartość |
 |----------|-------|
-| Resolution | 1080 x 1920 (9:16) |
+| Rozdzielczość | 1080 x 1920 (9:16) |
 | FPS | 30 |
-| Duration sweet spot | 45-60 seconds |
-| Duration range | 30-90 seconds |
-| Export format | MP4, H.264 |
-| Max file size | 287 MB (TikTok), 250 MB (Reels) |
+| Optymalny czas trwania | 45-60 sekund |
+| Zakres czasu trwania | 30-90 sekund |
+| Format eksportu | MP4, H.264 |
+| Maks. rozmiar pliku | 287 MB (TikTok), 250 MB (Reels) |
 
-**Safe zones:**
-- Top 15% -- platform UI (username, description) overlaps here
-- Bottom 10% -- navigation bar overlaps here
-- Keep critical content in the center 75% of the frame
+**Strefy bezpieczne:**
+- Górne 15% -- nakłada się interfejs platformy (nazwa użytkownika, opis)
+- Dolne 10% -- nakłada się pasek nawigacji
+- Trzymaj kluczowe treści w środkowych 75% kadru
 
-**Text rules:**
-- Minimum text size: 36px at 1080 width
-- Maximum 3 lines of text visible at once
-- High contrast required (dark text on light, or light text on dark)
+**Zasady tekstu:**
+- Minimalny rozmiar tekstu: 36 px przy szerokości 1080
+- Maksymalnie 3 linie tekstu widoczne jednocześnie
+- Wysoki kontrast wymagany (ciemny tekst na jasnym lub jasny na ciemnym)
 
 ---
 
-## YouTube (Horizontal Long-Form)
+## YouTube (poziome, długie formy)
 
-| Property | Value |
+| Właściwość | Wartość |
 |----------|-------|
-| Resolution | 1920 x 1080 (16:9) |
+| Rozdzielczość | 1920 x 1080 (16:9) |
 | FPS | 30 |
-| Duration sweet spot | 5-8 minutes |
-| Duration range | 3-15 minutes |
-| Export format | MP4, H.264 |
-| Max file size | 256 GB |
+| Optymalny czas trwania | 5-8 minut |
+| Zakres czasu trwania | 3-15 minut |
+| Format eksportu | MP4, H.264 |
+| Maks. rozmiar pliku | 256 GB |
 
-**Safe zones:**
-- Minimal. YouTube does not overlay UI on the video itself.
-- Bottom 10% -- progress bar and controls appear on hover
-- Keep subtitles above the bottom 15%
+**Strefy bezpieczne:**
+- Minimalne. YouTube nie nakłada interfejsu na sam film.
+- Dolne 10% -- pasek postępu i kontrolki pojawiają się po najechaniu
+- Trzymaj napisy powyżej dolnych 15%
 
-**Text rules:**
-- Minimum text size: 24px at 1080 height
-- More text density is acceptable than short-form
-- Code snippets are readable at this resolution if kept to 20 lines or fewer
+**Zasady tekstu:**
+- Minimalny rozmiar tekstu: 24 px przy wysokości 1080
+- Większa gęstość tekstu jest akceptowalna niż w krótkich formach
+- Fragmenty kodu są czytelne przy tej rozdzielczości, jeśli mają 20 linii lub mniej
 
 ---
 
-## YouTube Shorts (Vertical Short-Form)
+## YouTube Shorts (pionowe, krótkie formy)
 
-| Property | Value |
+| Właściwość | Wartość |
 |----------|-------|
-| Resolution | 1080 x 1920 (9:16) |
+| Rozdzielczość | 1080 x 1920 (9:16) |
 | FPS | 30 |
-| Duration sweet spot | 30-45 seconds |
-| Duration range | 15-60 seconds |
-| Export format | MP4, H.264 |
+| Optymalny czas trwania | 30-45 sekund |
+| Zakres czasu trwania | 15-60 sekund |
+| Format eksportu | MP4, H.264 |
 
-Same safe zone rules as TikTok/Reels.
+Te same zasady stref bezpiecznych co w TikTok/Reels.
 
 ---
 
-## Cross-Platform Notes
+## Uwagi dla wielu platform
 
-If producing for multiple platforms:
-- Author the vertical (9:16) version first. It is more constrained.
-- Horizontal versions can use the extra width for side-by-side layouts.
-- The script stays the same. The spec changes layout and timing to fit the format.
-- Maintain separate spec files per platform: `[slug]-spec-vertical.md` and `[slug]-spec-horizontal.md`.
+Jeśli produkujesz na wiele platform:
+- Najpierw twórz wersję pionową (9:16). Jest bardziej ograniczona.
+- Wersje poziome mogą wykorzystać dodatkową szerokość do układów obok siebie.
+- Scenariusz pozostaje ten sam. Specyfikacja zmienia układ i czasy, by pasowały do formatu.
+- Utrzymuj osobne pliki specyfikacji dla każdej platformy: `[slug]-spec-vertical.md` i `[slug]-spec-horizontal.md`.

@@ -1,51 +1,51 @@
-# Stage 02: Script
+# Etap 02: Scenariusz
 
-Take the verified brief and write a script ready for ElevenLabs. The script has two faces: a clean PASTE block that goes to the API, and a beat-annotated reference that goes downstream.
+Weź zweryfikowany brief i napisz scenariusz gotowy do ElevenLabs. Scenariusz ma dwie twarze: czysty blok PASTE, który trafia do API, oraz wersję z oznaczonymi bitami, która idzie dalej w potoku.
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Why |
+| Źródło | Plik/Lokalizacja | Sekcja/Zakres | Dlaczego |
 |--------|--------------|---------------|-----|
-| Stage 01 | `../01-research/output/[topic-slug]-brief.md` | Full file | Source of claims and citations |
-| Brand vault | `../../brand-vault/voice-rules.md` | "Hard Constraints" through "What the Voice Is NOT" | Tone discipline |
-| Brand vault | `../../brand-vault/identity.md` | "One-Sentence Brand" and "Audience" | Who is being addressed |
-| Reference | `references/script-template.md` | Full file | Required structure of the script file |
-| Reference | `references/beat-markers.md` | Full file | How to delimit beats so Stage 03 finds boundaries |
-| Skill | `../../skills/elevenlabs-narration/rules/paste-block.md` | Full file | Exact PASTE block format |
-| Skill | `../../skills/elevenlabs-narration/rules/tone-tags.md` | Tag vocabulary | What `[brackets]` tags ElevenLabs honors |
-| Shared | `../../shared/platform-specs.md` | Target duration | Word-count budget |
+| Etap 01 | `../01-research/output/[topic-slug]-brief.md` | Cały plik | Źródło twierdzeń i cytowań |
+| Brand vault | `../../brand-vault/voice-rules.md` | Od "Twarde ograniczenia" do "Czym głos NIE jest" | Dyscyplina tonu |
+| Brand vault | `../../brand-vault/identity.md` | "Marka w jednym zdaniu" i "Odbiorcy" | Do kogo mówimy |
+| Referencja | `references/script-template.md` | Cały plik | Wymagana struktura pliku scenariusza |
+| Referencja | `references/beat-markers.md` | Cały plik | Jak wyznaczać bity, by etap 03 znalazł granice |
+| Skill | `../../skills/elevenlabs-narration/rules/paste-block.md` | Cały plik | Dokładny format bloku PASTE |
+| Skill | `../../skills/elevenlabs-narration/rules/tone-tags.md` | Słownik znaczników | Jakie znaczniki w `[nawiasach]` honoruje ElevenLabs |
+| Wspólne | `../../shared/platform-specs.md` | Docelowy czas trwania | Budżet liczby słów |
 
 ## Process
 
-1. Compute the word budget. ElevenLabs runs ~150-170 wpm including pauses. Multiply by `{{TARGET_DURATION}}` to get a target word count.
-2. Outline the beats: cold open, problem, evidence (cited from the brief), turn, takeaway, close. Number them.
-3. Write the PASTE block in one pass, keeping each beat to roughly its share of the budget. Use `[matter-of-fact]`, `[shift]`, `[pointed]`, `[warm]` tags sparingly (one per beat is plenty).
-4. Mirror the PASTE block below in a "Beat-annotated reference" section, with HTML-comment markers `<!-- BEAT N -- description (~Ns) -->` between paragraphs. This is the working copy. Stage 03 phrase-match uses the first 3-5 words of each beat.
-5. Run audits against the voice rules. Rewrite any line that violates.
-6. Save to `output/[topic-slug]-script.md`.
+1. Oblicz budżet słów. ElevenLabs działa z tempem ~150-170 słów na minutę wraz z pauzami. Pomnóż przez `{{TARGET_DURATION}}`, by uzyskać docelową liczbę słów.
+2. Nakreśl bity: otwarcie, problem, dowody (z cytowaniami z briefu), zwrot, wniosek, zakończenie. Ponumeruj je.
+3. Napisz blok PASTE za jednym podejściem, utrzymując każdy bit w mniej więcej jego części budżetu. Używaj znaczników `[matter-of-fact]`, `[shift]`, `[pointed]`, `[warm]` oszczędnie (jeden na bit w zupełności wystarczy).
+4. Odwzoruj blok PASTE poniżej w sekcji "Wersja z oznaczonymi bitami", używając znaczników HTML-owych `<!-- BEAT N -- opis (~Ns) -->` między akapitami. To wersja robocza. Dopasowanie fraz w etapie 03 używa pierwszych 3-5 słów każdego bitu.
+5. Wykonaj audyty względem zasad głosu. Przepisz każdą linię, która narusza zasady.
+6. Zapisz do `output/[topic-slug]-script.md`.
 
 ## Checkpoints
 
-| After Step | Agent Presents | Human Decides |
+| Po kroku | Agent pokazuje | Człowiek decyduje |
 |------------|---------------|---------------|
-| 2 | Beat outline (one line per beat) | Approve or restructure |
-| 5 | Full draft with audit pass results | Approve, request rewrites, or change tone |
+| 2 | Zarys bitów (jedna linia na bit) | Zatwierdź lub przebuduj strukturę |
+| 5 | Pełny szkic z wynikami audytu | Zatwierdź, poproś o przepisanie lub zmień ton |
 
 ## Audit
 
-| Check | Pass Condition |
+| Kontrola | Warunek zaliczenia |
 |-------|---------------|
-| Voice constraints | Zero violations of `voice-rules.md` Hard Constraints |
-| Antithesis count | At most one "not X, but Y" pattern in the whole script |
-| Em-dash count | Zero em dashes anywhere |
-| Word budget | Within +/-10% of `{{TARGET_DURATION}}` * ~160 wpm |
-| Claims sourced | Every quantitative claim traces to a citation in the brief |
-| PASTE block | Extracts cleanly with `--dry-run` from the ElevenLabs script |
+| Ograniczenia głosu | Zero naruszeń twardych ograniczeń z `voice-rules.md` |
+| Liczba antytez | Najwyżej jeden wzorzec "nie X, lecz Y" w całym scenariuszu |
+| Liczba myślników długich | Zero myślników długich w całym tekście |
+| Budżet słów | W granicach +/-10% z `{{TARGET_DURATION}}` * ~160 słów/min |
+| Twierdzenia ze źródłami | Każde twierdzenie ilościowe prowadzi do cytowania w briefie |
+| Blok PASTE | Poprawnie wyodrębnia się przez `--dry-run` z ElevenLabs |
 
 ## Outputs
 
-| Artifact | Location | Format |
+| Artefakt | Lokalizacja | Format |
 |----------|----------|--------|
-| Script file | `output/[topic-slug]-script.md` | Markdown with PASTE block, beat reference, and change notes |
+| Plik scenariusza | `output/[topic-slug]-script.md` | Markdown z blokiem PASTE, referencją bitów i uwagami o zmianach |
 
-The human edits the PASTE block. The next stage re-extracts when they regenerate audio.
+Człowiek edytuje blok PASTE. Następny etap wyodrębnia go ponownie, gdy użytkownik wygeneruje audio.

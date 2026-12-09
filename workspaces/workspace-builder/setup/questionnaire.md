@@ -1,32 +1,32 @@
-# Onboarding Questionnaire: Workspace Builder
+# Kwestionariusz onboardingu: Workspace Builder
 
-Read this file when the user types "setup". Ask ALL questions below in a single conversational pass. The user should be able to answer everything in one message. These answers inform the discovery conversation in Stage 01 -- they are not placeholder replacements.
-
----
-
-### Q1: What domain is this workspace for?
-- Examples: "podcast production", "blog writing", "course creation", "design system management"
-- Type: free text
-- Purpose: Names the workspace and sets the scope
-
-### Q2: Describe the end-to-end workflow in one sentence.
-- Examples: "Take a topic idea through research, outlining, drafting, and editing to produce a published blog post."
-- Type: free text
-- Purpose: Gives Stage 01 a starting point for deeper discovery
-
-### Q3: Who will use this workspace, and what is their skill level with AI tools?
-- Type: free text
-- Purpose: Calibrates complexity. Include what tools they already use if relevant.
-
-### Q4: Roughly how many stages, and are any skippable?
-- Type: free text (a number or brief list, plus which stages are optional)
-- Purpose: Helps Stage 01 ask the right depth of questions
-- Note: This is an estimate. The actual stages will be refined during discovery.
+Przeczytaj ten plik, gdy użytkownik wpisze "setup". Zadaj WSZYSTKIE poniższe pytania w jednym przebiegu rozmowy. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości. Te odpowiedzi kierują rozmową discovery w etapie 01 -- nie są podstawieniami placeholderów.
 
 ---
 
-## After Onboarding
+### Q1: Dla jakiej dziedziny jest ten workspace?
+- Przykłady: "produkcja podcastów", "pisanie bloga", "tworzenie kursów", "zarządzanie systemem designu"
+- Typ: wolny tekst
+- Cel: Nadaje nazwę workspace'owi i wyznacza zakres
 
-Tell the user: "Got it. When you are ready, start with Stage 01 -- Discovery. I will walk you through a conversation to map out the full workflow."
+### Q2: Opisz cały workflow w jednym zdaniu.
+- Przykłady: "Prowadź pomysł na temat przez research, plan, szkic i redakcję, aby uzyskać opublikowany wpis na blogu."
+- Typ: wolny tekst
+- Cel: Daje etapowi 01 punkt wyjścia do głębszego discovery
 
-Then point them to `stages/01-discovery/CONTEXT.md`.
+### Q3: Kto będzie używał tego workspace'u i jaki ma poziom umiejętności pracy z narzędziami AI?
+- Typ: wolny tekst
+- Cel: Kalibruje złożoność. Podaj, jakich narzędzi już używa, jeśli to istotne.
+
+### Q4: Ile mniej więcej jest etapów i czy któreś można pominąć?
+- Typ: wolny tekst (liczba lub krótka lista, plus które etapy są opcjonalne)
+- Cel: Pomaga etapowi 01 zadać pytania o odpowiedniej głębokości
+- Uwaga: To szacunek. Faktyczne etapy zostaną doprecyzowane podczas discovery.
+
+---
+
+## Po onboardingu
+
+Powiedz użytkownikowi: "Zrozumiałem. Gdy będziesz gotowy, zacznij od etapu 01 -- Discovery. Przeprowadzę cię przez rozmowę, w której zmapujemy cały workflow."
+
+Następnie wskaż mu `stages/01-discovery/CONTEXT.md`.

@@ -1,120 +1,120 @@
-# Onboarding Questionnaire: Script-to-Animation
+# Kwestionariusz onboardingu: Script-to-Animation
 
-Read this file when the user types "setup". Ask ALL questions below in a single conversational pass. The user should be able to answer everything in one message. These configure the production system, not a specific video. Individual video topics are provided at the start of each pipeline run.
+Przeczytaj ten plik, gdy użytkownik wpisze "setup". Zadaj WSZYSTKIE poniższe pytania w jednym przebiegu rozmowy. Użytkownik powinien móc odpowiedzieć na wszystko w jednej wiadomości. Konfigurują system produkcyjny, a nie konkretne wideo. Tematy poszczególnych wideo podaje się na początku każdego uruchomienia potoku.
 
 ---
 
-### Q1: What is your brand or project name?
+### Q1: Jak nazywa się twoja marka lub projekt?
 - Placeholder: `{{BRAND_NAME}}`
-- Files: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/01-script/references/content-pillars.md`, `stages/01-script/references/script-templates.md`, `stages/01-script/references/hook-system.md`, `stages/02-spec/references/design-system.md`
-- Type: free text
+- Pliki: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/01-script/references/content-pillars.md`, `stages/01-script/references/script-templates.md`, `stages/01-script/references/hook-system.md`, `stages/02-spec/references/design-system.md`
+- Typ: wolny tekst
 
-### Q2: Give me 2-3 sentences that sound exactly like your brand.
-- Placeholders: `{{VOICE_RIGHT_EXAMPLE_1}}`, `{{VOICE_RIGHT_EXAMPLE_2}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Example: "Same story. Three layers of abstraction. Each one harder to copy." / "They spent six months building a custom pipeline. Then the platform added it natively."
-- Note: These become the positive examples in the Sentence Rules table.
+### Q2: Podaj 2-3 zdania, które brzmią dokładnie jak twoja marka.
+- Placeholdery: `{{VOICE_RIGHT_EXAMPLE_1}}`, `{{VOICE_RIGHT_EXAMPLE_2}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Przykład: "Ta sama historia. Trzy warstwy abstrakcji. Każda trudniejsza do skopiowania." / "Spędzili sześć miesięcy na budowie własnego potoku. Potem platforma dodała to natywnie."
+- Uwaga: Staną się pozytywnymi przykładami w tabeli Reguł zdań.
 
-### Q3: Give me 2-3 sentences your brand would never say.
-- Placeholders: `{{VOICE_WRONG_EXAMPLE_1}}`, `{{VOICE_WRONG_EXAMPLE_2}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Example: "The commoditization of basic services has accelerated dramatically." / "In this comprehensive guide, we'll explore the transformative power of..."
-- Note: These become the negative examples in the Sentence Rules table.
+### Q3: Podaj 2-3 zdania, których twoja marka nigdy by nie powiedziała.
+- Placeholdery: `{{VOICE_WRONG_EXAMPLE_1}}`, `{{VOICE_WRONG_EXAMPLE_2}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Przykład: "Uspołecznienie podstawowych usług dramatycznie przyspieszyło." / "W tym kompleksowym przewodniku zbadamy transformacyjną moc..."
+- Uwaga: Staną się negatywnymi przykładami w tabeli Reguł zdań.
 
-### Q4: List things that are always errors in your content. Patterns, phrases, or habits to avoid.
-- Placeholders: `{{VOICE_HARD_CONSTRAINT_1}}`, `{{VOICE_HARD_CONSTRAINT_2}}`, `{{VOICE_HARD_CONSTRAINT_3}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Example: "Em dashes. Never." / "Rhetorical questions that sound like a documentary narrator." / "More than one 'not X, but Y' structure per script."
-- Note: These become the numbered error list in Hard Constraints. If the user gives fewer than 3, agent derives additional constraints from Q2/Q3 examples.
+### Q4: Wymień rzeczy, które w twoich treściach są zawsze błędem. Wzorce, frazy lub nawyki do unikania.
+- Placeholdery: `{{VOICE_HARD_CONSTRAINT_1}}`, `{{VOICE_HARD_CONSTRAINT_2}}`, `{{VOICE_HARD_CONSTRAINT_3}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Przykład: "Myślniki długie. Nigdy." / "Pytania retoryczne brzmiące jak narrator dokumentalny." / "Więcej niż jedna struktura 'nie X, lecz Y' w scenariuszu."
+- Uwaga: Staną się ponumerowaną listą błędów w Twardych ograniczeniach. Jeśli użytkownik poda mniej niż 3, agent wyprowadzi dodatkowe ograniczenia z przykładów Q2/Q3.
 
-### Q5: How should your content sound? (2-3 adjectives as a supplement)
-- Placeholders: `{{VOICE_ADJECTIVES}}`
-- Files: `brand-vault/voice-rules.md`
-- Type: free text
-- Example: "Grounded, curious, direct"
-- Note: Supplementary to Q2-Q4. The concrete examples are primary. Adjectives help fill gaps.
-- Agent derives from Q2-Q5 combined (no extra questions needed):
-  - `{{VOICE_PACING_DESCRIPTION}}` -- rhythm and density description
-  - `{{VOICE_ANTI_PATTERN}}`, `{{VOICE_ANTI_PATTERN_DESCRIPTION}}` -- the opposite of the described voice
+### Q5: Jak ma brzmieć twoja treść? (2-3 przymiotniki jako uzupełnienie)
+- Placeholdery: `{{VOICE_ADJECTIVES}}`
+- Pliki: `brand-vault/voice-rules.md`
+- Typ: wolny tekst
+- Przykład: "Konkretna, ciekawa, bezpośrednia"
+- Uwaga: Uzupełnienie dla Q2-Q4. Konkretne przykłady są głównym źródłem. Przymiotniki pomagają wypełnić luki.
+- Agent wyprowadza z Q2-Q5 razem (bez dodatkowych pytań):
+  - `{{VOICE_PACING_DESCRIPTION}}` -- opis rytmu i gęstości
+  - `{{VOICE_ANTI_PATTERN}}`, `{{VOICE_ANTI_PATTERN_DESCRIPTION}}` -- przeciwieństwo opisanego głosu
 
-### Q6: Who is your audience, what do they care about, and what do they already know?
-- Placeholders: `{{TARGET_AUDIENCE}}`, `{{AUDIENCE_CARES_ABOUT}}`, `{{AUDIENCE_KNOWLEDGE_LEVEL}}`
-- Files: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/01-script/references/content-pillars.md`
-- Type: free text
-- Example: "Tech-curious millennials who care about building things. They know basics but not deep theory."
+### Q6: Kto jest twoim odbiorcą, na czym mu zależy i co już wie?
+- Placeholdery: `{{TARGET_AUDIENCE}}`, `{{AUDIENCE_CARES_ABOUT}}`, `{{AUDIENCE_KNOWLEDGE_LEVEL}}`
+- Pliki: `brand-vault/identity.md`, `brand-vault/voice-rules.md`, `stages/01-script/references/content-pillars.md`
+- Typ: wolny tekst
+- Przykład: "Ciekawscy technologii millenialsi, którzy lubią coś budować. Znają podstawy, ale nie głęboką teorię."
 
-### Q7: What does your brand do, in one sentence?
+### Q7: Co robi twoja marka? Jednym zdaniem.
 - Placeholder: `{{BRAND_MISSION}}`
-- Files: `brand-vault/identity.md`
-- Type: free text
-- Agent derives from this + Q1 + Q6 (no extra questions needed):
-  - `{{BRAND_POSITIONING}}` -- positioning statement
-  - `{{CONTENT_MISSION}}` -- per-content goal reframed from brand mission
+- Pliki: `brand-vault/identity.md`
+- Typ: wolny tekst
+- Agent wyprowadza z tego + Q1 + Q6 (bez dodatkowych pytań):
+  - `{{BRAND_POSITIONING}}` -- deklaracja pozycjonowania
+  - `{{CONTENT_MISSION}}` -- cel pojedynczej treści wyprowadzony z misji marki
 
-### Q8: What are your content pillars? (3-5 recurring themes you create around)
-- Placeholders: `{{CONTENT_PILLAR_1}}` through `{{CONTENT_PILLAR_5}}`, plus per-pillar: `{{PILLAR_N_ANGLE}}`, `{{PILLAR_N_TOPICS}}`, `{{PILLAR_N_AUDIENCE_FIT}}`, `{{PILLAR_N_TEMPLATE}}`
-- Files: `stages/01-script/references/content-pillars.md`
-- Type: free text (comma-separated list)
-- Example: "AI explainers, creative coding, design systems"
-- Agent derives per-pillar details (angle, typical topics, audience fit, default template) from the pillar names + Q6 audience context. If fewer than 4 pillars, remove `{{?PILLAR_4}}` section. If fewer than 5, remove `{{?PILLAR_5}}` section.
+### Q8: Jakie są twoje filary treści? (3-5 powtarzających się tematów, wokół których tworzysz)
+- Placeholdery: `{{CONTENT_PILLAR_1}}` do `{{CONTENT_PILLAR_5}}`, a dla każdego filara: `{{PILLAR_N_ANGLE}}`, `{{PILLAR_N_TOPICS}}`, `{{PILLAR_N_AUDIENCE_FIT}}`, `{{PILLAR_N_TEMPLATE}}`
+- Pliki: `stages/01-script/references/content-pillars.md`
+- Typ: wolny tekst (lista oddzielona przecinkami)
+- Przykład: "Wyjaśnienia AI, kreatywne programowanie, systemy designu"
+- Agent wyprowadza szczegóły każdego filara (kąt, typowe tematy, dopasowanie do odbiorcy, domyślny szablon) z nazw filarów i kontekstu odbiorcy z Q6. Jeśli filarów jest mniej niż 4, usuń sekcję `{{?PILLAR_4}}`. Jeśli mniej niż 5, usuń sekcję `{{?PILLAR_5}}`.
 
-### Q9: What kinds of value does your content typically deliver? (pick at least 2)
-- Placeholders: `{{VALUE_NOVEL_DESCRIPTION}}`, `{{VALUE_USABLE_DESCRIPTION}}`, `{{VALUE_QUESTION_DESCRIPTION}}`, `{{VALUE_INTERESTING_DESCRIPTION}}`
-- Files: `stages/01-script/references/value-framework.md`
-- Type: free text
-- Example: "We teach something new (NOVEL) and give a tool or mental model to use immediately (USABLE)."
-- Note: Agent fills in descriptions for all four value types, marking which ones the brand leans toward. Any value type the user does not mention still gets a short generic description so the framework stays complete.
+### Q9: Jaką wartość zwykle dostarcza twoja treść? (wybierz co najmniej 2)
+- Placeholdery: `{{VALUE_NOVEL_DESCRIPTION}}`, `{{VALUE_USABLE_DESCRIPTION}}`, `{{VALUE_QUESTION_DESCRIPTION}}`, `{{VALUE_INTERESTING_DESCRIPTION}}`
+- Pliki: `stages/01-script/references/value-framework.md`
+- Typ: wolny tekst
+- Przykład: "Uczymy czegoś nowego (NOWATORSKIE) i dajemy narzędzie lub model myślowy do natychmiastowego użycia (PRZYDATNE)."
+- Uwaga: Agent wypełnia opisy dla wszystkich czterech typów wartości, zaznaczając, ku którym marka się skłania. Typy, o których użytkownik nie wspomniał, dostają krótki ogólny opis, żeby ramy pozostały kompletne.
 
-### Q10: Default hook style?
+### Q10: Domyślny styl haczyka?
 - Placeholder: `{{HOOK_STYLE}}`
-- Files: `stages/01-script/references/hook-system.md`
-- Type: selection
-- Options: Ritual Entry (start with a familiar action), Bold Claim (challenge an assumption), Impossible Question (pose a puzzle), Semantic Paradox (combine unlikely concepts), No default (choose per topic)
+- Pliki: `stages/01-script/references/hook-system.md`
+- Typ: wybór
+- Opcje: Wejście rytualne (zacznij od znajomej czynności), Śmiałe twierdzenie (podważ założenie), Niemożliwe pytanie (postaw zagadkę), Paradoks semantyczny (połącz nieprawdopodobne pojęcia), Brak domyślnego (wybór per temat)
 
-### Q11: What platform and target duration?
-- Placeholders: `{{PRIMARY_PLATFORM}}`, `{{TARGET_DURATION}}`
-- Files: `shared/platform-specs.md`, `stages/01-script/CONTEXT.md`
-- Type: free text
-- Example: "YouTube, 5-8 minutes" or "TikTok/Reels, 30-60 seconds"
+### Q11: Jaka platforma i docelowy czas trwania?
+- Placeholdery: `{{PRIMARY_PLATFORM}}`, `{{TARGET_DURATION}}`
+- Pliki: `shared/platform-specs.md`, `stages/01-script/CONTEXT.md`
+- Typ: wolny tekst
+- Przykład: "YouTube, 5-8 minut" lub "TikTok/Reels, 30-60 sekund"
 
-### Q12: Brand colors? (primary, secondary, accent, background, text as hex)
-- Placeholders: `{{PRIMARY_COLOR}}`, `{{SECONDARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BACKGROUND_COLOR}}`, `{{TEXT_COLOR}}`
-- Files: `stages/02-spec/references/design-system.md`, `stages/02-spec/references/component-registry.md`, `stages/03-build/references/build-conventions.md`
-- Type: free text (hex codes)
-- If the user only gives 1-2 colors, fill sensible defaults for the rest.
+### Q12: Kolory marki? (główny, pomocniczy, akcent, tło, tekst jako kody hex)
+- Placeholdery: `{{PRIMARY_COLOR}}`, `{{SECONDARY_COLOR}}`, `{{ACCENT_COLOR}}`, `{{BACKGROUND_COLOR}}`, `{{TEXT_COLOR}}`
+- Pliki: `stages/02-spec/references/design-system.md`, `stages/02-spec/references/component-registry.md`, `stages/03-build/references/build-conventions.md`
+- Typ: wolny tekst (kody hex)
+- Jeśli użytkownik poda tylko 1-2 kolory, wypełnij resztę rozsądnymi wartościami domyślnymi.
 
-### Q13: Heading font and body font?
-- Placeholders: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
-- Files: `stages/02-spec/references/design-system.md`, `stages/02-spec/references/component-registry.md`, `stages/03-build/references/build-conventions.md`
-- Type: free text
-- Default: Inter for body, bold sans-serif for headings.
+### Q13: Czcionka nagłówków i czcionka tekstu głównego?
+- Placeholdery: `{{HEADING_FONT}}`, `{{BODY_FONT}}`
+- Pliki: `stages/02-spec/references/design-system.md`, `stages/02-spec/references/component-registry.md`, `stages/03-build/references/build-conventions.md`
+- Typ: wolny tekst
+- Domyślnie: Inter dla tekstu głównego, pogrubiony bezszeryfowy dla nagłówków.
 
-### Q14: Do you want the pipeline to generate animation code with Remotion?
-- Type: yes/no
-- If YES: Keep `stages/03-build/` and `{{?BUILD_STAGE}}` section. Point user to `stages/03-build/references/remotion-setup.md`.
-- If NO: Remove `stages/03-build/` folder entirely. Remove `{{?BUILD_STAGE}}...{{/BUILD_STAGE}}` from `CONTEXT.md`.
+### Q14: Czy chcesz, żeby potok generował kod animacji w Remotion?
+- Typ: tak/nie
+- Jeśli TAK: Zostaw `stages/03-build/` i sekcję `{{?BUILD_STAGE}}`. Wskaż użytkownikowi `stages/03-build/references/remotion-setup.md`.
+- Jeśli NIE: Usuń folder `stages/03-build/` w całości. Usuń `{{?BUILD_STAGE}}...{{/BUILD_STAGE}}` z `CONTEXT.md`.
 
 ---
 
-## After Onboarding (Two-Pass Process)
+## Po onboardingu (proces dwuprzebiegowy)
 
-**Pass 1:** Collect all answers above and replace direct placeholders.
+**Przebieg 1:** Zbierz wszystkie odpowiedzi powyżej i zastąp bezpośrednie placeholdery.
 
-**Pass 2 (Voice Review):** After replacing placeholders, present the generated voice rules to the user:
+**Przebieg 2 (przegląd głosu):** Po zastąpieniu placeholderów przedstaw użytkownikowi wygenerowane zasady głosu:
 
-"Here are the voice rules I derived from your examples. Review these and edit anything that does not match how you actually sound:"
+"Oto zasady głosu, które wyprowadziłem z twoich przykładów. Przejrzyj je i popraw wszystko, co nie pasuje do tego, jak naprawdę brzmisz:"
 
-Show the populated Hard Constraints, Sentence Rules table, and Pacing section. The user edits before the rules are finalized. This produces better rules than one-shot derivation because the user can catch misinterpretations.
+Pokaż wypełnione Twarde ograniczenia, tabelę Reguł zdań i sekcję Tempo. Użytkownik edytuje je, zanim zasady zostaną sfinalizowane. Daje to lepsze zasady niż jednorazowe wyprowadzenie, bo użytkownik wychwyci błędne interpretacje.
 
-**After both passes:** Derive and fill remaining fields:
-1. Pacing description and anti-patterns (from Q2-Q5)
-2. Brand positioning and content mission (from Q1, Q6, Q7)
-3. Per-pillar details: angle, topics, audience fit, template (from Q8 + Q6)
-4. Value framework descriptions (from Q9)
+**Po obu przebiegach:** Wyprowadź i uzupełnij pozostałe pola:
+1. Opis tempa i antywzorce (z Q2-Q5)
+2. Pozycjonowanie marki i misję treści (z Q1, Q6, Q7)
+3. Szczegóły każdego filara: kąt, tematy, dopasowanie do odbiorcy, szablon (z Q8 + Q6)
+4. Opisy ram wartości (z Q9)
 
-Then scan every `.md` file for remaining `{{` patterns. If any remain, resolve them. Tell the user:
+Następnie przeskanuj każdy plik `.md` w poszukiwaniu pozostałych wzorców `{{`. Jeśli jakieś zostaną, rozwiąż je. Powiedz użytkownikowi:
 
-"You are set up. Your production system is configured with [brand name]'s voice, [palette], and [platform]. To make a video, just give me a topic."
+"Gotowe. Twój system produkcyjny jest skonfigurowany z głosem [nazwa marki], paletą [paleta] i platformą [platforma]. Aby zrobić wideo, po prostu podaj mi temat."

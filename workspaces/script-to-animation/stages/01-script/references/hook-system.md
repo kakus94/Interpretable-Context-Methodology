@@ -1,75 +1,75 @@
-# Hook System
+# System haczyków
 
-Every script opens with a hook. The hook is what stops the scroll. It must create a gap between what the viewer currently understands and what the video is about to show them.
+Każdy scenariusz otwiera się haczykiem. Haczyk zatrzymuje przewijanie. Musi stworzyć lukę między tym, co widz rozumie teraz, a tym, co wideo za chwilę mu pokaże.
 
-{{BRAND_NAME}} defaults to {{HOOK_STYLE}} hooks, but any pattern below can work depending on the topic.
-
----
-
-## Hook Patterns
-
-### Pattern 1: The Ritual Entry
-
-Start with a specific action the viewer has personally performed. Then reveal hidden complexity behind that action.
-
-**Template:** "[Specific action]. [Absurd number of hidden operations]. [Number of systems involved]."
-
-**Example:** "You tapped send. That triggered 12,000 operations across 7 layers."
-
-**Best for:** Topics where everyday actions hide complex systems underneath.
-
-**Avoid when:** The action is too niche for {{TARGET_AUDIENCE}} to have personally done.
-
-**Key rule:** The action must be something the viewer has physically done, recently and frequently. "Tapped send" works for billions. "Wrote a SQL query" works for millions. "Configured a load balancer" works for thousands. The broader the action, the wider the reach.
+{{BRAND_NAME}} domyślnie używa haczyków typu {{HOOK_STYLE}}, ale każdy poniższy wzorzec może zadziałać w zależności od tematu.
 
 ---
 
-### Pattern 2: The Bold Claim
+## Wzorce haczyków
 
-State something that contradicts what the viewer believes. They stay to find out if you are right.
+### Wzorzec 1: Wejście rytualne
 
-**Template:** "[Counterintuitive statement that challenges a common assumption]."
+Zacznij od konkretnej czynności, którą widz sam wykonał. Potem ujawnij ukrytą złożoność za tą czynnością.
 
-**Example:** "The most important line of code in your app is the one you didn't write."
+**Szablon:** "[Konkretna czynność]. [Absurdalnie duża liczba ukrytych operacji]. [Liczba zaangażowanych systemów]."
 
-**Best for:** Topics where conventional wisdom is wrong or incomplete.
+**Przykład:** "Kliknąłeś wyślij. To uruchomiło 12 000 operacji w 7 warstwach."
 
-**Avoid when:** The claim is something the audience has already heard. If it is a meme or a common talking point, it will not create tension.
+**Najlepsze dla:** Tematów, w których codzienne czynności kryją pod spodem złożone systemy.
 
----
+**Unikaj, gdy:** Czynność jest zbyt niszowa, by {{TARGET_AUDIENCE}} mogło ją osobiście wykonać.
 
-### Pattern 3: The Impossible Question
-
-Frame something ordinary as a puzzle that demands resolution.
-
-**Template:** "[Question that sounds simple but has a surprisingly complex answer]."
-
-**Example:** "How does your phone know where you are when you haven't told it?"
-
-**Best for:** Topics where the answer involves multiple layers of hidden systems.
-
-**Avoid when:** The audience already knows the answer.
+**Kluczowa zasada:** Czynność musi być czymś, co widz fizycznie wykonał, niedawno i często. "Kliknięcie wyślij" działa dla miliardów. "Napisanie zapytania SQL" działa dla milionów. "Konfiguracja load balancera" działa dla tysięcy. Im szersza czynność, tym większy zasięg.
 
 ---
 
-### Pattern 4: The Semantic Paradox
+### Wzorzec 2: Śmiałe twierdzenie
 
-Combine concepts that should not combine. The statement is so conceptually strange that it demands resolution.
+Powiedz coś, co zaprzecza temu, w co widz wierzy. Zostanie, żeby sprawdzić, czy masz rację.
 
-**Template:** "[Two or more concepts combined in a way that seems impossible]."
+**Szablon:** "[Sprzeczne z intuicją stwierdzenie, które podważa powszechne założenie]."
 
-**Example:** "What is the distance between the word 'king' and the word 'queen'?"
+**Przykład:** "Najważniejsza linia kodu w twojej aplikacji to ta, której nie napisałeś."
 
-**Best for:** Abstract or mathematical topics that need a visceral entry point.
+**Najlepsze dla:** Tematów, w których konwencjonalna mądrość jest błędna lub niepełna.
 
-**Avoid when:** The paradox requires domain expertise to appreciate. It must land for a general audience.
+**Unikaj, gdy:** Twierdzenie odbiorca już słyszał. Jeśli to mem lub popularny frazes, nie stworzy napięcia.
 
 ---
 
-## Choosing a Hook
+### Wzorzec 3: Niemożliwe pytanie
 
-The hook must pass one test: could the viewer scroll past this without needing to know the answer?
+Przedstaw coś zwyczajnego jako zagadkę, która domaga się rozwiązania.
 
-If yes, the tension is not strong enough. Rewrite.
+**Szablon:** "[Pytanie, które brzmi prosto, ale ma zaskakująco złożoną odpowiedź]."
 
-The hook should ideally be the thesis of the entire video. The build gives the viewer tools to understand the hook. The close answers it. If the hook and the build feel like separate ideas, the video has no throughline.
+**Przykład:** "Skąd twój telefon wie, gdzie jesteś, skoro mu tego nie powiedziałeś?"
+
+**Najlepsze dla:** Tematów, w których odpowiedź obejmuje wiele warstw ukrytych systemów.
+
+**Unikaj, gdy:** Odbiorca już zna odpowiedź.
+
+---
+
+### Wzorzec 4: Paradoks semantyczny
+
+Połącz pojęcia, które nie powinny się łączyć. Stwierdzenie jest tak koncepcyjnie dziwne, że domaga się rozwiązania.
+
+**Szablon:** "[Dwa lub więcej pojęć połączonych w sposób, który wydaje się niemożliwy]."
+
+**Przykład:** "Jaka jest odległość między słowem 'król' a słowem 'królowa'?"
+
+**Najlepsze dla:** Tematów abstrakcyjnych lub matematycznych, które potrzebują namacalnego punktu wejścia.
+
+**Unikaj, gdy:** Paradoks wymaga wiedzy eksperckiej, żeby go docenić. Musi trafiać do ogólnej publiczności.
+
+---
+
+## Wybór haczyka
+
+Haczyk musi przejść jeden test: czy widz mógłby przewinąć dalej, nie potrzebując poznać odpowiedzi?
+
+Jeśli tak, napięcie nie jest wystarczająco silne. Przepisz.
+
+Haczyk powinien być najlepiej tezą całego wideo. Konstrukcja daje widzowi narzędzia do zrozumienia haczyka. Zakończenie na niego odpowiada. Jeśli haczyk i konstrukcja wydają się osobnymi ideami, wideo nie ma wątku przewodniego.

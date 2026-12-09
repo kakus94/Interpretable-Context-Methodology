@@ -1,8 +1,8 @@
-# timing.ts Structure
+# Struktura timing.ts
 
-`timing.ts` is the single source of truth for beat boundaries inside the Remotion project. Every scene reads from it. Every change to audio re-derives it from `beat-timings.md`.
+`timing.ts` to jedyne źródło prawdy o granicach bitów w projekcie Remotion. Każda scena z niego czyta. Każda zmiana audio wyprowadza go na nowo z `beat-timings.md`.
 
-## Required Shape
+## Wymagany kształt
 
 ```ts
 import {canvas} from './brand';
@@ -10,9 +10,9 @@ import {canvas} from './brand';
 export type Beat = {
   id: number;
   name: string;
-  start: number; // seconds, absolute
-  end: number;   // seconds, absolute
-  callouts?: {at: number; note: string}[]; // absolute seconds
+  start: number; // sekundy, bezwzględnie
+  end: number;   // sekundy, bezwzględnie
+  callouts?: {at: number; note: string}[]; // sekundy bezwzględne
 };
 
 export const beats: Beat[] = [
@@ -40,21 +40,21 @@ export const totalSeconds = 195.96;
 export const totalFrames = Math.ceil(totalSeconds * canvas.fps);
 ```
 
-## Conventions
+## Konwencje
 
-- `start` and `end` are seconds, not frames. Convert to frames at composition time with `Math.floor(start * fps)`. This keeps the file readable.
-- `callouts` are optional, but useful: they document what each sub-cue is so future you knows what scene timing was driving.
-- `totalSeconds` is the audio length plus the end-card tail (typically +5.5s for a silent lockup hold).
-- `totalFrames` uses `Math.ceil` to avoid truncating the last frame.
+- `start` i `end` to sekundy, a nie klatki. Przelicz na klatki w czasie składania kompozycji przez `Math.floor(start * fps)`. Dzięki temu plik jest czytelny.
+- `callouts` są opcjonalne, ale przydatne: dokumentują, czym jest każdy sygnał pomocniczy, więc przyszły ty wie, co napędzało czas sceny.
+- `totalSeconds` to długość audio plus ogon karty zakończenia (zwykle +5,5 s na przytrzymanie cichego logo).
+- `totalFrames` używa `Math.ceil`, by nie obciąć ostatniej klatki.
 
-## When Audio Changes
+## Gdy audio się zmienia
 
-Open `stages/03-voice/output/beat-timings.md` and copy values into the `beats` array. Match by beat name. Do not paste new values into the wrong rows. After updating, every scene's `T` constants need re-derivation -- see [`beat-local-time.md`](beat-local-time.md).
+Otwórz `stages/03-voice/output/beat-timings.md` i skopiuj wartości do tablicy `beats`. Dopasowuj po nazwie bitu. Nie wklejaj nowych wartości w złe wiersze. Po aktualizacji każdą stałą `T` sceny trzeba wyprowadzić na nowo -- zobacz [`beat-local-time.md`](beat-local-time.md).
 
-## Adding a Beat
+## Dodawanie bitu
 
-If a new beat is inserted, every following beat's id shifts. Update the master composition's `SCENES` map at the same time, or you will silently swap which scene plays where.
+Jeśli wstawiasz nowy bit, id każdego kolejnego bitu się przesuwa. Zaktualizuj jednocześnie mapę `SCENES` w kompozycji głównej, bo inaczej po cichu zamienisz miejscami sceny.
 
-## End-Card Beat
+## Bit zakończenia
 
-The last beat is always the silent end card. `start` equals the audio length (Whisper's last word `end` time). `end` is `start + 5.5` for a comfortable hold. The end-card scene file uses neither the audio (it is silent) nor any beat-local sub-callouts.
+Ostatni bit to zawsze cicha karta zakończenia. `start` równa się długości audio (czas `end` ostatniego słowa Whispera). `end` to `start + 5.5` dla komfortowego przytrzymania. Plik sceny zakończenia nie używa ani audio (jest ciche), ani podpisów lokalnych bitu.

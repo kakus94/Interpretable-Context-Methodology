@@ -1,56 +1,56 @@
-# Content Pillars: {{BRAND_NAME}}
+# Filary treści: {{BRAND_NAME}}
 
-The recurring themes {{BRAND_NAME}} creates content around. Each pillar has its own angle and typical content types. Agents load only the relevant pillar section for the topic at hand.
-
----
-
-## Pillar 1: {{CONTENT_PILLAR_1}}
-
-**Angle:** {{PILLAR_1_ANGLE}}
-
-**Typical topics:** {{PILLAR_1_TOPICS}}
-
-**What makes this pillar work for {{TARGET_AUDIENCE}}:** {{PILLAR_1_AUDIENCE_FIT}}
-
-**Default template:** {{PILLAR_1_TEMPLATE}}
+Powtarzające się tematy, wokół których tworzy {{BRAND_NAME}}. Każdy filar ma swój kąt i typowe rodzaje treści. Agenci wczytują tylko sekcję odpowiedniego filara dla danego tematu.
 
 ---
 
-## Pillar 2: {{CONTENT_PILLAR_2}}
+## Filar 1: {{CONTENT_PILLAR_1}}
 
-**Angle:** {{PILLAR_2_ANGLE}}
+**Kąt:** {{PILLAR_1_ANGLE}}
 
-**Typical topics:** {{PILLAR_2_TOPICS}}
+**Typowe tematy:** {{PILLAR_1_TOPICS}}
 
-**What makes this pillar work for {{TARGET_AUDIENCE}}:** {{PILLAR_2_AUDIENCE_FIT}}
+**Co sprawia, że ten filar działa dla {{TARGET_AUDIENCE}}:** {{PILLAR_1_AUDIENCE_FIT}}
 
-**Default template:** {{PILLAR_2_TEMPLATE}}
+**Domyślny szablon:** {{PILLAR_1_TEMPLATE}}
 
 ---
 
-## Pillar 3: {{CONTENT_PILLAR_3}}
+## Filar 2: {{CONTENT_PILLAR_2}}
 
-**Angle:** {{PILLAR_3_ANGLE}}
+**Kąt:** {{PILLAR_2_ANGLE}}
 
-**Typical topics:** {{PILLAR_3_TOPICS}}
+**Typowe tematy:** {{PILLAR_2_TOPICS}}
 
-**What makes this pillar work for {{TARGET_AUDIENCE}}:** {{PILLAR_3_AUDIENCE_FIT}}
+**Co sprawia, że ten filar działa dla {{TARGET_AUDIENCE}}:** {{PILLAR_2_AUDIENCE_FIT}}
 
-**Default template:** {{PILLAR_3_TEMPLATE}}
+**Domyślny szablon:** {{PILLAR_2_TEMPLATE}}
+
+---
+
+## Filar 3: {{CONTENT_PILLAR_3}}
+
+**Kąt:** {{PILLAR_3_ANGLE}}
+
+**Typowe tematy:** {{PILLAR_3_TOPICS}}
+
+**Co sprawia, że ten filar działa dla {{TARGET_AUDIENCE}}:** {{PILLAR_3_AUDIENCE_FIT}}
+
+**Domyślny szablon:** {{PILLAR_3_TEMPLATE}}
 
 ---
 
 {{?PILLAR_4}}
 
-## Pillar 4: {{CONTENT_PILLAR_4}}
+## Filar 4: {{CONTENT_PILLAR_4}}
 
-**Angle:** {{PILLAR_4_ANGLE}}
+**Kąt:** {{PILLAR_4_ANGLE}}
 
-**Typical topics:** {{PILLAR_4_TOPICS}}
+**Typowe tematy:** {{PILLAR_4_TOPICS}}
 
-**What makes this pillar work for {{TARGET_AUDIENCE}}:** {{PILLAR_4_AUDIENCE_FIT}}
+**Co sprawia, że ten filar działa dla {{TARGET_AUDIENCE}}:** {{PILLAR_4_AUDIENCE_FIT}}
 
-**Default template:** {{PILLAR_4_TEMPLATE}}
+**Domyślny szablon:** {{PILLAR_4_TEMPLATE}}
 
 {{/PILLAR_4}}
 
@@ -58,14 +58,14 @@ The recurring themes {{BRAND_NAME}} creates content around. Each pillar has its 
 
 {{?PILLAR_5}}
 
-## Pillar 5: {{CONTENT_PILLAR_5}}
+## Filar 5: {{CONTENT_PILLAR_5}}
 
-**Angle:** {{PILLAR_5_ANGLE}}
+**Kąt:** {{PILLAR_5_ANGLE}}
 
-**Typical topics:** {{PILLAR_5_TOPICS}}
+**Typowe tematy:** {{PILLAR_5_TOPICS}}
 
-**What makes this pillar work for {{TARGET_AUDIENCE}}:** {{PILLAR_5_AUDIENCE_FIT}}
+**Co sprawia, że ten filar działa dla {{TARGET_AUDIENCE}}:** {{PILLAR_5_AUDIENCE_FIT}}
 
-**Default template:** {{PILLAR_5_TEMPLATE}}
+**Domyślny szablon:** {{PILLAR_5_TEMPLATE}}
 
 {{/PILLAR_5}}
